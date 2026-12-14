@@ -6,7 +6,7 @@
   <link href="https://jpaiblog.github.io/blog/atom.xml" rel="self"/>
   
   <link href="https://jpaiblog.github.io/blog/"/>
-  <updated>2026-11-27T06:21:35.298Z</updated>
+  <updated>2026-12-14T05:46:15.744Z</updated>
   <id>https://jpaiblog.github.io/blog/</id>
   
   <author>
@@ -17,11 +17,63 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
+    <title>Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）</title>
+    <link href="https://jpaiblog.github.io/blog/2026/12/16/ai-security-weekly-001/"/>
+    <id>https://jpaiblog.github.io/blog/2026/12/16/ai-security-weekly-001/</id>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-14T05:46:15.744Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;こんにちは、Azure AI サポートチームの望月です。&lt;/p&gt;
+&lt;p&gt;今号から、Azure OpenAI・Microsoft Foundry・Azure AI Search・Azure Machine Learning などをお使いの皆さま向けに、&lt;strong&gt;その週のセキュリティ動向と「今週やっておきたいこと」&lt;/strong&gt;を週次を基本にお届けします。取り上げる情報がない週は休刊し、重要な情報がある場合は臨時号でお知らせします。&lt;/p&gt;
+&lt;p&gt;今週は、&lt;strong&gt;AI を使った攻撃の高速化&lt;/strong&gt;と、&lt;strong&gt;AI サービスの認証情報を狙う動き&lt;/strong&gt;を示す公開情報が相次ぎました。&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
+    
+    <category term="Azure AI セキュリティ情報" scheme="https://jpaiblog.github.io/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順</title>
+    <link href="https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/"/>
+    <id>https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/</id>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-14T05:46:15.750Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;こんにちは、Azure AI サポートチームの望月です。&lt;/p&gt;
+&lt;p&gt;本記事では、Azure OpenAI（Microsoft Foundry のモデル）を含む Foundry Tools（旧 Azure AI services）のリソースで、&lt;strong&gt;API キーによる認証（ローカル認証）を無効化し、Microsoft Entra ID とマネージド ID による認証へ移行する手順&lt;/strong&gt;をまとめます。&lt;/p&gt;
+&lt;p&gt;「キーは Key Vault に入れているから大丈夫」と考えている方も、ぜひ最後までお読みください。キーを使い続ける限り、キーが漏れるリスクはなくなりません。&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
+    
+    <category term="Azure AI セキュリティ情報" scheme="https://jpaiblog.github.io/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
+    
+    <category term="Microsoft Entra ID" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Entra-ID/"/>
+    
+  </entry>
+  
+  <entry>
     <title>Foundry Agent Service のネットワーク分離構成を正しく削除する方法 (InUseSubnetCannotBeDeleted への対処)</title>
     <link href="https://jpaiblog.github.io/blog/2026/09/10/foundry-agent-network-injection-delete-order/"/>
     <id>https://jpaiblog.github.io/blog/2026/09/10/foundry-agent-network-injection-delete-order/</id>
     <published>2026-09-09T15:00:00.000Z</published>
-    <updated>2026-11-27T06:21:35.298Z</updated>
+    <updated>2026-12-14T06:15:38.786Z</updated>
     
     
     <summary type="html">&lt;p&gt;仮想ネットワーク挿入 (network injection) を構成した Microsoft Foundry リソースを削除した後、エージェント用サブネットが &lt;code&gt;InUseSubnetCannotBeDeleted&lt;/code&gt; で削除できなくなることがあります。この記事では、削除の順序と事前に確認するリソース ロック、消去 (purge) 後もサブネットを削除できない場合の対処をご紹介します。同じ名前で再作成できない場合や、設計段階での回避方法についてもご案内します。&lt;/p&gt;</summary>
@@ -46,7 +98,7 @@
     <link href="https://jpaiblog.github.io/blog/2026/08/04/AzureOpenAIService-DataStorage/"/>
     <id>https://jpaiblog.github.io/blog/2026/08/04/AzureOpenAIService-DataStorage/</id>
     <published>2026-08-03T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.067Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;この記事では、Models sold by Azure in Microsoft Foundry (Azure OpenAI Service を含む) の利用時に保存 (store) されるデータについて、公開ドキュメントの内容を補足して説明します。最新の正確な情報は公開ドキュメントを参照してください。&lt;/p&gt;</summary>
@@ -69,7 +121,7 @@
     <link href="https://jpaiblog.github.io/blog/2025/05/20/about-support/"/>
     <id>https://jpaiblog.github.io/blog/2025/05/20/about-support/</id>
     <published>2025-05-19T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.075Z</updated>
+    <updated>2026-10-23T02:17:09.107Z</updated>
     
     
     <summary type="html">&lt;p&gt;テクニカルサポートチームでは、お客様のお役に立てるよう日々努めていますが、お客様の協力があって初めてご支援が可能となることも多くあります。調査を迅速に開始し、コミュニケーションを円滑に進めるため、以下の点にご協力ください。&lt;/p&gt;</summary>
@@ -88,7 +140,7 @@
     <link href="https://jpaiblog.github.io/blog/2025/05/02/speech-translation-with-custom-speech/"/>
     <id>https://jpaiblog.github.io/blog/2025/05/02/speech-translation-with-custom-speech/</id>
     <published>2025-05-01T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.154Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;Custom Speech で作成したモデルを Speech Translation で使用する方法をご紹介します。&lt;/p&gt;</summary>
@@ -111,7 +163,7 @@
     <link href="https://jpaiblog.github.io/blog/2025/05/01/AzureOpenAIService-Monitor-Response/"/>
     <id>https://jpaiblog.github.io/blog/2025/05/01/AzureOpenAIService-Monitor-Response/</id>
     <published>2025-04-30T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.068Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;この記事では、Azure OpenAI Service のレスポンスを Azure サービス側で確認する方法をご紹介します。&lt;/p&gt;</summary>
@@ -130,7 +182,7 @@
     <link href="https://jpaiblog.github.io/blog/2025/04/21/speech-how-to-call-API-with-Entra-ID-auth/"/>
     <id>https://jpaiblog.github.io/blog/2025/04/21/speech-how-to-call-API-with-Entra-ID-auth/</id>
     <published>2025-04-20T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.154Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;Speech Service の API、特に Text to Speech の API を Entra ID 認証で呼び出す方法について、Azure VM と curl を使用した場合の具体的な手順例をご紹介します。&lt;/p&gt;</summary>
@@ -153,7 +205,7 @@
     <link href="https://jpaiblog.github.io/blog/2025/04/10/AzureOpenAIService-FAQ/"/>
     <id>https://jpaiblog.github.io/blog/2025/04/10/AzureOpenAIService-FAQ/</id>
     <published>2025-04-09T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.067Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;この記事では、Azure OpenAI Service に関して &lt;a href=&quot;https://learn.microsoft.com/ja-jp/azure/azure-portal/supportability/how-to-create-azure-support-request&quot;&gt;Azure サポート&lt;/a&gt; によくお問い合わせいただくご質問と回答 (FAQ) をまとめています。&lt;/p&gt;</summary>
@@ -172,7 +224,7 @@
     <link href="https://jpaiblog.github.io/blog/2024/08/29/AzureOpenAIService-Provisioned-Deployment/"/>
     <id>https://jpaiblog.github.io/blog/2024/08/29/AzureOpenAIService-Provisioned-Deployment/</id>
     <published>2024-08-28T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.069Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;この記事では、 Azure OpenAI Service のデプロイの種類のひとつである Provisioned (プロビジョニング済み) について説明します。&lt;/p&gt;</summary>
@@ -191,7 +243,7 @@
     <link href="https://jpaiblog.github.io/blog/2024/07/25/AzureOpenAIService-Metric-TPM/"/>
     <id>https://jpaiblog.github.io/blog/2024/07/25/AzureOpenAIService-Metric-TPM/</id>
     <published>2024-07-24T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.068Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;この記事はAzure Portal 上で使用できるメトリック エクスプローラーを用いて、トークン使用量の推移をグラフで表示させる方法についてご紹介します。&lt;/p&gt;</summary>
@@ -210,7 +262,7 @@
     <link href="https://jpaiblog.github.io/blog/2023/12/29/AzureOpenAIService-error-codes/"/>
     <id>https://jpaiblog.github.io/blog/2023/12/29/AzureOpenAIService-error-codes/</id>
     <published>2023-12-28T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.071Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;この記事では、Azure OpenAI Service の使用中に発生する可能性がある一般的なエラー コードの内容や原因、解決策についてご紹介します。 &lt;/p&gt;</summary>
@@ -229,7 +281,7 @@
     <link href="https://jpaiblog.github.io/blog/2023/10/19/AzureOpenAIService-OpenaiPythonLibrary/"/>
     <id>https://jpaiblog.github.io/blog/2023/10/19/AzureOpenAIService-OpenaiPythonLibrary/</id>
     <published>2023-10-18T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.069Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;この記事は、 Azure OpenAI の公式ドキュメント上に記載がある openai-python ライブラリについてご紹介します。&lt;/p&gt;</summary>
@@ -248,7 +300,7 @@
     <link href="https://jpaiblog.github.io/blog/2023/07/28/AzureOpenAIService-NetworkLimit/"/>
     <id>https://jpaiblog.github.io/blog/2023/07/28/AzureOpenAIService-NetworkLimit/</id>
     <published>2023-07-27T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.069Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;この記事は、Azure OpenAI Service に対するアクセス制御についてご紹介します。&lt;/p&gt;</summary>
@@ -267,7 +319,7 @@
     <link href="https://jpaiblog.github.io/blog/2023/07/19/AzureOpenAIService-TokenLimit/"/>
     <id>https://jpaiblog.github.io/blog/2023/07/19/AzureOpenAIService-TokenLimit/</id>
     <published>2023-07-18T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.069Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;この記事は、Azure OpenAI Service のトークン数の上限についてご紹介します。&lt;/p&gt;</summary>
@@ -286,7 +338,7 @@
     <link href="https://jpaiblog.github.io/blog/2023/07/18/AzureOpenAIService-Fine-tuning/"/>
     <id>https://jpaiblog.github.io/blog/2023/07/18/AzureOpenAIService-Fine-tuning/</id>
     <published>2023-07-17T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.068Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;この記事は、Azure OpenAI Service で実施可能である Fine-tuning の 2023 年 7 月 14 日現在の状況についてご紹介します。&lt;/p&gt;</summary>
@@ -305,7 +357,7 @@
     <link href="https://jpaiblog.github.io/blog/2023/04/21/RequestAccess-to-AzureOpenAIService/"/>
     <id>https://jpaiblog.github.io/blog/2023/04/21/RequestAccess-to-AzureOpenAIService/</id>
     <published>2023-04-20T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.072Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;&lt;strong&gt;※以下は2024年1月時点の情報です。最新の状況については &lt;a href=&quot;https://jpaiblog.github.io/blog/2025/04/10/AzureOpenAIService-FAQ/&quot;&gt;Azure OpenAI Service のよくあるご質問と回答(FAQ)に関するブログ記事&lt;/a&gt;も併せてご参照ください。&lt;/strong&gt;&lt;/p&gt;
@@ -325,7 +377,7 @@
     <link href="https://jpaiblog.github.io/blog/2023/03/14/Register-for-LimitedAccessfeatures-of-FaceAPI/"/>
     <id>https://jpaiblog.github.io/blog/2023/03/14/Register-for-LimitedAccessfeatures-of-FaceAPI/</id>
     <published>2023-03-13T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.071Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;Azure Face API 顔認識機能の制限および、利用申請について、以下にご説明します。&lt;/p&gt;</summary>
@@ -344,7 +396,7 @@
     <link href="https://jpaiblog.github.io/blog/2023/02/28/how-to-convert-the-domain-of-an-existing-cvmodel/"/>
     <id>https://jpaiblog.github.io/blog/2023/02/28/how-to-convert-the-domain-of-an-existing-cvmodel/</id>
     <published>2023-02-27T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.077Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;Custom Vision モデルのドメイン変更方法をご紹介します。&lt;/p&gt;</summary>
@@ -363,7 +415,7 @@
     <link href="https://jpaiblog.github.io/blog/2022/04/13/TranslatorTextAPI-VNET-and-PrivateEndpoint/"/>
     <id>https://jpaiblog.github.io/blog/2022/04/13/TranslatorTextAPI-VNET-and-PrivateEndpoint/</id>
     <published>2022-04-12T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.072Z</updated>
+    <updated>2026-08-05T05:12:45.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;Translator Text API の呼び出しを特定の VNET やプライベート エンドポイント経由に限定する方法について紹介します。&lt;/p&gt;</summary>
@@ -374,45 +426,6 @@
     
     
     <category term="Translator Text API" scheme="https://jpaiblog.github.io/blog/tags/Translator-Text-API/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Speech to Text のコンテナーに関する FAQ</title>
-    <link href="https://jpaiblog.github.io/blog/2022/04/08/Speech-to-Text-Conatiner-FAQ/"/>
-    <id>https://jpaiblog.github.io/blog/2022/04/08/Speech-to-Text-Conatiner-FAQ/</id>
-    <published>2022-04-07T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.072Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;Speech to Text のコンテナーに関する FAQ をまとめました。&lt;/p&gt;
-&lt;p&gt;主にベースライン (標準) モデルのコンテナーに関する内容となります。カスタム モデルの場合は異なることがあります。&lt;/p&gt;</summary>
-    
-    
-    
-    <category term="Cognitive Services" scheme="https://jpaiblog.github.io/blog/categories/Cognitive-Services/"/>
-    
-    
-    <category term="Speech" scheme="https://jpaiblog.github.io/blog/tags/Speech/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Custom Vision の Advanced トレーニングの利用方法</title>
-    <link href="https://jpaiblog.github.io/blog/2022/03/31/how-to-use-advanced-training/"/>
-    <id>https://jpaiblog.github.io/blog/2022/03/31/how-to-use-advanced-training/</id>
-    <published>2022-03-30T15:00:00.000Z</published>
-    <updated>2026-11-27T06:20:42.077Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;Custom Vision の Advanced Training の利用方法をご紹介します。&lt;/p&gt;</summary>
-    
-    
-    
-    <category term="Cognitive Services" scheme="https://jpaiblog.github.io/blog/categories/Cognitive-Services/"/>
-    
-    
-    <category term="Custom Vision" scheme="https://jpaiblog.github.io/blog/tags/Custom-Vision/"/>
     
   </entry>
   
