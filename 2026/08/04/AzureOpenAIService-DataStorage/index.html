@@ -145,7 +145,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:25:38.344Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -201,12 +201,12 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>この記事では、Models sold by Azure in Microsoft Foundry (Azure OpenAI Service を含む) の利用時に保存 (store) されるデータについて、公開ドキュメントの内容を補足して説明します。最新の正確な情報は公開ドキュメントを参照してください。</p>
+      <p>この記事では、Models sold by Azure in Microsoft Foundry (Azure OpenAI Service を含む) の利用時に保存 (store) されるデータについて、公開ドキュメントの内容を補足して説明します。最新の正確な情報は公開ドキュメントを参照してください。</p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h2 id="はじめに"><a href="#はじめに" class="headerlink" title="はじめに"></a>はじめに</h2><p>Models sold by Azure in Microsoft Foundry の利用に関連してクラウド サービス上で保存 (store) されるデータには以下の２つがあります。</p>
+<h2 id="はじめに" data-numbered-heading><a href="#はじめに" class="headerlink" title="はじめに"></a><span class="heading-number">1.</span> はじめに</h2><p>Models sold by Azure in Microsoft Foundry の利用に関連してクラウド サービス上で保存 (store) されるデータには以下の２つがあります。</p>
 <ul>
 <li>(1) サービス提供に必要な、利用者の操作や API 呼び出しに応じて保存されるお客様データ (Customer Data)</li>
 <li>(2) Abuse Monitoring を目的として保存されるデータ</li>
@@ -216,7 +216,7 @@
 <br>
 
 <hr>
-<h2 id="1-お客様データ-Customer-Data"><a href="#1-お客様データ-Customer-Data" class="headerlink" title="(1) お客様データ (Customer Data)"></a>(1) お客様データ (Customer Data)</h2><p>ユーザーはデータの保存を伴う機能を利用するかどうかを選択できます。また保存されたデータはユーザーによる操作 (API 呼び出し) で削除できます。</p>
+<h2 id="1-お客様データ-Customer-Data" data-numbered-heading><a href="#1-お客様データ-Customer-Data" class="headerlink" title="(1) お客様データ (Customer Data)"></a><span class="heading-number">2.</span> (1) お客様データ (Customer Data)</h2><p>ユーザーはデータの保存を伴う機能を利用するかどうかを選択できます。また保存されたデータはユーザーによる操作 (API 呼び出し) で削除できます。</p>
 <p>例えば Responses API の場合、既定ではレスポンス データが 30 日間保持されます。保存しない場合は、明示的に store&#x3D;false を指定します。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses?tabs=python">Use the Azure OpenAI Responses API</a></li>
@@ -226,7 +226,7 @@
 <br>
 
 <hr>
-<h2 id="2-Abuse-Monitoring-を目的としたデータ"><a href="#2-Abuse-Monitoring-を目的としたデータ" class="headerlink" title="(2) Abuse Monitoring を目的としたデータ"></a>(2) Abuse Monitoring を目的としたデータ</h2><p>Abuse Monitoring によって機械的な監視で不正 (Abuse) の可能性が検出された場合に、人間による詳細なレビューを行うためのものです。</p>
+<h2 id="2-Abuse-Monitoring-を目的としたデータ" data-numbered-heading><a href="#2-Abuse-Monitoring-を目的としたデータ" class="headerlink" title="(2) Abuse Monitoring を目的としたデータ"></a><span class="heading-number">3.</span> (2) Abuse Monitoring を目的としたデータ</h2><p>Abuse Monitoring によって機械的な監視で不正 (Abuse) の可能性が検出された場合に、人間による詳細なレビューを行うためのものです。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/abuse-monitoring">Abuse monitoring</a></li>
 </ul>
@@ -248,7 +248,7 @@
 <br>
 
 <hr>
-<h2 id="補足-Prompt-Caching"><a href="#補足-Prompt-Caching" class="headerlink" title="(補足) Prompt Caching"></a>(補足) Prompt Caching</h2><p>Customer Data の保存 (store) とは別の仕組みとして、Azure OpenAI では生成処理を高速化しコストを下げるための Prompt Caching があります。</p>
+<h2 id="補足-Prompt-Caching" data-numbered-heading><a href="#補足-Prompt-Caching" class="headerlink" title="(補足) Prompt Caching"></a><span class="heading-number">4.</span> (補足) Prompt Caching</h2><p>Customer Data の保存 (store) とは別の仕組みとして、Azure OpenAI では生成処理を高速化しコストを下げるための Prompt Caching があります。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching">Prompt caching</a></li>
 </ul>

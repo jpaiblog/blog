@@ -146,7 +146,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:25:38.344Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -202,12 +202,12 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>Custom Speech で作成したモデルを Speech Translation で使用する方法をご紹介します。</p>
+      <p>Custom Speech で作成したモデルを Speech Translation で使用する方法をご紹介します。</p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h1 id="Custom-Speech-で作成したモデルを-Speech-Translation-で使用する方法"><a href="#Custom-Speech-で作成したモデルを-Speech-Translation-で使用する方法" class="headerlink" title="Custom Speech で作成したモデルを Speech Translation で使用する方法"></a>Custom Speech で作成したモデルを Speech Translation で使用する方法</h1><p>Speech Services の音声翻訳 (Speech Translation) は、まず Speech-to-Text で文字起こしされた結果を元に Text Translation で翻訳を行います。</p>
+<h1 id="Custom-Speech-で作成したモデルを-Speech-Translation-で使用する方法" data-numbered-heading><a href="#Custom-Speech-で作成したモデルを-Speech-Translation-で使用する方法" class="headerlink" title="Custom Speech で作成したモデルを Speech Translation で使用する方法"></a><span class="heading-number">1.</span> Custom Speech で作成したモデルを Speech Translation で使用する方法</h1><p>Speech Services の音声翻訳 (Speech Translation) は、まず Speech-to-Text で文字起こしされた結果を元に Text Translation で翻訳を行います。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://www.microsoft.com/en-us/translator/business/machine-translation/#howspeech">How does speech translation work?</a></li>
 </ul>
@@ -215,14 +215,14 @@
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/cognitive-services/speech-service/custom-speech-overview">Custom Speech</a></li>
 </ul>
-<h2 id="C-NET-を使用する場合のコード例"><a href="#C-NET-を使用する場合のコード例" class="headerlink" title="C# (.NET) を使用する場合のコード例:"></a>C# (.NET) を使用する場合のコード例:</h2><p><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/dotnet/api/microsoft.cognitiveservices.speech.speechtranslationconfig?view=azure-dotnet">SpeechTranslationConfig</a> のプロパティ <code>EndpointId</code> にモデルのエンドポイント ID を指定します。</p>
+<h2 id="C-NET-を使用する場合のコード例" data-numbered-heading><a href="#C-NET-を使用する場合のコード例" class="headerlink" title="C# (.NET) を使用する場合のコード例:"></a><span class="heading-number">1.1</span> C# (.NET) を使用する場合のコード例:</h2><p><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/dotnet/api/microsoft.cognitiveservices.speech.speechtranslationconfig?view=azure-dotnet">SpeechTranslationConfig</a> のプロパティ <code>EndpointId</code> にモデルのエンドポイント ID を指定します。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">SpeechTranslationConfig config = SpeechTranslationConfig.FromSubscription(SubscriptionKey, Region);</span><br><span class="line"></span><br><span class="line">// Custom Speech のモデル指定</span><br><span class="line">// 例: エンドポイント ID が 51747863-4b1a-4efa-a1cb-84be48ae50d7 の場合</span><br><span class="line"></span><br><span class="line">config.EndpointId = &quot;51747863-4b1a-4efa-a1cb-84be48ae50d7&quot;;</span><br><span class="line"></span><br><span class="line">// 以降の音声認識・翻訳は通常と同じ</span><br></pre></td></tr></table></figure>
 
-<h2 id="JavaScript-を使用する場合のコード例"><a href="#JavaScript-を使用する場合のコード例" class="headerlink" title="JavaScript を使用する場合のコード例:"></a>JavaScript を使用する場合のコード例:</h2><p>Speech SDK for JavaScript の場合、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/javascript/api/microsoft-cognitiveservices-speech-sdk/speechconfig?view=azure-node-latest">Speech to Text</a> では endpointId を使用していますが、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/javascript/api/microsoft-cognitiveservices-speech-sdk/speechtranslationconfig?view=azure-node-latest">Speech Translation</a> では endpointId のプロパティは参照されません。<br>そのため、エンドポイントの URL パラメーター <code>cid</code> として指定する必要があります。</p>
+<h2 id="JavaScript-を使用する場合のコード例" data-numbered-heading><a href="#JavaScript-を使用する場合のコード例" class="headerlink" title="JavaScript を使用する場合のコード例:"></a><span class="heading-number">1.2</span> JavaScript を使用する場合のコード例:</h2><p>Speech SDK for JavaScript の場合、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/javascript/api/microsoft-cognitiveservices-speech-sdk/speechconfig?view=azure-node-latest">Speech to Text</a> では endpointId を使用していますが、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/javascript/api/microsoft-cognitiveservices-speech-sdk/speechtranslationconfig?view=azure-node-latest">Speech Translation</a> では endpointId のプロパティは参照されません。<br>そのため、エンドポイントの URL パラメーター <code>cid</code> として指定する必要があります。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">// リージョンが Japan East, エンドポイント ID が 51747863-4b1a-4efa-a1cb-84be48ae50d7 の場合</span><br><span class="line"></span><br><span class="line">speechConfig = SpeechSDK.SpeechTranslationConfig.fromEndpoint(new URL(&quot;wss://japaneast.s2s.speech.microsoft.com/speech/translation/cognitiveservices/v1?cid=51747863-4b1a-4efa-a1cb-84be48ae50d7&quot;),settings.subscriptionKey);</span><br><span class="line"></span><br><span class="line">// 以降の音声認識・翻訳は通常と同じ</span><br></pre></td></tr></table></figure>
 
 <p>エンドポイントの URL を確認する方法については、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/speech-service/speech-services-private-link?tabs=portal#construct-endpoint-url">こちらのドキュメント</a>の “エンドポイント URL の構築” をご参照ください。</p>
-<h3 id="補足"><a href="#補足" class="headerlink" title="補足"></a>補足</h3><p>Speech Translation の場合に endpointId が参照されないことは <a target="_blank" rel="noopener" href="https://github.com/microsoft/cognitive-services-speech-sdk-js/tree/master">GitHub で公開されているソースコード</a>からご確認いただけます。</p>
+<h3 id="補足" data-numbered-heading><a href="#補足" class="headerlink" title="補足"></a><span class="heading-number">1.2.1</span> 補足</h3><p>Speech Translation の場合に endpointId が参照されないことは <a target="_blank" rel="noopener" href="https://github.com/microsoft/cognitive-services-speech-sdk-js/tree/master">GitHub で公開されているソースコード</a>からご確認いただけます。</p>
 <p><strong>Speech to Text の場合:</strong></p>
 <p><a target="_blank" rel="noopener" href="https://github.com/microsoft/cognitive-services-speech-sdk-js/blob/master/src/common.speech/TranscriberConnectionFactory.ts">TranscriberConnectionFactory.ts</a> より抜粋:</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">public setQueryParams(queryParams: IStringDictionary&lt;string&gt;, config: RecognizerConfig, endpointUrl: string): void &#123;</span><br><span class="line"></span><br><span class="line">    const endpointId: string = config.parameters.getProperty(PropertyId.SpeechServiceConnection_EndpointId, undefined);</span><br></pre></td></tr></table></figure>
@@ -231,7 +231,7 @@
 <p><a target="_blank" rel="noopener" href="https://github.com/microsoft/cognitive-services-speech-sdk-js/blob/master/src/common.speech/TranslationConnectionFactory.ts">TranslationConnectionFactory.ts</a> より抜粋:</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">public setQueryParams(queryParams: IStringDictionary&lt;string&gt;, config: RecognizerConfig, endpointUrl: string): void &#123;</span><br><span class="line">    // Common parameters for both V1 and V2 endpoints</span><br><span class="line">    queryParams.from = config.parameters.getProperty(PropertyId.SpeechServiceConnection_RecoLanguage);</span><br><span class="line">    queryParams.to = config.parameters.getProperty(PropertyId.SpeechServiceConnection_TranslationToLanguages);</span><br><span class="line">    queryParams.scenario = config.recognitionMode === RecognitionMode.Interactive ? &quot;interactive&quot; :</span><br><span class="line">        config.recognitionMode === RecognitionMode.Conversation ? &quot;conversation&quot; : &quot;&quot;;</span><br></pre></td></tr></table></figure>
 
-<h2 id="翻訳のカスタマイズについて"><a href="#翻訳のカスタマイズについて" class="headerlink" title="翻訳のカスタマイズについて"></a>翻訳のカスタマイズについて</h2><p>Custom Translator で作成した翻訳モデルも同時に使用する場合は<a href="https://jpaiblog.github.io/blog/2021/05/17/speech-translation-with-custom-translator/">こちらのブログ</a>をご参照ください。</p>
+<h2 id="翻訳のカスタマイズについて" data-numbered-heading><a href="#翻訳のカスタマイズについて" class="headerlink" title="翻訳のカスタマイズについて"></a><span class="heading-number">1.3</span> 翻訳のカスタマイズについて</h2><p>Custom Translator で作成した翻訳モデルも同時に使用する場合は<a href="https://jpaiblog.github.io/blog/2021/05/17/speech-translation-with-custom-translator/">こちらのブログ</a>をご参照ください。</p>
 <hr>
 <p><code>変更履歴</code><br><code>2025/05/02 created by Nakagami</code>  </p>
 

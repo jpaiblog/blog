@@ -144,7 +144,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:25:38.344Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -200,7 +200,7 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>この記事は、Azure OpenAI Service のトークン数の上限についてご紹介します。</p>
+      <p>この記事は、Azure OpenAI Service のトークン数の上限についてご紹介します。</p>
 <span id="more"></span>
 <br>
 <!-- TrackingID#2305290060000459 -->
@@ -208,12 +208,12 @@
 
 
 <hr>
-<h2 id="トークン数の上限値-最大要求-とは"><a href="#トークン数の上限値-最大要求-とは" class="headerlink" title="トークン数の上限値(最大要求)とは"></a>トークン数の上限値(最大要求)とは</h2><p>Azure OpenAI Service では、モデル毎にトークン数の上限値(最大要求)が設定されています。</p>
+<h2 id="トークン数の上限値-最大要求-とは" data-numbered-heading><a href="#トークン数の上限値-最大要求-とは" class="headerlink" title="トークン数の上限値(最大要求)とは"></a><span class="heading-number">1.</span> トークン数の上限値(最大要求)とは</h2><p>Azure OpenAI Service では、モデル毎にトークン数の上限値(最大要求)が設定されています。</p>
 <p>モデル毎のトークン数の上限値(最大要求)は、下記ドキュメントに記載されています。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/cognitive-services/openai/concepts/models#model-summary-table-and-region-availability">Model Summary table and region availability : Max Request (tokens)</a></li>
 </ul>
-<h2 id="トークン数の上限値-最大要求-を超えた場合の挙動"><a href="#トークン数の上限値-最大要求-を超えた場合の挙動" class="headerlink" title="トークン数の上限値(最大要求)を超えた場合の挙動"></a>トークン数の上限値(最大要求)を超えた場合の挙動</h2><p>現在の Azure OpenAI Service の動作では、トークン数の上限値(最大要求)を超えるトークンが消費された要求も、エラーが発生せず処理される場合があります。<br>しかし、この挙動は、あくまで現状の内部動作の関係で生じます。<br>将来的に予告無く変更される可能性があるため、ドキュメントに記載されているトークン数の上限値(最大要求)を超えないよう、利用することを強くお勧めします。</p>
+<h2 id="トークン数の上限値-最大要求-を超えた場合の挙動" data-numbered-heading><a href="#トークン数の上限値-最大要求-を超えた場合の挙動" class="headerlink" title="トークン数の上限値(最大要求)を超えた場合の挙動"></a><span class="heading-number">2.</span> トークン数の上限値(最大要求)を超えた場合の挙動</h2><p>現在の Azure OpenAI Service の動作では、トークン数の上限値(最大要求)を超えるトークンが消費された要求も、エラーが発生せず処理される場合があります。<br>しかし、この挙動は、あくまで現状の内部動作の関係で生じます。<br>将来的に予告無く変更される可能性があるため、ドキュメントに記載されているトークン数の上限値(最大要求)を超えないよう、利用することを強くお勧めします。</p>
 <p>この留意事項は、下記ドキュメント抜粋部分でも明記しております。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/cognitive-services/openai/how-to/chatgpt?pivots=programming-language-chat-completions#managing-conversations">GPT-35-Turbo および GPT-4 モデルの操作方法 : 会話の管理</a><blockquote>
@@ -221,7 +221,7 @@
 </blockquote>
 </li>
 </ul>
-<h2 id="トークン数の上限値-最大要求-を超えないようにする方法"><a href="#トークン数の上限値-最大要求-を超えないようにする方法" class="headerlink" title="トークン数の上限値(最大要求)を超えないようにする方法"></a>トークン数の上限値(最大要求)を超えないようにする方法</h2><p>Azure OpenAI Service が使用するモデルを開発している OpenAI 社では、指定された文章からモデルが判定するトークン数を計算するライブラリ ( tiktoken ) を提供しています。</p>
+<h2 id="トークン数の上限値-最大要求-を超えないようにする方法" data-numbered-heading><a href="#トークン数の上限値-最大要求-を超えないようにする方法" class="headerlink" title="トークン数の上限値(最大要求)を超えないようにする方法"></a><span class="heading-number">3.</span> トークン数の上限値(最大要求)を超えないようにする方法</h2><p>Azure OpenAI Service が使用するモデルを開発している OpenAI 社では、指定された文章からモデルが判定するトークン数を計算するライブラリ ( tiktoken ) を提供しています。</p>
 <p>下記ドキュメントでは、サンプル コードを交えた、ライブラリの使用例を紹介しております。<br>この使用例では、過去の会話が続くことでトークンの合計数が上限 (例では 4096 トークン) を超える場合に、古い会話を削除しつつ、上限のトークン数以下の会話を実現します。<br>モデル利用時にトークンを管理する一例として、ご参考になれば幸いです。  </p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/cognitive-services/openai/how-to/chatgpt?pivots=programming-language-chat-completions#managing-convesations">ChatGPT および GPT-4 モデルの操作方法の説明 : 会話の管理</a><blockquote>

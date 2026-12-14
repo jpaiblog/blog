@@ -147,7 +147,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:25:38.344Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -203,28 +203,28 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>この記事では、 Azure OpenAI Service のデプロイの種類のひとつである Provisioned (プロビジョニング済み) について説明します。</p>
+      <p>この記事では、 Azure OpenAI Service のデプロイの種類のひとつである Provisioned (プロビジョニング済み) について説明します。</p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h2 id="Provisioned-プロビジョニング済み-のデプロイの概要"><a href="#Provisioned-プロビジョニング済み-のデプロイの概要" class="headerlink" title="Provisioned (プロビジョニング済み) のデプロイの概要"></a>Provisioned (プロビジョニング済み) のデプロイの概要</h2><p>Azure OpenAI Service では、モデルをデプロイする際に<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/deployment-types">デプロイの種類</a>を選択します。その中で今回紹介するのは “プロビジョニング済み” (Provisioned または Provisioned-managed) のデプロイです。</p>
+<h2 id="Provisioned-プロビジョニング済み-のデプロイの概要" data-numbered-heading><a href="#Provisioned-プロビジョニング済み-のデプロイの概要" class="headerlink" title="Provisioned (プロビジョニング済み) のデプロイの概要"></a><span class="heading-number">1.</span> Provisioned (プロビジョニング済み) のデプロイの概要</h2><p>Azure OpenAI Service では、モデルをデプロイする際に<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/deployment-types">デプロイの種類</a>を選択します。その中で今回紹介するのは “プロビジョニング済み” (Provisioned または Provisioned-managed) のデプロイです。</p>
 <p><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/openai/concepts/provisioned-migration">2024年8月の更新</a>により、広く一般に Provisioned のデプロイが利用できるようになりました (それ以前は、Microsoft のアカウントチームを通じて個別でリクエストが必要でした)。これに伴い、利用方法や料金体系も変更となっています。</p>
-<h3 id="新しい-Provisioned-のポイント"><a href="#新しい-Provisioned-のポイント" class="headerlink" title="新しい Provisioned のポイント"></a>新しい Provisioned のポイント</h3><ol>
+<h3 id="新しい-Provisioned-のポイント" data-numbered-heading><a href="#新しい-Provisioned-のポイント" class="headerlink" title="新しい Provisioned のポイント"></a><span class="heading-number">1.1</span> 新しい Provisioned のポイント</h3><ol>
 <li>ユーザーは<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/openai/concepts/provisioned-throughput#model-independent-quota">割り当てられたクォータ</a>の範囲で、デプロイの種類:Provisioned-managed のデプロイを作成することができます</li>
 <li>Provisioned-managed のデプロイを作成すると、<strong>ユニット数および利用時間に応じた課金が発生します</strong> (処理されたトークン数に基づく従量課金ではありません)</li>
 <li>(必要に応じて) 月単位または年単位で予約 (Reservation) を購入することで料金が割り引かれます</li>
 <li>時間単位の課金を停止するにはデプロイを削除します</li>
 </ol>
-<h3 id="時間単位の課金について"><a href="#時間単位の課金について" class="headerlink" title="時間単位の課金について"></a>時間単位の課金について</h3><p>Provisioned のデプロイでは、指定されたユニット (Provisioned Throughput Unit, PTU) の数に応じて、ハードウェアの処理容量 (キャパシティ) が占有されます。これにより、トークン数に応じた従量課金 (Standard, Global Standard) のデプロイよりも安定したパフォーマンスが見込める一方で、高性能なハードウェアを占有するために比較的高い単価となっています (1 ユニット、 1 時間当たり 2 USD など)。また、モデル毎に最低ユニット数が決まっており、例えば gpt-4o mini であれば 25 PTU が最小単位であるため、時間単位の課金では最低でも 25 * 2 &#x3D; <strong>50 USD</strong> が 1 時間ごとに課金されます。<br>※最新の価格は<a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/cognitive-services/openai-service/">Azure OpenAI Service の価格</a>をご参照ください。</p>
-<h3 id="利用可能なリージョンやモデルについて"><a href="#利用可能なリージョンやモデルについて" class="headerlink" title="利用可能なリージョンやモデルについて"></a>利用可能なリージョンやモデルについて</h3><p>リージョンやモデル、バージョンによって、Provisioned のデプロイの利用可否は異なります。例えば、東日本リージョンでは gpt-4o は Standard では提供されていませんが、Provisioned であれば提供されています。最新の提供状況については<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models">Azure OpenAI Service models</a>をご参照ください。</p>
-<h3 id="デプロイ時の表示について"><a href="#デプロイ時の表示について" class="headerlink" title="デプロイ時の表示について"></a>デプロイ時の表示について</h3><p>Azure OpenAI Studio からモデルをデプロイする際には、デプロイの種類は Provisioned-managed と表示されます。また、指定されたユニット数に応じた時間単位の課金額の見込みも確認できます。</p>
+<h3 id="時間単位の課金について" data-numbered-heading><a href="#時間単位の課金について" class="headerlink" title="時間単位の課金について"></a><span class="heading-number">1.2</span> 時間単位の課金について</h3><p>Provisioned のデプロイでは、指定されたユニット (Provisioned Throughput Unit, PTU) の数に応じて、ハードウェアの処理容量 (キャパシティ) が占有されます。これにより、トークン数に応じた従量課金 (Standard, Global Standard) のデプロイよりも安定したパフォーマンスが見込める一方で、高性能なハードウェアを占有するために比較的高い単価となっています (1 ユニット、 1 時間当たり 2 USD など)。また、モデル毎に最低ユニット数が決まっており、例えば gpt-4o mini であれば 25 PTU が最小単位であるため、時間単位の課金では最低でも 25 * 2 &#x3D; <strong>50 USD</strong> が 1 時間ごとに課金されます。<br>※最新の価格は<a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/cognitive-services/openai-service/">Azure OpenAI Service の価格</a>をご参照ください。</p>
+<h3 id="利用可能なリージョンやモデルについて" data-numbered-heading><a href="#利用可能なリージョンやモデルについて" class="headerlink" title="利用可能なリージョンやモデルについて"></a><span class="heading-number">1.3</span> 利用可能なリージョンやモデルについて</h3><p>リージョンやモデル、バージョンによって、Provisioned のデプロイの利用可否は異なります。例えば、東日本リージョンでは gpt-4o は Standard では提供されていませんが、Provisioned であれば提供されています。最新の提供状況については<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models">Azure OpenAI Service models</a>をご参照ください。</p>
+<h3 id="デプロイ時の表示について" data-numbered-heading><a href="#デプロイ時の表示について" class="headerlink" title="デプロイ時の表示について"></a><span class="heading-number">1.4</span> デプロイ時の表示について</h3><p>Azure OpenAI Studio からモデルをデプロイする際には、デプロイの種類は Provisioned-managed と表示されます。また、指定されたユニット数に応じた時間単位の課金額の見込みも確認できます。</p>
 <ul>
 <li>Azure OpenAI Studio での表示例:</li>
 </ul>
 <img src="https://jpaiblog.github.io/images/AzureOpenAIService-Provisioned-Deployment/create-new-deployment.png" width=800px>  
 
-<h2 id="Provisioned-のデプロイを制限する方法"><a href="#Provisioned-のデプロイを制限する方法" class="headerlink" title="Provisioned のデプロイを制限する方法"></a>Provisioned のデプロイを制限する方法</h2><p>Azure サブスクリプションで Provisioned のデプロイを作成できないように制限する必要がある場合は、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/governance/policy/overview">Azure Policy</a> により利用可能なデプロイの種類を限定できます。</p>
+<h2 id="Provisioned-のデプロイを制限する方法" data-numbered-heading><a href="#Provisioned-のデプロイを制限する方法" class="headerlink" title="Provisioned のデプロイを制限する方法"></a><span class="heading-number">2.</span> Provisioned のデプロイを制限する方法</h2><p>Azure サブスクリプションで Provisioned のデプロイを作成できないように制限する必要がある場合は、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/governance/policy/overview">Azure Policy</a> により利用可能なデプロイの種類を限定できます。</p>
 <ul>
 <li><p>Provisioned のデプロイを禁止するポリシー定義の例:</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">    &quot;policyRule&quot;: &#123;</span><br><span class="line">        &quot;if&quot;: &#123;</span><br><span class="line">            &quot;allOf&quot;: [</span><br><span class="line">                &#123;</span><br><span class="line">                    &quot;field&quot;: &quot;type&quot;,</span><br><span class="line">                    &quot;equals&quot;: &quot;Microsoft.CognitiveServices/accounts/deployments&quot;</span><br><span class="line">                &#125;,</span><br><span class="line">                &#123;</span><br><span class="line">                    &quot;field&quot;: &quot;Microsoft.CognitiveServices/accounts/deployments/sku.name&quot;,</span><br><span class="line">                    &quot;equals&quot;: &quot;ProvisionedManaged&quot;</span><br><span class="line">                &#125;</span><br><span class="line">            ]</span><br><span class="line">        &#125;,</span><br><span class="line">        &quot;then&quot;: &#123;</span><br><span class="line">            &quot;effect&quot;: &quot;Deny&quot;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>

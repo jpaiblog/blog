@@ -146,7 +146,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:25:38.344Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -202,12 +202,12 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>仮想ネットワーク挿入 (network injection) を構成した Microsoft Foundry リソースを削除した後、エージェント用サブネットが <code>InUseSubnetCannotBeDeleted</code> で削除できなくなることがあります。この記事では、削除の順序と事前に確認するリソース ロック、消去 (purge) 後もサブネットを削除できない場合の対処をご紹介します。同じ名前で再作成できない場合や、設計段階での回避方法についてもご案内します。</p>
+      <p>仮想ネットワーク挿入 (network injection) を構成した Microsoft Foundry リソースを削除した後、エージェント用サブネットが <code>InUseSubnetCannotBeDeleted</code> で削除できなくなることがあります。この記事では、削除の順序と事前に確認するリソース ロック、消去 (purge) 後もサブネットを削除できない場合の対処をご紹介します。同じ名前で再作成できない場合や、設計段階での回避方法についてもご案内します。</p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h2 id="何が起きているのか"><a href="#何が起きているのか" class="headerlink" title="何が起きているのか"></a>何が起きているのか</h2><p>次のどちらかのエラーに遭遇した場合、原因は同じです。</p>
+<h2 id="何が起きているのか" data-numbered-heading><a href="#何が起きているのか" class="headerlink" title="何が起きているのか"></a><span class="heading-number">1.</span> 何が起きているのか</h2><p>次のどちらかのエラーに遭遇した場合、原因は同じです。</p>
 <p>サブネットまたは仮想ネットワークを削除しようとしたとき:</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(InUseSubnetCannotBeDeleted) Subnet &lt;agent-subnet&gt; is in use by /subscriptions/&lt;subscription-id&gt;/resourceGroups/&lt;resource-group&gt;/providers/Microsoft.Network/virtualNetworks/&lt;vnet-name&gt;/subnets/&lt;agent-subnet&gt;/serviceAssociationLinks/legionservicelink and cannot be deleted.</span><br></pre></td></tr></table></figure>
 
@@ -267,7 +267,7 @@
 <br>
 
 <hr>
-<h2 id="正しい削除順序"><a href="#正しい削除順序" class="headerlink" title="正しい削除順序"></a>正しい削除順序</h2><p><strong>削除を始める前にリソース ロックを確認する</strong></p>
+<h2 id="正しい削除順序" data-numbered-heading><a href="#正しい削除順序" class="headerlink" title="正しい削除順序"></a><span class="heading-number">2.</span> 正しい削除順序</h2><p><strong>削除を始める前にリソース ロックを確認する</strong></p>
 <p>まず、委任されたエージェント用サブネットに <strong>削除</strong> ロック (<code>CanNotDelete</code>) が適用されていないか確認します。<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/management/lock-resources#lock-inheritance">ロックは親のスコープから継承される</a> ため、仮想ネットワーク (VNet)、VNet を含むリソース グループ、サブスクリプションも確認してください。Foundry と VNet が別のリソース グループにある場合は、VNet 側のロックも確認します。</p>
 <p>削除ロックがあると、Azure による SAL の解放が妨げられることがあります。影響範囲を確認し、ロックの管理者の承認を得たうえで、対象のロックを削除作業の前に一時的に解除します。作業が完了したら、残すリソースやリソース グループなどに必要なロックを戻してください。</p>
 <table>
@@ -341,7 +341,7 @@
 <br>
 
 <hr>
-<h2 id="capability-host-を削除する"><a href="#capability-host-を削除する" class="headerlink" title="capability host を削除する"></a>capability host を削除する</h2><p>アカウントを残したまま capability host だけを作り直す場合の手順です。環境ごと破棄する場合は、この節を飛ばして次の消去 (purge) に進んで構いません。</p>
+<h2 id="capability-host-を削除する" data-numbered-heading><a href="#capability-host-を削除する" class="headerlink" title="capability host を削除する"></a><span class="heading-number">3.</span> capability host を削除する</h2><p>アカウントを残したまま capability host だけを作り直す場合の手順です。環境ごと破棄する場合は、この節を飛ばして次の消去 (purge) に進んで構いません。</p>
 <p>capability host の一覧取得と削除は ARM の REST API で行います。アカウント側とプロジェクト側で別の操作グループとして公開されており、本記事では API バージョン <code>2025-06-01</code> を使用します (公開サンプルの <a target="_blank" rel="noopener" href="https://github.com/microsoft-foundry/foundry-samples/blob/main/infrastructure/infrastructure-setup-bicep/15-private-network-standard-agent-setup/deleteCapHost.sh">deleteCapHost.sh</a> と <a target="_blank" rel="noopener" href="https://github.com/microsoft-foundry/foundry-samples/blob/main/infrastructure/infrastructure-setup-bicep/deployment-tools/cleanup/cleanup.ps1">cleanup.ps1</a> は <code>2025-04-01-preview</code> を使用しています)。</p>
 <p>以下のコマンド例は <code>az rest</code> を使います。ログイン中の資格情報でトークンが自動付与されます。URL が長くなるため、先に共通部分を変数にしておきます。書き換えるのはこの 3 行だけです。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">SUB=&lt;subscription-id&gt;</span><br><span class="line">RG=&lt;foundry-rg&gt;</span><br><span class="line">ACC=&lt;foundry-account-name&gt;</span><br><span class="line"></span><br><span class="line">API=2025-06-01</span><br><span class="line">BASE=<span class="string">&quot;https://management.azure.com/subscriptions/<span class="variable">$SUB</span>/resourceGroups/<span class="variable">$RG</span>/providers/Microsoft.CognitiveServices/accounts/<span class="variable">$ACC</span>&quot;</span></span><br></pre></td></tr></table></figure>
@@ -408,7 +408,7 @@
 <br>
 
 <hr>
-<h2 id="消去-purge-を実行する"><a href="#消去-purge-を実行する" class="headerlink" title="消去 (purge) を実行する"></a>消去 (purge) を実行する</h2><p>削除 (delete) はリソースを即座に完全消滅させるものではなく、48 時間はソフト削除の状態で保持されます。<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/recover-purge-resources">削除された Microsoft Foundry リソースを回復または消去する</a> に次の記載があります。</p>
+<h2 id="消去-purge-を実行する" data-numbered-heading><a href="#消去-purge-を実行する" class="headerlink" title="消去 (purge) を実行する"></a><span class="heading-number">4.</span> 消去 (purge) を実行する</h2><p>削除 (delete) はリソースを即座に完全消滅させるものではなく、48 時間はソフト削除の状態で保持されます。<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/recover-purge-resources">削除された Microsoft Foundry リソースを回復または消去する</a> に次の記載があります。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">リソースを削除すると、同じ名前のリソースを 48 時間作成することはできません。同じ名前のリソースを作成するには、削除したリソースを消去する必要があります。</span><br></pre></td></tr></table></figure>
 
 <p>課金の観点でも消去 (purge) は重要です。同ドキュメントには次の記載もあります。</p>
@@ -436,7 +436,7 @@
 <br>
 
 <hr>
-<h2 id="SAL-の解放を確認する"><a href="#SAL-の解放を確認する" class="headerlink" title="SAL の解放を確認する"></a>SAL の解放を確認する</h2><p>消去 (purge) の完了と SAL の解放は別です。サブネットを削除または再利用する前に、次の参照用コマンドで <code>serviceAssociationLinks</code> を確認してください。コマンドが正常に終了し、出力が空であれば、サブネットに SAL は残っていません。</p>
+<h2 id="SAL-の解放を確認する" data-numbered-heading><a href="#SAL-の解放を確認する" class="headerlink" title="SAL の解放を確認する"></a><span class="heading-number">5.</span> SAL の解放を確認する</h2><p>消去 (purge) の完了と SAL の解放は別です。サブネットを削除または再利用する前に、次の参照用コマンドで <code>serviceAssociationLinks</code> を確認してください。コマンドが正常に終了し、出力が空であれば、サブネットに SAL は残っていません。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">az network vnet subnet show \</span><br><span class="line">  --resource-group &lt;vnet-rg&gt; \</span><br><span class="line">  --vnet-name &lt;vnet-name&gt; \</span><br><span class="line">  --name &lt;agent-subnet-name&gt; \</span><br><span class="line">  --query <span class="string">&quot;serviceAssociationLinks[].name&quot;</span> -o tsv</span><br></pre></td></tr></table></figure>
 
 <p>SAL の解放は非同期です。<a target="_blank" rel="noopener" href="https://github.com/microsoft-foundry/foundry-samples/tree/main/infrastructure/infrastructure-setup-bicep/deployment-tools/cleanup">クリーンアップ スクリプト</a> は最大 20 分待機しますが、同スクリプトの README では、サービス側の処理に最大 24 時間かかることがあると案内しています。20 分経過した時点で SAL が残っていても、それだけでは失敗とは限りません。</p>
@@ -457,7 +457,7 @@
 <br>
 
 <hr>
-<h2 id="同じ名前で再作成できない場合"><a href="#同じ名前で再作成できない場合" class="headerlink" title="同じ名前で再作成できない場合"></a>同じ名前で再作成できない場合</h2><p><strong>「消去 (purge) してから 48 時間待てば同じ名前で作成できる」わけではありません。</strong> 48 時間は削除 (delete) を起点としたソフト削除の保持期間であり、消去を実施した時点で名前の予約は解放されます。逆に、消去していなければ 48 時間の経過を待っても同じ名前では作成できません。前述の公式ドキュメントの記載も、待つことではなく消去することを条件としています。</p>
+<h2 id="同じ名前で再作成できない場合" data-numbered-heading><a href="#同じ名前で再作成できない場合" class="headerlink" title="同じ名前で再作成できない場合"></a><span class="heading-number">6.</span> 同じ名前で再作成できない場合</h2><p><strong>「消去 (purge) してから 48 時間待てば同じ名前で作成できる」わけではありません。</strong> 48 時間は削除 (delete) を起点としたソフト削除の保持期間であり、消去を実施した時点で名前の予約は解放されます。逆に、消去していなければ 48 時間の経過を待っても同じ名前では作成できません。前述の公式ドキュメントの記載も、待つことではなく消去することを条件としています。</p>
 <p>それでも同じ名前での作成が失敗する場合は、作成が途中で失敗したときの capability host がアカウント側に残っている可能性があります。とくに <code>Microsoft.App</code> と <code>Microsoft.ContainerService</code> のリソース プロバイダーが未登録のまま作成した場合、アカウントの作成要求はいったん受け付けられた後に失敗します。<a target="_blank" rel="noopener" href="https://github.com/microsoft-foundry/foundry-samples/tree/main/infrastructure/infrastructure-setup-bicep/15-private-network-standard-agent-setup">Bicep サンプル</a> の README に次の警告があります。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Microsoft.App and Microsoft.ContainerService are mandatory for network injection. When networkInjections.scenario=&#x27;agent&#x27; is used,</span><br><span class="line">the capability host is created on the agent subnet&#x27;s Azure Container Apps environment. If either provider is in NotRegistered, the</span><br><span class="line">failure surfaces after the Foundry account resource is already accepted - the account reaches provisioningState: Failed ... and must</span><br><span class="line">be cleaned up before retrying.</span><br></pre></td></tr></table></figure>
 
@@ -489,7 +489,7 @@
 <br>
 
 <hr>
-<h2 id="設計で回避する"><a href="#設計で回避する" class="headerlink" title="設計で回避する"></a>設計で回避する</h2><p>環境を繰り返し作り直す場合は、削除前のロック確認に加えて、次の構成もご検討ください。</p>
+<h2 id="設計で回避する" data-numbered-heading><a href="#設計で回避する" class="headerlink" title="設計で回避する"></a><span class="heading-number">7.</span> 設計で回避する</h2><p>環境を繰り返し作り直す場合は、削除前のロック確認に加えて、次の構成もご検討ください。</p>
 <p><strong>1. 仮想ネットワークを Foundry とは別のリソース グループに置く</strong></p>
 <p>同一リソース グループである必要はないことが、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/virtual-networks">Foundry Agent Service のプライベート ネットワークを設定する</a> の FAQ に明記されています。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">仮想ネットワークは Foundry リソースと同じリソース グループに存在する必要がありますか?</span><br><span class="line"></span><br><span class="line">いいえ。仮想ネットワークと Foundry リソースは同じリソース グループ内に存在する必要はありませんが、同じリージョンに存在する必要があります。</span><br></pre></td></tr></table></figure>

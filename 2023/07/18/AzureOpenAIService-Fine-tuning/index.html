@@ -144,7 +144,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:25:38.344Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -200,7 +200,7 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>この記事は、Azure OpenAI Service で実施可能である Fine-tuning の 2023 年 7 月 14 日現在の状況についてご紹介します。</p>
+      <p>この記事は、Azure OpenAI Service で実施可能である Fine-tuning の 2023 年 7 月 14 日現在の状況についてご紹介します。</p>
 <span id="more"></span>
 
 <br>
@@ -208,12 +208,12 @@
 <!-- TrackingID#2306290060002036 -->
 
 <hr>
-<h2 id="Fine-tuning-微調整-とは"><a href="#Fine-tuning-微調整-とは" class="headerlink" title="Fine-tuning (微調整)とは"></a>Fine-tuning (微調整)とは</h2><p>Azure OpenAI Service では、Fine-tuning (微調整)という機能が提供されています。</p>
+<h2 id="Fine-tuning-微調整-とは" data-numbered-heading><a href="#Fine-tuning-微調整-とは" class="headerlink" title="Fine-tuning (微調整)とは"></a><span class="heading-number">1.</span> Fine-tuning (微調整)とは</h2><p>Azure OpenAI Service では、Fine-tuning (微調整)という機能が提供されています。</p>
 <p><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/cognitive-services/openai/how-to/fine-tuning?pivots=programming-language-studio">Azure OpenAI Service を使用してモデルをカスタマイズする方法</a>  </p>
 <blockquote>
 <p>“微調整” と呼ばれるプロセスを使用して、個人用データセットに合わせてモデルを調整できます。  </p>
 </blockquote>
-<h2 id="Fine-tuning-微調整-の現状"><a href="#Fine-tuning-微調整-の現状" class="headerlink" title="Fine-tuning (微調整)の現状"></a>Fine-tuning (微調整)の現状</h2><p>2023 年 7 月 14 日現在、 下記ドキュメントにも記載の通り、微調整 (Fine-tuning) されたモデルを実行可能なリージョンは現状ありません (いずれのリージョンも N&#x2F;A となっています)。</p>
+<h2 id="Fine-tuning-微調整-の現状" data-numbered-heading><a href="#Fine-tuning-微調整-の現状" class="headerlink" title="Fine-tuning (微調整)の現状"></a><span class="heading-number">2.</span> Fine-tuning (微調整)の現状</h2><p>2023 年 7 月 14 日現在、 下記ドキュメントにも記載の通り、微調整 (Fine-tuning) されたモデルを実行可能なリージョンは現状ありません (いずれのリージョンも N&#x2F;A となっています)。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/cognitive-services/openai/concepts/models#model-summary-table-and-region-availability">Model Summary table and region availability : Fine-Tuning Regions</a></li>
 </ul>
@@ -225,7 +225,7 @@
 </blockquote>
 </li>
 </ul>
-<h2 id="Fine-tuning-微調整-の一般的な位置付け"><a href="#Fine-tuning-微調整-の一般的な位置付け" class="headerlink" title="Fine-tuning (微調整)の一般的な位置付け"></a>Fine-tuning (微調整)の一般的な位置付け</h2><p>補足事項といたしまして、ここで一般的な Fine-tuning の位置付けについて説明します。<br>一般的に、微調整 (Fine-tuning) は最後の手段 (last resort) と位置付けられます。<br>Fine-tuning の検討の前に、プロンプトを工夫 (プロンプト エンジニアリングを実施) することが推奨されています。</p>
+<h2 id="Fine-tuning-微調整-の一般的な位置付け" data-numbered-heading><a href="#Fine-tuning-微調整-の一般的な位置付け" class="headerlink" title="Fine-tuning (微調整)の一般的な位置付け"></a><span class="heading-number">3.</span> Fine-tuning (微調整)の一般的な位置付け</h2><p>補足事項といたしまして、ここで一般的な Fine-tuning の位置付けについて説明します。<br>一般的に、微調整 (Fine-tuning) は最後の手段 (last resort) と位置付けられます。<br>Fine-tuning の検討の前に、プロンプトを工夫 (プロンプト エンジニアリングを実施) することが推奨されています。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/cognitive-services/openai/concepts/prompt-engineering">プロンプト エンジニアリングの概要</a>    </li>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/cognitive-services/openai/concepts/advanced-prompt-engineering?pivots=programming-language-chat-completions">プロンプト エンジニアリングの手法</a></li>
@@ -235,7 +235,7 @@
 <ul>
 <li><a target="_blank" rel="noopener" href="https://youtu.be/tFgqdHKsOME">Azure OpenAI Developers セミナー</a><br>※プロンプト エンジニアリングや Fine-tuning については動画の 22:25 頃から確認できます。</li>
 </ul>
-<h2 id="Fine-tuning-微調整-の代替手段"><a href="#Fine-tuning-微調整-の代替手段" class="headerlink" title="Fine-tuning (微調整)の代替手段"></a>Fine-tuning (微調整)の代替手段</h2><p>Fine-tuning の目的が「内部情報の活用」である場合、Azure OpenAI 以外のサービスと組み合わせた手法があります。</p>
+<h2 id="Fine-tuning-微調整-の代替手段" data-numbered-heading><a href="#Fine-tuning-微調整-の代替手段" class="headerlink" title="Fine-tuning (微調整)の代替手段"></a><span class="heading-number">4.</span> Fine-tuning (微調整)の代替手段</h2><p>Fine-tuning の目的が「内部情報の活用」である場合、Azure OpenAI 以外のサービスと組み合わせた手法があります。</p>
 <p>具体的には、「独自データ」を格納した Azure Cognitive Search と組み合わせることにより、Fine-tuning を使用せずに、基本モデルを使用して内部情報に基づいた回答文を生成できます。<br>さらに、回答を提示する際に、Bing AI チャットのように、回答のソースとなるドキュメントへのポインターを表示することも可能です。  </p>
 <ul>
 <li><p>Azure OpenAI Service×Cognitive Searchでの独自データを利用したボット</p>

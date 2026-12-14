@@ -147,7 +147,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:25:38.344Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -203,12 +203,12 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>Custom Vision の Advanced Training の利用方法をご紹介します。</p>
+      <p>Custom Vision の Advanced Training の利用方法をご紹介します。</p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h1 id="Custom-Vision-モデル作成"><a href="#Custom-Vision-モデル作成" class="headerlink" title="Custom Vision モデル作成"></a>Custom Vision モデル作成</h1><p>Custom Vision ポータル (<a target="_blank" rel="noopener" href="https://www.customvision.ai/">https://www.customvision.ai/</a>) を使用して、画像のクラス分類 &#x2F; または 物体検出のモデル作成が可能です。一連の流れについては、以下のドキュメントをご参照ください。</p>
+<h1 id="Custom-Vision-モデル作成" data-numbered-heading><a href="#Custom-Vision-モデル作成" class="headerlink" title="Custom Vision モデル作成"></a><span class="heading-number">1.</span> Custom Vision モデル作成</h1><p>Custom Vision ポータル (<a target="_blank" rel="noopener" href="https://www.customvision.ai/">https://www.customvision.ai/</a>) を使用して、画像のクラス分類 &#x2F; または 物体検出のモデル作成が可能です。一連の流れについては、以下のドキュメントをご参照ください。</p>
 <ul>
 <li><p><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier">クイックスタート: Custom Vision Web ポータルを使用して画像分類器モデルを構築する</a></p>
 </li>
@@ -216,9 +216,9 @@
 </li>
 </ul>
 <p>モデルトレーニングでは “Quick Training” &#x2F; “Advanced Training” のどちらかのタイプを選択可能です。上記ドキュメントは、比較的短時間で完了する Quick Training を前提として記載されていますが、この記事では、Advanced Training の利用手順をご案内します。</p>
-<h1 id="Advanced-Training-の利用手順"><a href="#Advanced-Training-の利用手順" class="headerlink" title="Advanced Training の利用手順"></a>Advanced Training の利用手順</h1><h3 id="1-Train-ボタンクリック"><a href="#1-Train-ボタンクリック" class="headerlink" title="(1)  [Train] ボタンクリック"></a>(1)  [Train] ボタンクリック</h3><p>Custom Vision ポータル (<a target="_blank" rel="noopener" href="https://www.customvision.ai/">https://www.customvision.ai/</a>) 上で、<br>トレーニングデータをアップロードした後、画面右上の [Train] ボタンをクリックします。</p>
+<h1 id="Advanced-Training-の利用手順" data-numbered-heading><a href="#Advanced-Training-の利用手順" class="headerlink" title="Advanced Training の利用手順"></a><span class="heading-number">2.</span> Advanced Training の利用手順</h1><h3 id="1-Train-ボタンクリック" data-numbered-heading><a href="#1-Train-ボタンクリック" class="headerlink" title="(1)  [Train] ボタンクリック"></a><span class="heading-number">2.0.1</span> (1)  [Train] ボタンクリック</h3><p>Custom Vision ポータル (<a target="_blank" rel="noopener" href="https://www.customvision.ai/">https://www.customvision.ai/</a>) 上で、<br>トレーニングデータをアップロードした後、画面右上の [Train] ボタンをクリックします。</p>
 <p><img src="https://jpaiblog.github.io/images/how-to-use-advanced-training/cv-advanced-01.png" alt="cv-advanced-01" title="cv-advanced-01"> </p>
-<h3 id="2-Advanced-Training-の設定"><a href="#2-Advanced-Training-の設定" class="headerlink" title="(2) [Advanced Training] の設定"></a>(2) [Advanced Training] の設定</h3><p>[Train] ボタンクリックで表示される子画面上で、Training Types：[Advanced Training] を選択します。</p>
+<h3 id="2-Advanced-Training-の設定" data-numbered-heading><a href="#2-Advanced-Training-の設定" class="headerlink" title="(2) [Advanced Training] の設定"></a><span class="heading-number">2.0.2</span> (2) [Advanced Training] の設定</h3><p>[Train] ボタンクリックで表示される子画面上で、Training Types：[Advanced Training] を選択します。</p>
 <p><img src="https://jpaiblog.github.io/images/how-to-use-advanced-training/cv-advanced-02.png" alt="cv-advanced-02" title="cv-advanced-02"> </p>
 <p>Custom Vision では、トレーニング時間あたりの課金を設定させて頂いております。</p>
 <ul>
@@ -229,7 +229,7 @@
 <p>また、Advanced Training が完了次第、メールでお知らせすることが可能です。</p>
 <p>お知らせ機能を利用する場合には、[Send me an email notification after training completes] のチェックボックスをクリックして、任意の Email address を記載してください。</p>
 <p>[Train] ボタンをクリックするとトレーニングが始まります。誠に恐れ入りますが、トレーニング進捗や完了までの残り時間などの表示機能のご提供はありません。前述の メールでのトレーニング完了お知らせ機能のご利用をご検討ください、</p>
-<h1 id="お問い合わせについて"><a href="#お問い合わせについて" class="headerlink" title="お問い合わせについて"></a>お問い合わせについて</h1><p>リソース個別の技術的なご質問については、<a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/support/plans/">DEVELOPER サポートプラン</a> 以上のサポートプランをご契約いただき、Azure ポータルからお問い合わせください。</p>
+<h1 id="お問い合わせについて" data-numbered-heading><a href="#お問い合わせについて" class="headerlink" title="お問い合わせについて"></a><span class="heading-number">3.</span> お問い合わせについて</h1><p>リソース個別の技術的なご質問については、<a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/support/plans/">DEVELOPER サポートプラン</a> 以上のサポートプランをご契約いただき、Azure ポータルからお問い合わせください。</p>
 <p>なお、Azure ポータルからの起票時に選択されたサブスクリプションと、同じサブスクリプションに含まれるリソースではない場合は、調査をお承りすることができませんのでご注意ください。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://jpaztech.github.io/blog/information/Different-subscriptions-research/">問い合わせ起票時のセキュリティ チェックの強化について</a></li>

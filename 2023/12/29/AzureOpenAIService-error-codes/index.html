@@ -144,7 +144,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:25:38.344Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -200,19 +200,19 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>この記事では、Azure OpenAI Service の使用中に発生する可能性がある一般的なエラー コードの内容や原因、解決策についてご紹介します。 </p>
+      <p>この記事では、Azure OpenAI Service の使用中に発生する可能性がある一般的なエラー コードの内容や原因、解決策についてご紹介します。 </p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h2 id="HTTP-400-エラー-x2F-Bad-Request"><a href="#HTTP-400-エラー-x2F-Bad-Request" class="headerlink" title="HTTP 400 エラー &#x2F; Bad Request"></a>HTTP 400 エラー &#x2F; Bad Request</h2><p>このエラーは、クライアント側から送信したリクエストに問題があることを示します。<br>原因として、プロンプトの誤入力、プロンプトがコンテンツフィルターによりブロックされている可能性が挙げられます。</p>
+<h2 id="HTTP-400-エラー-x2F-Bad-Request" data-numbered-heading><a href="#HTTP-400-エラー-x2F-Bad-Request" class="headerlink" title="HTTP 400 エラー &#x2F; Bad Request"></a><span class="heading-number">1.</span> HTTP 400 エラー &#x2F; Bad Request</h2><p>このエラーは、クライアント側から送信したリクエストに問題があることを示します。<br>原因として、プロンプトの誤入力、プロンプトがコンテンツフィルターによりブロックされている可能性が挙げられます。</p>
 <p><strong>対処方法：</strong> </p>
 <ul>
 <li>クライアント側から送信したプロンプトを見直してください (Jsonペイロードの形式や、パラメーターのミススペルなど)</li>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/openai/concepts/content-filter?tabs=warning,python">コンテンツのフィルター処理</a> の設定を確認し、必要に応じてレベルを調整してください。  <br></li>
 </ul>
 <hr>
-<h2 id="HTTP-401-エラー-x2F-Unauthorized"><a href="#HTTP-401-エラー-x2F-Unauthorized" class="headerlink" title="HTTP 401 エラー &#x2F; Unauthorized"></a>HTTP 401 エラー &#x2F; Unauthorized</h2><p>このエラーは、認証に問題が発生していることを示します。<br>原因として、Azure OpenAI Service へのリクエストに必要な API キーなどの認証情報に誤りがある可能性が挙げられます。  </p>
+<h2 id="HTTP-401-エラー-x2F-Unauthorized" data-numbered-heading><a href="#HTTP-401-エラー-x2F-Unauthorized" class="headerlink" title="HTTP 401 エラー &#x2F; Unauthorized"></a><span class="heading-number">2.</span> HTTP 401 エラー &#x2F; Unauthorized</h2><p>このエラーは、認証に問題が発生していることを示します。<br>原因として、Azure OpenAI Service へのリクエストに必要な API キーなどの認証情報に誤りがある可能性が挙げられます。  </p>
 <p>例：リクエスト時にキーが含まれていない、キーに余分なスペースや欠落文字がある、アクセス トークンの有効期限が切れている、必要なロールが割り当てられていない  </p>
 <p><strong>対処方法：</strong><br>API キー 認証をご使用の場合は、リクエスト時に必要なENDPOINT, API-KEY, DEPLOYMENT-NAME が正しいかどうかをご確認ください。<br>確認方法は、以下の公開情報をご参照ください。  </p>
 <ul>
@@ -223,13 +223,13 @@
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/managed-identity">Cognitive Services User ロールに自分自身を割り当てる | マネージド ID を使用して Azure OpenAI Service を構成する方法</a>  <br></li>
 </ul>
 <hr>
-<h2 id="HTTP-403-エラー-x2F-Forbidden"><a href="#HTTP-403-エラー-x2F-Forbidden" class="headerlink" title="HTTP 403 エラー &#x2F; Forbidden"></a>HTTP 403 エラー &#x2F; Forbidden</h2><p>このエラーは、ネットワーク制限により生じている可能性があります。</p>
+<h2 id="HTTP-403-エラー-x2F-Forbidden" data-numbered-heading><a href="#HTTP-403-エラー-x2F-Forbidden" class="headerlink" title="HTTP 403 エラー &#x2F; Forbidden"></a><span class="heading-number">3.</span> HTTP 403 エラー &#x2F; Forbidden</h2><p>このエラーは、ネットワーク制限により生じている可能性があります。</p>
 <p><strong>対処方法：</strong></p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/cognitive-services-virtual-networks?context=/azure/ai-services/openai/context/context&tabs=portal#manage-default-network-access-rules">Azure OpenAI Service リソースに設定したネットワーク設定</a> を確認します。  <br></li>
 </ul>
 <hr>
-<h2 id="HTTP-404-エラー-x2F-Not-Found"><a href="#HTTP-404-エラー-x2F-Not-Found" class="headerlink" title="HTTP 404 エラー &#x2F; Not Found"></a>HTTP 404 エラー &#x2F; Not Found</h2><p>このエラーは、クライアント側の要求で指定されたリソースが、サーバー側で見つけられなかったことを示します。 <br /><br>原因として、API エンドポイントが正しくないといったことが挙げられます。 </p>
+<h2 id="HTTP-404-エラー-x2F-Not-Found" data-numbered-heading><a href="#HTTP-404-エラー-x2F-Not-Found" class="headerlink" title="HTTP 404 エラー &#x2F; Not Found"></a><span class="heading-number">4.</span> HTTP 404 エラー &#x2F; Not Found</h2><p>このエラーは、クライアント側の要求で指定されたリソースが、サーバー側で見つけられなかったことを示します。 <br /><br>原因として、API エンドポイントが正しくないといったことが挙げられます。 </p>
 <p><strong>対処方法：</strong></p>
 <ul>
 <li><p><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/openai/reference">API リファレンス</a> や SDK リファレンスを参照し、API エンドポイントの指定が正しいことを確認します</p>
@@ -245,7 +245,7 @@
 <br>
 
 <hr>
-<h2 id="HTTP-408-エラー-x2F-Request-Timeout"><a href="#HTTP-408-エラー-x2F-Request-Timeout" class="headerlink" title="HTTP 408 エラー &#x2F; Request Timeout"></a>HTTP 408 エラー &#x2F; Request Timeout</h2><p>このエラーは、サーバー側の応答がない、ネットワーク接続が不安定などでリクエストがタイムアウトしたことを示します。<br /><br>原因として、クライアント側のインターネット接続の速度が遅い、大きな要求の送信に時間がかかりすぎている、サーバー側に要求の処理に遅延を引き起こす何らかの問題がある、などが挙げられます。 </p>
+<h2 id="HTTP-408-エラー-x2F-Request-Timeout" data-numbered-heading><a href="#HTTP-408-エラー-x2F-Request-Timeout" class="headerlink" title="HTTP 408 エラー &#x2F; Request Timeout"></a><span class="heading-number">5.</span> HTTP 408 エラー &#x2F; Request Timeout</h2><p>このエラーは、サーバー側の応答がない、ネットワーク接続が不安定などでリクエストがタイムアウトしたことを示します。<br /><br>原因として、クライアント側のインターネット接続の速度が遅い、大きな要求の送信に時間がかかりすぎている、サーバー側に要求の処理に遅延を引き起こす何らかの問題がある、などが挙げられます。 </p>
 <p><strong>対処方法：</strong> </p>
 <ul>
 <li>ご利用のインターネット環境において、リクエストを送信するのに十分な安定性と速度があることをご確認ください。そのうえで、再度リクエストを送信しエラーが解消するかどうかをご確認ください。</li>
@@ -253,7 +253,7 @@
 <li>Chat Completions API を使用している場合は、API リクエストを行う際に stream&#x3D;true を設定することを検討してください。これにより、サーバー側は、部分的な結果が利用可能になったときに送信できるため、タイムアウトの可能性が低減します。  <br></li>
 </ul>
 <hr>
-<h2 id="HTTP-429-エラー-x2F-Too-Many-Requests"><a href="#HTTP-429-エラー-x2F-Too-Many-Requests" class="headerlink" title="HTTP 429 エラー &#x2F; Too Many Requests"></a>HTTP 429 エラー &#x2F; Too Many Requests</h2><p>このエラーは、定義されたレート制限を超過していることや、バックエンドサービスがスケーリング中であることを示します。<br/><br>原因として、モデルデプロイに割り当てられているクォーターの TPM (Tokens-per-Minute) が少ない場合や、Azure OpenAI サービスが需要に合わせてスケールアップしているときにスローされ、必要なスケールに達しなかった一時的なエラーの可能性が挙げられます。</p>
+<h2 id="HTTP-429-エラー-x2F-Too-Many-Requests" data-numbered-heading><a href="#HTTP-429-エラー-x2F-Too-Many-Requests" class="headerlink" title="HTTP 429 エラー &#x2F; Too Many Requests"></a><span class="heading-number">6.</span> HTTP 429 エラー &#x2F; Too Many Requests</h2><p>このエラーは、定義されたレート制限を超過していることや、バックエンドサービスがスケーリング中であることを示します。<br/><br>原因として、モデルデプロイに割り当てられているクォーターの TPM (Tokens-per-Minute) が少ない場合や、Azure OpenAI サービスが需要に合わせてスケールアップしているときにスローされ、必要なスケールに達しなかった一時的なエラーの可能性が挙げられます。</p>
 <p><strong>対処方法：</strong> </p>
 <ul>
 <li>モデルデプロイに対して割り当てている TPM のレート制限の変更を検討します。<br /><br><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/quota?tabs=rest#assign-quota">Azure OpenAI Service のクォータを管理する - Azure AI services | Microsoft Learn</a><blockquote>
@@ -275,7 +275,7 @@
 <li><p><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/quota?tabs=rest#rate-limit-best-practices">レート制限のベスト プラクティス</a>  </p>
 <br></li>
 </ul>
-<h2 id="HTTP-500-x2F-503-エラー-x2F-Service-Unavailable"><a href="#HTTP-500-x2F-503-エラー-x2F-Service-Unavailable" class="headerlink" title="HTTP 500 &#x2F; 503 エラー &#x2F; Service Unavailable"></a>HTTP 500 &#x2F; 503 エラー &#x2F; Service Unavailable</h2><p>このエラーは、サーバー側で問題が発生したことを表しており、以下のようなメッセージと共に応答されることがあります。<br /></p>
+<h2 id="HTTP-500-x2F-503-エラー-x2F-Service-Unavailable" data-numbered-heading><a href="#HTTP-500-x2F-503-エラー-x2F-Service-Unavailable" class="headerlink" title="HTTP 500 &#x2F; 503 エラー &#x2F; Service Unavailable"></a><span class="heading-number">7.</span> HTTP 500 &#x2F; 503 エラー &#x2F; Service Unavailable</h2><p>このエラーは、サーバー側で問題が発生したことを表しており、以下のようなメッセージと共に応答されることがあります。<br /></p>
 <blockquote>
 <p>“Service Unavailable”</p>
 </blockquote>

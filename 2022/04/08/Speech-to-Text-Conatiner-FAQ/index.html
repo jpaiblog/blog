@@ -144,7 +144,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:25:38.344Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -200,13 +200,13 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>Speech to Text のコンテナーに関する FAQ をまとめました。</p>
+      <p>Speech to Text のコンテナーに関する FAQ をまとめました。</p>
 <p>主にベースライン (標準) モデルのコンテナーに関する内容となります。カスタム モデルの場合は異なることがあります。</p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h2 id="コンテナーが起動しない、またはすぐに停止する"><a href="#コンテナーが起動しない、またはすぐに停止する" class="headerlink" title="コンテナーが起動しない、またはすぐに停止する"></a>コンテナーが起動しない、またはすぐに停止する</h2><p>まずはオプションを除いた最小限のパラメーター構成で動作を確認します。</p>
+<h2 id="コンテナーが起動しない、またはすぐに停止する" data-numbered-heading><a href="#コンテナーが起動しない、またはすぐに停止する" class="headerlink" title="コンテナーが起動しない、またはすぐに停止する"></a><span class="heading-number">1.</span> コンテナーが起動しない、またはすぐに停止する</h2><p>まずはオプションを除いた最小限のパラメーター構成で動作を確認します。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">docker run --rm -it -p 5000:5000 --memory 4g --cpus 4 \</span><br><span class="line">mcr.microsoft.com/azure-cognitive-services/speechservices/speech-to-text \</span><br><span class="line">Eula=accept \</span><br><span class="line">Billing=&#123;ENDPOINT_URI&#125; \</span><br><span class="line">ApiKey=&#123;API_KEY&#125;</span><br></pre></td></tr></table></figure>
 
 <ul>
@@ -230,14 +230,14 @@
 <ul>
 <li>例. <a target="_blank" rel="noopener" href="https://ark.intel.com/content/www/us/en/ark.html#@Processors">Intel Product Specifications</a>※Intel 社のサイトとなります</li>
 </ul>
-<h2 id="コンテナーは起動したが音声認識の結果が期待と異なる"><a href="#コンテナーは起動したが音声認識の結果が期待と異なる" class="headerlink" title="コンテナーは起動したが音声認識の結果が期待と異なる"></a>コンテナーは起動したが音声認識の結果が期待と異なる</h2><p>Speech to Text のコンテナーは言語ごとにコンテナーのイメージが分かれています。latest のタグは英語 (en-us) の最新イメージです。その他の言語については下記のリストから該当する言語のイメージを取得・実行する必要があります。</p>
+<h2 id="コンテナーは起動したが音声認識の結果が期待と異なる" data-numbered-heading><a href="#コンテナーは起動したが音声認識の結果が期待と異なる" class="headerlink" title="コンテナーは起動したが音声認識の結果が期待と異なる"></a><span class="heading-number">2.</span> コンテナーは起動したが音声認識の結果が期待と異なる</h2><p>Speech to Text のコンテナーは言語ごとにコンテナーのイメージが分かれています。latest のタグは英語 (en-us) の最新イメージです。その他の言語については下記のリストから該当する言語のイメージを取得・実行する必要があります。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/en-us/azure/cognitive-services/containers/container-image-tags?tabs=current#speech-to-text">Azure Cognitive Services container image tags and release notes</a></li>
 </ul>
 <p>日本語 (ja-jp) の場合のコマンド実行例:</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">docker run --rm -it -p 5000:5000 --memory 4g --cpus 4 \</span><br><span class="line">mcr.microsoft.com/azure-cognitive-services/speechservices/speech-to-text:3.0.0-amd64-ja-jp \</span><br><span class="line">Eula=accept \</span><br><span class="line">Billing=&#123;ENDPOINT_URI&#125; \</span><br><span class="line">ApiKey=&#123;API_KEY&#125;</span><br></pre></td></tr></table></figure>
 
-<h2 id="ホスト-OS-のディレクトリを指定したログの出力に失敗する"><a href="#ホスト-OS-のディレクトリを指定したログの出力に失敗する" class="headerlink" title="ホスト OS のディレクトリを指定したログの出力に失敗する"></a>ホスト OS のディレクトリを指定したログの出力に失敗する</h2><p>Speech to Text のコンテナーではディレクトリをマウントすることでホスト OS 上にログを出力することができます。</p>
+<h2 id="ホスト-OS-のディレクトリを指定したログの出力に失敗する" data-numbered-heading><a href="#ホスト-OS-のディレクトリを指定したログの出力に失敗する" class="headerlink" title="ホスト OS のディレクトリを指定したログの出力に失敗する"></a><span class="heading-number">3.</span> ホスト OS のディレクトリを指定したログの出力に失敗する</h2><p>Speech to Text のコンテナーではディレクトリをマウントすることでホスト OS 上にログを出力することができます。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/cognitive-services/speech-service/speech-container-configuration?tabs=stt#logging-settings">Speech Service コンテナーを構成する - Logging の設定</a><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">--mount type=bind,src=/home/azureuser/output,target=/output \</span><br></pre></td></tr></table></figure></li>
 </ul>
@@ -248,7 +248,7 @@
 <ul>
 <li>参考: <a target="_blank" rel="noopener" href="https://docs.docker.com/storage/bind-mounts/">Docker docs - Use bind mounts</a>※Docker のサイトとなります</li>
 </ul>
-<h2 id="起動後しばらく動作した後に停止する"><a href="#起動後しばらく動作した後に停止する" class="headerlink" title="起動後しばらく動作した後に停止する"></a>起動後しばらく動作した後に停止する</h2><p>コンテナーから課金 (Billing) エンドポイントへの接続に失敗している可能性があります。Speech to Text のコンテナーは利用量を定期的に Azure クラウドに報告する必要があり、一定時間接続に失敗すると動作を停止します。</p>
+<h2 id="起動後しばらく動作した後に停止する" data-numbered-heading><a href="#起動後しばらく動作した後に停止する" class="headerlink" title="起動後しばらく動作した後に停止する"></a><span class="heading-number">4.</span> 起動後しばらく動作した後に停止する</h2><p>コンテナーから課金 (Billing) エンドポイントへの接続に失敗している可能性があります。Speech to Text のコンテナーは利用量を定期的に Azure クラウドに報告する必要があり、一定時間接続に失敗すると動作を停止します。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/cognitive-services/speech-service/speech-container-howto?tabs=stt,csharp,simple-format#billing">課金エンドポイントへの接続について</a></li>
 </ul>

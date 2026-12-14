@@ -146,7 +146,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:25:38.344Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -202,13 +202,13 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>Speech Service の API、特に Text to Speech の API を Entra ID 認証で呼び出す方法について、Azure VM と curl を使用した場合の具体的な手順例をご紹介します。</p>
+      <p>Speech Service の API、特に Text to Speech の API を Entra ID 認証で呼び出す方法について、Azure VM と curl を使用した場合の具体的な手順例をご紹介します。</p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h1 id="Speech-Service-の-API-を-Entra-ID-認証で呼び出す方法"><a href="#Speech-Service-の-API-を-Entra-ID-認証で呼び出す方法" class="headerlink" title="Speech Service の API を Entra ID 認証で呼び出す方法"></a>Speech Service の API を Entra ID 認証で呼び出す方法</h1><p>Speech Service の API を Entra ID 認証で呼び出すには、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/what-are-ai-services">他の Azure AI services</a> とは異なり、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/speech-service/how-to-configure-azure-ad-auth?tabs=portal">認証トークンに追加の処理</a>が必要です。<br>この点を踏まえた具体的な手順例を以下にまとめていますので、アプリケーションへ組み込みいただく際の参考としてご利用ください。</p>
-<h2 id="事前準備"><a href="#事前準備" class="headerlink" title="事前準備"></a>事前準備</h2><ol>
+<h1 id="Speech-Service-の-API-を-Entra-ID-認証で呼び出す方法" data-numbered-heading><a href="#Speech-Service-の-API-を-Entra-ID-認証で呼び出す方法" class="headerlink" title="Speech Service の API を Entra ID 認証で呼び出す方法"></a><span class="heading-number">1.</span> Speech Service の API を Entra ID 認証で呼び出す方法</h1><p>Speech Service の API を Entra ID 認証で呼び出すには、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/what-are-ai-services">他の Azure AI services</a> とは異なり、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/speech-service/how-to-configure-azure-ad-auth?tabs=portal">認証トークンに追加の処理</a>が必要です。<br>この点を踏まえた具体的な手順例を以下にまとめていますので、アプリケーションへ組み込みいただく際の参考としてご利用ください。</p>
+<h2 id="事前準備" data-numbered-heading><a href="#事前準備" class="headerlink" title="事前準備"></a><span class="heading-number">1.1</span> 事前準備</h2><ol>
 <li><p><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-to-configure-managed-identities?pivots=qs-configure-portal-windows-vm">Azure VM でシステム割り当てのマネージド ID を有効</a> にします。</p>
 </li>
 <li><p>(1) のマネージド ID に、Speech Service のリソースに対して Cognitive Services Speech User のロールを割り当てます。</p>
@@ -218,7 +218,7 @@
 <p> Entra ID 認証を使用するにはカスタムサブドメイン名を有効にする必要があります。この点は<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/authentication">他の Azure AI services と共通</a>です。</p>
 </li>
 </ol>
-<h2 id="API-呼び出し"><a href="#API-呼び出し" class="headerlink" title="API 呼び出し"></a>API 呼び出し</h2><p>以降は Azure VM (Linux) に SSH でログインして curl のコマンドで動作確認します。</p>
+<h2 id="API-呼び出し" data-numbered-heading><a href="#API-呼び出し" class="headerlink" title="API 呼び出し"></a><span class="heading-number">1.2</span> API 呼び出し</h2><p>以降は Azure VM (Linux) に SSH でログインして curl のコマンドで動作確認します。</p>
 <ol start="4">
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-to-use-vm-token">マネージド ID を使用して Entra ID トークンを取得</a>します。</li>
 </ol>

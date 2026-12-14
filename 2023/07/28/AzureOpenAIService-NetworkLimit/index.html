@@ -144,7 +144,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:25:38.344Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -200,14 +200,14 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>この記事は、Azure OpenAI Service に対するアクセス制御についてご紹介します。</p>
+      <p>この記事は、Azure OpenAI Service に対するアクセス制御についてご紹介します。</p>
 <span id="more"></span>
 <br>
 
 
 
 <hr>
-<h2 id="Azure-OpenAI-Service-にて仮想ネットワークを構成する"><a href="#Azure-OpenAI-Service-にて仮想ネットワークを構成する" class="headerlink" title="Azure OpenAI Service にて仮想ネットワークを構成する"></a>Azure OpenAI Service にて仮想ネットワークを構成する</h2><p>Azure OpenAI Service は、他の Cognitive Services と同様、アクセス元を「特定の IP アドレス範囲」または「仮想ネットワーク」に限定することが可能です。<br>詳細につきましては、以下のドキュメントをご参照ください。</p>
+<h2 id="Azure-OpenAI-Service-にて仮想ネットワークを構成する" data-numbered-heading><a href="#Azure-OpenAI-Service-にて仮想ネットワークを構成する" class="headerlink" title="Azure OpenAI Service にて仮想ネットワークを構成する"></a><span class="heading-number">1.</span> Azure OpenAI Service にて仮想ネットワークを構成する</h2><p>Azure OpenAI Service は、他の Cognitive Services と同様、アクセス元を「特定の IP アドレス範囲」または「仮想ネットワーク」に限定することが可能です。<br>詳細につきましては、以下のドキュメントをご参照ください。</p>
 <ul>
 <li><p><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/cognitive-services/cognitive-services-virtual-networks?tabs=portal">Configure Virtual Networks for Azure Cognitive Services</a></p>
 <blockquote>
@@ -218,7 +218,7 @@
 <p>なお、Azure OpenAI Service のエンドポイントのホスト名は以下となります。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;リソース名&gt;.openai.azure.com</span><br></pre></td></tr></table></figure>
 <p>すべての Azure OpenAI Service リソースのエンドポイントは、リソース名以外が共通のため、リソース名が Azure 全体( Global )で一意である必要があります。</p>
-<h2 id="Azure-OpenAI-Studio-をプライベート-エンドポイント接続にて使用するには"><a href="#Azure-OpenAI-Studio-をプライベート-エンドポイント接続にて使用するには" class="headerlink" title="Azure OpenAI Studio をプライベート エンドポイント接続にて使用するには"></a>Azure OpenAI Studio をプライベート エンドポイント接続にて使用するには</h2><!-- TrackingID#2305100060000313 -->
+<h2 id="Azure-OpenAI-Studio-をプライベート-エンドポイント接続にて使用するには" data-numbered-heading><a href="#Azure-OpenAI-Studio-をプライベート-エンドポイント接続にて使用するには" class="headerlink" title="Azure OpenAI Studio をプライベート エンドポイント接続にて使用するには"></a><span class="heading-number">2.</span> Azure OpenAI Studio をプライベート エンドポイント接続にて使用するには</h2><!-- TrackingID#2305100060000313 -->
 
 <p>Azure OpenAI Service は、前述のアクセス元の制限に加え、プライベート エンドポイント利用をサポートしています。<br>プライベート エンドポイントを利用する場合、 Azure OpenAI Service の エンドポイント (*.openai.azure.com )　へのアクセスを仮想ネットワーク内のクライアントに限定することが可能です。<br>ただし、留意点として、Azure OpenAI Studio(<a target="_blank" rel="noopener" href="https://oai.azure.com/">https://oai.azure.com/</a>)  へのアクセスでは、プライベートではない一定範囲のパブリック IP アドレスでネットワーク アクセスが必要となります。  </p>
 <p>具体的には、Azure OpenAI Studioへアクセスするクライアントマシンのデプロイ先サブネットに紐づく NSG 及び Firewall にて、以下のドキュメントに記載されているサービスタグを許可する必要があります。  </p>
@@ -232,7 +232,7 @@
 ※弊社社員が有志で執筆した記事となります。 -->
 
 <p>Azure OpenAI Studio は、Azure OpenAI Service の機能 (HTTP REST API) を簡便に試すための、簡易な (サンプル) アプリケーションという扱いになります。<br>Azure OpenAI Studio の Web サイトそのものは、特定のユーザーやリソースに紐づかない、パブリックな Web サイトとして公開されています。<br>そのため、Azure OpenAI Studio の Web サイトの表示に必要なリソース (画像や JavaScript 等) のダウンロードはプライベート エンドポイント経由とはなりません。</p>
-<h2 id="特定の国からのアクセス制御について"><a href="#特定の国からのアクセス制御について" class="headerlink" title="特定の国からのアクセス制御について"></a>特定の国からのアクセス制御について</h2><!-- TrackingID#2305240060001683 -->
+<h2 id="特定の国からのアクセス制御について" data-numbered-heading><a href="#特定の国からのアクセス制御について" class="headerlink" title="特定の国からのアクセス制御について"></a><span class="heading-number">3.</span> 特定の国からのアクセス制御について</h2><!-- TrackingID#2305240060001683 -->
 
 <p>Azure OpenAI Service は、特定の国からのアクセスを制限するような、内部的なアクセス制御を行っておりません。<br>エンドポイントは、パブリックなインターネット経由 (すなわちインターネット上で到達可能なグローバル IP アドレスから) のアクセスを全て許可します。<br>一方で、実際のアクセス可否は、特定の国のネットワーク制限 (例. Great Firewall of China) や法規制に左右されます。特定の地域やネットワーク環境下におけるアクセス可否は、お客様側で現地にてご確認いただく必要があります。<br>ご参考 :  <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/virtual-wan/interconnect-china">Azure Virtual WAN とセキュリティ保護付きハブを使用した中国との相互接続</a></p>
 <hr>

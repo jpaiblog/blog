@@ -144,7 +144,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:25:38.344Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -200,12 +200,12 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>Bing Search API に関するお問い合わせを起票いただく際にご留意いただきたい点をご案内します。</p>
+      <p>Bing Search API に関するお問い合わせを起票いただく際にご留意いただきたい点をご案内します。</p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h2 id="1-Bing-Search-API-の具体的な動作に関するご質問について"><a href="#1-Bing-Search-API-の具体的な動作に関するご質問について" class="headerlink" title="(1) Bing Search API の具体的な動作に関するご質問について"></a>(1) Bing Search API の具体的な動作に関するご質問について</h2><p>Bing Search API の具体的な動作、例えば特定のパラメーターを設定するとエラーが発生する、あるクエリのみレスポンスが非常に遅い、といった内容について調査を行うには、個々の API リクエストを一意に識別可能な <strong>BingAPIs-TraceId</strong> が必要となります。これは API のレスポンス ヘッダーに含まれています。</p>
+<h2 id="1-Bing-Search-API-の具体的な動作に関するご質問について" data-numbered-heading><a href="#1-Bing-Search-API-の具体的な動作に関するご質問について" class="headerlink" title="(1) Bing Search API の具体的な動作に関するご質問について"></a><span class="heading-number">1.</span> (1) Bing Search API の具体的な動作に関するご質問について</h2><p>Bing Search API の具体的な動作、例えば特定のパラメーターを設定するとエラーが発生する、あるクエリのみレスポンスが非常に遅い、といった内容について調査を行うには、個々の API リクエストを一意に識別可能な <strong>BingAPIs-TraceId</strong> が必要となります。これは API のレスポンス ヘッダーに含まれています。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/en-us/bing/search-apis/bing-web-search/reference/headers">Web Search API v7 headers</a></li>
 </ul>
@@ -219,7 +219,7 @@
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/en-us/bing/search-apis/bing-web-search/reference/endpoints">Web Search API v7 reference</a></li>
 </ul>
 <p>なお、BingAPIs-TraceId は有効期限が非常に短いため、発生から時間が経過すると調査が困難になる場合があります。</p>
-<h2 id="2-Bing-Search-API-で取得した情報の利用について"><a href="#2-Bing-Search-API-で取得した情報の利用について" class="headerlink" title="(2) Bing Search API で取得した情報の利用について"></a>(2) Bing Search API で取得した情報の利用について</h2><p>Bing Search API は Cognitive Services とは異なる利用条件が設定されています。</p>
+<h2 id="2-Bing-Search-API-で取得した情報の利用について" data-numbered-heading><a href="#2-Bing-Search-API-で取得した情報の利用について" class="headerlink" title="(2) Bing Search API で取得した情報の利用について"></a><span class="heading-number">2.</span> (2) Bing Search API で取得した情報の利用について</h2><p>Bing Search API は Cognitive Services とは異なる利用条件が設定されています。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/en-us/bing/search-apis/bing-web-search/use-display-requirements">Bing Search API use and display requirements</a></li>
 </ul>
@@ -227,7 +227,7 @@
 <ul>
 <li><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/support/legal/">Microsoft Azure の法的情報</a></li>
 </ul>
-<h2 id="3-Bing-Search-API-で検索対象になる情報について"><a href="#3-Bing-Search-API-で検索対象になる情報について" class="headerlink" title="(3) Bing Search API で検索対象になる情報について"></a>(3) Bing Search API で検索対象になる情報について</h2><p>Bing Search API は<a target="_blank" rel="noopener" href="http://www.bing.com/">一般向けの Bing</a> と同じ検索インデックスを使用しているため、インデックスに含まれていない Web ページやコンテンツは検索の対象となりません。すなわち、通常の Bing で検索できない情報は Bing Search API の検索結果にも含まれません。これは Bing Custom Search についても同様です。ご自身が管理しているコンテンツを Bing のインデックスに追加するための具体的な手法 (いわゆる検索エンジン対策, SEO) については Azure サポート プランの対象外となるため、Bing Webmaster へお問い合わせください。</p>
+<h2 id="3-Bing-Search-API-で検索対象になる情報について" data-numbered-heading><a href="#3-Bing-Search-API-で検索対象になる情報について" class="headerlink" title="(3) Bing Search API で検索対象になる情報について"></a><span class="heading-number">3.</span> (3) Bing Search API で検索対象になる情報について</h2><p>Bing Search API は<a target="_blank" rel="noopener" href="http://www.bing.com/">一般向けの Bing</a> と同じ検索インデックスを使用しているため、インデックスに含まれていない Web ページやコンテンツは検索の対象となりません。すなわち、通常の Bing で検索できない情報は Bing Search API の検索結果にも含まれません。これは Bing Custom Search についても同様です。ご自身が管理しているコンテンツを Bing のインデックスに追加するための具体的な手法 (いわゆる検索エンジン対策, SEO) については Azure サポート プランの対象外となるため、Bing Webmaster へお問い合わせください。</p>
 <p>Bing Webmaster について:</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://www.bing.com/webmasters/about">Bing Webmaster Tools</a></li>
