@@ -8,6 +8,13 @@
     </url>
     
     <url>
+        <loc>https://jpaiblog.github.io/blog/en/security/</loc>
+        <lastmod>2026-12-14T07:49:05.146Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
         <loc>https://jpaiblog.github.io/blog/security/</loc>
         <lastmod>2026-12-14T05:18:59.573Z</lastmod>
         <changefreq>weekly</changefreq>
