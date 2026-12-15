@@ -42,6 +42,29 @@
   </entry>
   
   <entry>
+    <title>Azure AI Security Updates — Issue 1 (December 7–13, 2026)</title>
+    <link href="https://jpaiblog.github.io/blog/en/2026/12/16/ai-security-weekly-001/"/>
+    <id>https://jpaiblog.github.io/blog/en/2026/12/16/ai-security-weekly-001/</id>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-14T07:50:04.061Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
+&lt;p&gt;Starting with this issue, we will bring users of Azure OpenAI, Microsoft Foundry, Azure AI Search, Azure Machine Learning, and related services &lt;strong&gt;a weekly overview of security developments and actions to take this week&lt;/strong&gt;. We may skip a week when there is nothing to cover, and publish special issues when important information becomes available.&lt;/p&gt;
+&lt;p&gt;This week brought a series of public reports on &lt;strong&gt;AI accelerating attacks&lt;/strong&gt; and &lt;strong&gt;attackers targeting credentials for AI services&lt;/strong&gt;.&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
+    
+  </entry>
+  
+  <entry>
     <title>Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities</title>
     <link href="https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/"/>
     <id>https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/</id>
@@ -63,29 +86,6 @@
     <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
     
     <category term="Microsoft Entra ID" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Entra-ID/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Azure AI Security Updates — Issue 1 (December 7–13, 2026)</title>
-    <link href="https://jpaiblog.github.io/blog/en/2026/12/16/ai-security-weekly-001/"/>
-    <id>https://jpaiblog.github.io/blog/en/2026/12/16/ai-security-weekly-001/</id>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-14T07:50:04.061Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
-&lt;p&gt;Starting with this issue, we will bring users of Azure OpenAI, Microsoft Foundry, Azure AI Search, Azure Machine Learning, and related services &lt;strong&gt;a weekly overview of security developments and actions to take this week&lt;/strong&gt;. We may skip a week when there is nothing to cover, and publish special issues when important information becomes available.&lt;/p&gt;
-&lt;p&gt;This week brought a series of public reports on &lt;strong&gt;AI accelerating attacks&lt;/strong&gt; and &lt;strong&gt;attackers targeting credentials for AI services&lt;/strong&gt;.&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
-    
-    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
-    
-    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
     
   </entry>
   
