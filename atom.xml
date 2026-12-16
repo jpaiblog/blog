@@ -6,7 +6,7 @@
   <link href="https://jpaiblog.github.io/blog/atom.xml" rel="self"/>
   
   <link href="https://jpaiblog.github.io/blog/"/>
-  <updated>2026-12-14T07:49:05.156Z</updated>
+  <updated>2026-12-14T07:50:04.061Z</updated>
   <id>https://jpaiblog.github.io/blog/</id>
   
   <author>
@@ -15,31 +15,6 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
-  
-  <entry>
-    <title>Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）</title>
-    <link href="https://jpaiblog.github.io/blog/2026/12/16/ai-security-weekly-001/"/>
-    <id>https://jpaiblog.github.io/blog/2026/12/16/ai-security-weekly-001/</id>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-14T07:49:05.156Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;こんにちは、Azure AI サポートチームの望月です。&lt;/p&gt;
-&lt;p&gt;今号から、Azure OpenAI・Microsoft Foundry・Azure AI Search・Azure Machine Learning などをお使いの皆さま向けに、&lt;strong&gt;その週のセキュリティ動向と「今週やっておきたいこと」&lt;/strong&gt;を週次を基本にお届けします。取り上げる情報がない週は休刊し、重要な情報がある場合は臨時号でお知らせします。&lt;/p&gt;
-&lt;p&gt;今週は、&lt;strong&gt;AI を使った攻撃の高速化&lt;/strong&gt;と、&lt;strong&gt;AI サービスの認証情報を狙う動き&lt;/strong&gt;を示す公開情報が相次ぎました。&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
-    
-    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
-    
-    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
-    
-    <category term="Azure AI セキュリティ情報" scheme="https://jpaiblog.github.io/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
-    
-  </entry>
   
   <entry>
     <title>Azure AI Security Updates — Issue 1 (December 7–13, 2026)</title>
@@ -110,9 +85,34 @@
     
     <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
     
+    <category term="Microsoft Entra ID" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Entra-ID/"/>
+    
     <category term="Azure AI セキュリティ情報" scheme="https://jpaiblog.github.io/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
     
-    <category term="Microsoft Entra ID" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Entra-ID/"/>
+  </entry>
+  
+  <entry>
+    <title>Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）</title>
+    <link href="https://jpaiblog.github.io/blog/2026/12/16/ai-security-weekly-001/"/>
+    <id>https://jpaiblog.github.io/blog/2026/12/16/ai-security-weekly-001/</id>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-14T07:49:05.156Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;こんにちは、Azure AI サポートチームの望月です。&lt;/p&gt;
+&lt;p&gt;今号から、Azure OpenAI・Microsoft Foundry・Azure AI Search・Azure Machine Learning などをお使いの皆さま向けに、&lt;strong&gt;その週のセキュリティ動向と「今週やっておきたいこと」&lt;/strong&gt;を週次を基本にお届けします。取り上げる情報がない週は休刊し、重要な情報がある場合は臨時号でお知らせします。&lt;/p&gt;
+&lt;p&gt;今週は、&lt;strong&gt;AI を使った攻撃の高速化&lt;/strong&gt;と、&lt;strong&gt;AI サービスの認証情報を狙う動き&lt;/strong&gt;を示す公開情報が相次ぎました。&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
+    
+    <category term="Azure AI セキュリティ情報" scheme="https://jpaiblog.github.io/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
     
   </entry>
   
