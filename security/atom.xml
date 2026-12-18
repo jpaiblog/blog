@@ -7,19 +7,19 @@
   <updated>2026-12-17T08:25:40.854Z</updated>
   <author><name>jpaiblog</name></author>
   <entry>
-    <title>Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順</title>
-    <id>https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/</id>
-    <link href="https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/" rel="alternate"/>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-14T07:49:05.151Z</updated>
-    <summary type="text">disableLocalAuth とマネージド ID への移行手順</summary>
-  </entry>
-  <entry>
     <title>Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）</title>
     <id>https://jpaiblog.github.io/blog/2026/12/16/ai-security-weekly-001/</id>
     <link href="https://jpaiblog.github.io/blog/2026/12/16/ai-security-weekly-001/" rel="alternate"/>
     <published>2026-12-16T00:00:00.000Z</published>
     <updated>2026-12-17T08:25:40.854Z</updated>
     <summary type="text">AI サービスの認証情報が狙われている／ASP.NET・IIS の緊急の脆弱性 ほか</summary>
+  </entry>
+  <entry>
+    <title>Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順</title>
+    <id>https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/</id>
+    <link href="https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/" rel="alternate"/>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-14T07:49:05.151Z</updated>
+    <summary type="text">disableLocalAuth とマネージド ID への移行手順</summary>
   </entry>
 </feed>
