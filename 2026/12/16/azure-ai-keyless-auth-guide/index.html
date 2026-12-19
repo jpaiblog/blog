@@ -36,13 +36,13 @@
 <meta property="og:description" content="こんにちは、Azure AI サポートチームの望月です。 本記事では、Azure OpenAI（Microsoft Foundry のモデル）を含む Foundry Tools（旧 Azure AI services）のリソースで、API キーによる認証（ローカル認証）を無効化し、Microsoft Entra ID とマネージド ID による認証へ移行する手順をまとめます。 「キーは Key V">
 <meta property="og:locale" content="ja_JP">
 <meta property="article:published_time" content="2026-12-16T00:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-14T07:49:05.151Z">
+<meta property="article:modified_time" content="2026-12-19T01:55:31.157Z">
 <meta property="article:author" content="jpaiblog">
 <meta property="article:tag" content="Azure OpenAI">
 <meta property="article:tag" content="Microsoft Foundry">
 <meta property="article:tag" content="Security">
-<meta property="article:tag" content="Azure AI セキュリティ情報">
 <meta property="article:tag" content="Microsoft Entra ID">
+<meta property="article:tag" content="Azure AI セキュリティ情報">
 <meta name="twitter:card" content="summary">
     
   <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
@@ -158,7 +158,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-18T02:26:07.545Z",
+  "generated": "2026-12-19T01:56:55.421Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "indexUrls": {
     "ja": "https://jpaiblog.github.io/blog/security/",
@@ -644,7 +644,7 @@
 <li>修復ポリシーは、ネットワーク設定やタグへの影響を確認してから使います。</li>
 <li>すぐに移行できない場合は、キーを定期的にローテーションし、移行の計画を立ててください。</li>
 </ul>
-<p>次回は、RAG 構成での情報漏えいを防ぐ「Azure AI Search のドキュメント単位のアクセス制御」を取り上げる予定です。</p>
+<p>次回は、Azure Policy で AI リソースのガードレールを敷く方法を取り上げる予定です。</p>
 <hr>
 <h2 id="参考資料" data-numbered-heading><a href="#参考資料" class="headerlink" title="参考資料"></a><span class="heading-number">12.</span> 参考資料</h2><ul>
 <li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/ai-services/disable-local-auth">Disable local authentication in Foundry Tools</a></li>
@@ -670,9 +670,9 @@
       
         <a href="/blog/tags/Security/">Security</a>
       
-        <a href="/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/">Azure AI セキュリティ情報</a>
-      
         <a href="/blog/tags/Microsoft-Entra-ID/">Microsoft Entra ID</a>
+      
+        <a href="/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/">Azure AI セキュリティ情報</a>
       
 	  </div>
     
