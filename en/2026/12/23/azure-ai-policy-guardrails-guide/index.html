@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  <title>Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy | Japan Cognitive Services Support Blog</title>
+    
+  <link rel="alternate" hreflang="ja" href="https://jpaiblog.github.io/blog/2026/12/23/azure-ai-policy-guardrails-guide/">
+    
+  <link rel="alternate" hreflang="en" href="https://jpaiblog.github.io/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/">
+    
+  
+  <meta name="description" content="" />
+  <meta name="keywords" content="" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="https://jpaiblog.github.io/blog/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://jpaiblog.github.io/blog/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://jpaiblog.github.io/blog/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://jpaiblog.github.io/blog/favicon/favicon-16x16.png">
+  <link rel="manifest" href="https://jpaiblog.github.io/blog/favicon/site.webmanifest">
+  <link rel="mask-icon" href="https://jpaiblog.github.io/blog/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="alternate" href="/blog/atom.xml" title="Japan Cognitive Services Support Blog" type="application/atom+xml">
+  
+  <link rel="alternate" href="https://jpaiblog.github.io/blog/en/security/atom.xml" title="Azure AI Security Updates" type="application/atom+xml">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="Hello, this is Mochizuki from the Azure AI Support Team. Our previous guide covered moving Azure OpenAI &#x2F; Foundry from API keys to Microsoft Entra ID and managed identities. This article continue">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Establish guardrails for Azure OpenAI &#x2F; Foundry resources with Azure Policy">
+<meta property="og:url" content="https://jpaiblog.github.io/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/index.html">
+<meta property="og:site_name" content="Japan Cognitive Services Support Blog">
+<meta property="og:description" content="Hello, this is Mochizuki from the Azure AI Support Team. Our previous guide covered moving Azure OpenAI &#x2F; Foundry from API keys to Microsoft Entra ID and managed identities. This article continue">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-23T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-20T15:11:07.417Z">
+<meta property="article:author" content="jpaiblog">
+<meta property="article:tag" content="Azure OpenAI">
+<meta property="article:tag" content="Microsoft Foundry">
+<meta property="article:tag" content="Security">
+<meta property="article:tag" content="Azure Policy">
+<meta name="twitter:card" content="summary">
+    
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
+  
+<link rel="stylesheet" href="/blog/style.css">
+
+<link rel="stylesheet" href="/blog/security-assets/security.css">
+
+  <script>
+    function setLoadingBarProgress(num) {
+      document.getElementById('loading-bar').style.width=num+"%";
+    }
+  </script>
+  <meta name="google-site-verification" content="pWQqMJ7gh1mrMlGHKKrGh0r1IqaWrJc1dWnZowSZW-c" />
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+<body>
+  <div id="loading-bar-wrapper">
+  <div id="loading-bar"></div>
+</div>
+
+
+  <script>setLoadingBarProgress(20)</script> 
+  <header class="l_header">
+	<div class='wrapper'>
+		<div class="nav-main container container--flex">
+			<a class="logo flat-box" href='/blog/' >
+				Japan Cognitive Services Support Blog
+			</a>
+			<div class='menu'>
+				<ul class='h-list'>
+					
+						<li>
+							<a class='flat-box nav-home' href='/blog/'>
+								Home
+							</a>
+						</li>
+					
+						<li>
+							<a class='flat-box nav-archives' href='/blog/archives'>
+								Archives
+							</a>
+						</li>
+					
+						<li>
+							<a class='flat-box nav-security' href='https://jpaiblog.github.io/blog/security/'>
+								Security Updates
+							</a>
+						</li>
+					
+				</ul>
+				<div class='underline'></div>
+			</div>
+			
+				<div class="m_search">
+					<form name="searchform" class="form u-search-form">
+						<input type="text" class="input u-search-input" placeholder="Search" />
+						<span class="icon icon-search"></span>
+					</form>
+				</div>
+			
+			<ul class='switcher h-list'>
+				
+					<li class='s-search'><a href='javascript:void(0)'><span class="icon icon-search flat-box"></span></a></li>
+				
+				<li class='s-menu'><a href='javascript:void(0)'><span class="icon icon-menu flat-box"></span></a></li>
+			</ul>
+		</div>
+		
+		<div class='nav-sub container container--flex'>
+			<a class="logo" class="flat-box" href='javascript:void(0)'>
+				Word of Forks
+			</a>
+
+			<ul class='switcher h-list'>
+				<li class='s-comment'><a href='javascript:void(0)'><span class="icon icon-chat_bubble_outline flat-box"></span></a></li>
+				<li class='s-top'><a href='javascript:void(0)'><span class="icon icon-arrow_upward flat-box"></span></a></li>
+				<li class='s-toc'><a href='javascript:void(0)'><span class="icon icon-format_list_numbered flat-box"></span></a></li>
+			</ul>
+		</div>
+	</div>
+</header>
+<aside class="menu-phone">
+	<nav>
+		
+			<a href="/blog/" class="nav-home nav">
+				Home
+			</a>
+		
+			<a href="/blog/archives" class="nav-archives nav">
+				Archives
+			</a>
+		
+			<a href="https://jpaiblog.github.io/blog/security/" class="nav-security nav">
+				Security Updates
+			</a>
+		
+	</nav>
+</aside>
+<aside id="security-banner" class="security-banner" role="region" aria-label="Azure AI セキュリティ情報" hidden>
+  <div class="security-banner-inner">
+    <div class="security-banner-main">
+      <strong data-security-title></strong>
+      <p class="security-summary" data-security-summary></p>
+    </div>
+    <nav aria-label="セキュリティ情報のリンク">
+      <a data-security-read>最新号を読む →</a>
+      <a href="https://jpaiblog.github.io/blog/security/" data-security-index>一覧</a>
+      <a href="https://jpaiblog.github.io/blog/en/security/" data-security-language="en" data-security-toggle lang="en" hreflang="en">English</a>
+    </nav>
+    <button type="button" aria-label="閉じる" data-security-close>×</button>
+    <div class="security-guide" data-security-guide hidden></div>
+  </div>
+</aside>
+<script type="application/json" id="security-feed">{
+  "generated": "2026-12-20T15:52:39.574Z",
+  "indexUrl": "https://jpaiblog.github.io/blog/security/",
+  "indexUrls": {
+    "ja": "https://jpaiblog.github.io/blog/security/",
+    "en": "https://jpaiblog.github.io/blog/en/security/"
+  },
+  "labels": {
+    "ja": {
+      "title": "Azure AI セキュリティ情報",
+      "subscribe": "セキュリティ情報を RSS で購読",
+      "intro": "Azure OpenAI・Microsoft Foundry・Azure AI Search・Azure Machine Learning をお使いの方向けのセキュリティ情報です。",
+      "emergency": "臨時のお知らせ",
+      "latest": "最新号",
+      "guides": "実践ガイド（常設）",
+      "backnumbers": "バックナンバー（過去 3 か月）",
+      "read": "読む →",
+      "readLatest": "最新号を読む →",
+      "readDetails": "詳細を読む →",
+      "list": "一覧",
+      "close": "閉じる",
+      "urgent": "緊急：",
+      "newGuide": "新着ガイド：",
+      "languages": "表示言語",
+      "links": "セキュリティ情報のリンク",
+      "empty": "現在掲載中の定期号はありません。",
+      "reviewed": "最終確認日：",
+      "reviewCycle": "（6 か月ごとに見直し）",
+      "published": "公開日：",
+      "period": "対象期間：",
+      "asOf": "この号の内容は公開日時点の情報です。",
+      "expired": "この号は掲載期間を過ぎています。",
+      "expiredDetail": "内容が古くなっている可能性があります。最新の情報は一覧をご覧ください。",
+      "retention": "掲載から 3 か月（90 日）を過ぎた号は一覧から外しています。最新の情報はこちらをご確認ください：",
+      "msrc": "MSRC のセキュリティ更新プログラム ガイド",
+      "backLink": "バックナンバー一覧へ",
+      "guideLink": "実践ガイド一覧へ"
+    },
+    "en": {
+      "title": "Azure AI Security Updates",
+      "subscribe": "Subscribe to security updates via RSS",
+      "intro": "Security information for users of Azure OpenAI, Microsoft Foundry, Azure AI Search, and Azure Machine Learning.",
+      "emergency": "Urgent notices",
+      "latest": "Latest issue",
+      "guides": "Practical guides (permanent)",
+      "backnumbers": "Previous issues (past 3 months)",
+      "read": "Read →",
+      "readLatest": "Read latest issue →",
+      "readDetails": "Read details →",
+      "list": "All updates",
+      "close": "Close",
+      "urgent": "Urgent: ",
+      "newGuide": "New guide: ",
+      "languages": "Language",
+      "links": "Security update links",
+      "empty": "There are no current regular issues.",
+      "reviewed": "Last reviewed: ",
+      "reviewCycle": "(review every 6 months)",
+      "published": "Published: ",
+      "period": "Coverage: ",
+      "asOf": "This issue reflects information available at the time of publication.",
+      "expired": "This issue is no longer current.",
+      "expiredDetail": "Its contents may be out of date. Visit the updates page for current information.",
+      "retention": "Issues older than 3 months (90 days) are removed from this list. For the latest information, see:",
+      "msrc": "MSRC Security Update Guide",
+      "backLink": "Previous issues",
+      "guideLink": "Practical guides"
+    }
+  },
+  "items": [
+    {
+      "id": "ai-security-weekly-002-en",
+      "translationKey": "ai-security-weekly-002",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates — Issue 2 (December 14–20, 2026)",
+      "summary": "AI-assisted attacks confirmed in Japan / Agent tool governance and indirect prompt injection / Pre-holiday AI resource checks",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/"
+    },
+    {
+      "id": "ai-security-weekly-002",
+      "translationKey": "ai-security-weekly-002",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）",
+      "summary": "AI エージェントによる攻撃が国内でも確認／エージェントのツール制御と間接プロンプト インジェクション／年末年始前の AI リソース点検",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/2026/12/23/ai-security-weekly-002/"
+    },
+    {
+      "id": "azure-ai-policy-guardrails-guide-en",
+      "translationKey": "azure-ai-policy-guardrails-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy",
+      "summary": "Govern authentication, networking, models, agents, and logging with Azure Policy",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": null,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/"
+    },
+    {
+      "id": "azure-ai-policy-guardrails-guide",
+      "translationKey": "azure-ai-policy-guardrails-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く",
+      "summary": "Azure Policy で認証・ネットワーク・モデル・エージェント・ログの設定を守らせる",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": null,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/2026/12/23/azure-ai-policy-guardrails-guide/"
+    },
+    {
+      "id": "ai-security-weekly-001-en",
+      "translationKey": "ai-security-weekly-001",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates — Issue 1 (December 7–13, 2026)",
+      "summary": "Stolen credentials put AI services at risk / Critical ASP.NET and IIS vulnerabilities, and more",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/en/2026/12/16/ai-security-weekly-001/"
+    },
+    {
+      "id": "ai-security-weekly-001",
+      "translationKey": "ai-security-weekly-001",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）",
+      "summary": "AI サービスの認証情報が狙われている／ASP.NET・IIS の緊急の脆弱性 ほか",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/2026/12/16/ai-security-weekly-001/"
+    },
+    {
+      "id": "azure-ai-keyless-auth-guide-en",
+      "translationKey": "azure-ai-keyless-auth-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities",
+      "summary": "How to disable local authentication and migrate to Microsoft Entra ID and managed identities",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-13",
+      "url": "https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/"
+    },
+    {
+      "id": "azure-ai-keyless-auth-guide",
+      "translationKey": "azure-ai-keyless-auth-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順",
+      "summary": "disableLocalAuth とマネージド ID への移行手順",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-13",
+      "url": "https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/"
+    }
+  ]
+}</script>
+<script defer src="/blog/security-assets/rules.js"></script>
+<script defer src="/blog/security-assets/banner.js"></script>
+
+    <script>setLoadingBarProgress(40);</script>
+  <div class="l_body">
+    <div class='container clearfix'>
+      <div class='l_main'>
+        <article id="post-azure-ai-policy-guardrails-guide-en"
+  class="post white-box article-type-post"
+  itemscope itemprop="blogPost">
+	<section class='meta'>
+	<h2 class="title">
+  	<a href="/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/">
+    	Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy
+    </a>
+  </h2>
+	<time>
+	  2026-12-23
+	</time>
+	
+	</section>
+	
+
+<nav class="security-languages" aria-label="Language">
+  
+    <a href="https://jpaiblog.github.io/blog/2026/12/23/azure-ai-policy-guardrails-guide/" lang="ja" hreflang="ja" data-security-language="ja">日本語</a>
+  
+    <a href="https://jpaiblog.github.io/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/" lang="en" hreflang="en" data-security-language="en" aria-current="page">English</a>
+  
+</nav>
+
+
+<div class="security-meta">
+  
+  <p>Published: 2026-12-23</p>
+  
+    <p>Practical guides (permanent) / Last reviewed: 1970-01-01 (review every 6 months)</p>
+  
+</div>
+
+		<section class="toc-wrapper"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-Why-enforce-configuration"><span class="toc-number">1.</span> <span class="toc-text">Why enforce configuration?</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Attacks-are-moving-faster"><span class="toc-number">1.1</span> <span class="toc-text">Attacks are moving faster</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#AI-resources-keep-growing"><span class="toc-number">1.2</span> <span class="toc-text">AI resources keep growing</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-Overview-of-built-in-policies"><span class="toc-number">2.</span> <span class="toc-text">Overview of built-in policies</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-Start-with-Audit-assess-impact-then-use-Deny"><span class="toc-number">3.</span> <span class="toc-text">Start with Audit, assess impact, then use Deny</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Allow-for-propagation"><span class="toc-number">3.1</span> <span class="toc-text">Allow for propagation</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-Networking-reduce-exposure"><span class="toc-number">4.</span> <span class="toc-text">Networking: reduce exposure</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-Models-decide-what-may-be-deployed"><span class="toc-number">5.</span> <span class="toc-text">Models: decide what may be deployed</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-Allow-only-approved-models"><span class="toc-number">5.1</span> <span class="toc-text">5-1. Allow only approved models</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-Keep-preview-models-out-of-production"><span class="toc-number">5.2</span> <span class="toc-text">5-2. Keep preview models out of production</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-Model-router"><span class="toc-number">5.3</span> <span class="toc-text">5-3. Model router</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-Agents-and-tools-decide-what-agents-may-do-preview"><span class="toc-number">6.</span> <span class="toc-text">Agents and tools: decide what agents may do (preview)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-Distinguish-the-two-controls"><span class="toc-number">6.1</span> <span class="toc-text">6-1. Distinguish the two controls</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-Assign-the-approved-tools-policy"><span class="toc-number">6.2</span> <span class="toc-text">6-2. Assign the approved-tools policy</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-Configure-runtime-tool-controls"><span class="toc-number">6.3</span> <span class="toc-text">6-3. Configure runtime tool controls</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-Current-scope-and-limitations"><span class="toc-number">6.4</span> <span class="toc-text">6-4. Current scope and limitations</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-5-Agent-kinds-and-container-images"><span class="toc-number">6.5</span> <span class="toc-text">6-5. Agent kinds and container images</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-Logging-preserve-visibility-for-investigation"><span class="toc-number">7.</span> <span class="toc-text">Logging: preserve visibility for investigation</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-Common-problems"><span class="toc-number">8.</span> <span class="toc-text">Common problems</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-Checklist"><span class="toc-number">9.</span> <span class="toc-text">Checklist</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Summary"><span class="toc-number">10.</span> <span class="toc-text">Summary</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#References"><span class="toc-number">11.</span> <span class="toc-text">References</span></a></li></ol></section>
+	
+	<section class="article typo">
+  	<div class="article-entry" itemprop="articleBody">
+      <p>Hello, this is Mochizuki from the Azure AI Support Team.</p>
+<p>Our <a href="/blog/en/2026/12/16/azure-ai-keyless-auth-guide/">previous guide</a> covered moving Azure OpenAI &#x2F; Foundry from API keys to Microsoft Entra ID and managed identities. This article continues that discussion.</p>
+<p>Even if existing resources are correctly configured, new resources, models, and agents might not follow the same standards. <strong>Built-in Azure Policy definitions help enforce configuration through controls rather than relying solely on individual attention.</strong></p>
+<p>Authentication is covered in the previous guide. Here we focus on networking, models, agents and tools, and logging.</p>
+<blockquote>
+<p>These procedures and examples are based on Microsoft Learn. The author hasn’t performed live-environment validation. Check current definitions, regional availability, and API specifications, then test both permitted and rejected operations before production use.</p>
+</blockquote>
+<span id="more"></span>
+
+<hr>
+<h2 id="1-Why-enforce-configuration" data-numbered-heading><a href="#1-Why-enforce-configuration" class="headerlink" title="1. Why enforce configuration?"></a><span class="heading-number">1.</span> Why enforce configuration?</h2><h3 id="Attacks-are-moving-faster" data-numbered-heading><a href="#Attacks-are-moving-faster" class="headerlink" title="Attacks are moving faster"></a><span class="heading-number">1.1</span> Attacks are moving faster</h3><p>In its <a target="_blank" rel="noopener" href="https://blogs.jpcert.or.jp/ja/2026/12/ai_using_nemesiis.html">December 14 blog post</a>, JPCERT&#x2F;CC reported an AI-assisted attack that progressed from reconnaissance to completion in <strong>about four hours</strong>. This wasn’t a vulnerability in Azure AI itself, but it illustrates how quickly compromise can progress.</p>
+<p>Supplement periodic reviews with controls that <strong>prevent risky configurations and make violations visible</strong>. Azure Policy doesn’t patch vulnerabilities or stop every attack.</p>
+<h3 id="AI-resources-keep-growing" data-numbered-heading><a href="#AI-resources-keep-growing" class="headerlink" title="AI resources keep growing"></a><span class="heading-number">1.2</span> AI resources keep growing</h3><p>AI projects frequently add test resources, model deployments, agents, and tools. Applying organizational rules at an appropriate management-group, subscription, or other scope complements individual reviews.</p>
+<hr>
+<h2 id="2-Overview-of-built-in-policies" data-numbered-heading><a href="#2-Overview-of-built-in-policies" class="headerlink" title="2. Overview of built-in policies"></a><span class="heading-number">2.</span> Overview of built-in policies</h2><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Built-in policy name</th>
+<th>Effects</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Authentication</td>
+<td>Azure AI Services resources should have key access disabled (disable local authentication)</td>
+<td>Audit &#x2F; Deny &#x2F; Disabled</td>
+<td>GA; covered in the <a href="/blog/en/2026/12/16/azure-ai-keyless-auth-guide/">previous guide</a></td>
+</tr>
+<tr>
+<td>Networking</td>
+<td>Azure AI Services resources should restrict network access</td>
+<td>Audit &#x2F; Deny &#x2F; Disabled</td>
+<td>GA</td>
+</tr>
+<tr>
+<td>Networking</td>
+<td>Azure AI Services resources should use Azure Private Link</td>
+<td>Audit &#x2F; Disabled</td>
+<td>GA</td>
+</tr>
+<tr>
+<td>Networking</td>
+<td>Configure Cognitive Services accounts to disable public network access</td>
+<td>Modify &#x2F; Disabled</td>
+<td>GA</td>
+</tr>
+<tr>
+<td>Models</td>
+<td>Foundry model deployments should only use approved models</td>
+<td>Audit &#x2F; Deny &#x2F; Disabled</td>
+<td>GA</td>
+</tr>
+<tr>
+<td>Models</td>
+<td>Foundry model deployments should meet eligibility requirements</td>
+<td>Audit &#x2F; Deny &#x2F; Disabled</td>
+<td>GA</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>[Preview]: Microsoft Foundry agents and toolboxes should only use approved tools</td>
+<td>Audit &#x2F; Deny &#x2F; Disabled</td>
+<td>Preview</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>[Preview]: Microsoft Foundry agents should only use allowed agent kinds</td>
+<td>Audit &#x2F; Deny &#x2F; Disabled</td>
+<td>Preview</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>[Preview]: Microsoft Foundry hosted agents should only use allowed container images</td>
+<td>Audit &#x2F; Deny &#x2F; Disabled</td>
+<td>Preview</td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Diagnostic logs in Azure AI services resources should be enabled</td>
+<td>AuditIfNotExists &#x2F; Disabled</td>
+<td>GA</td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Enable logging by category group for Cognitive Services (microsoft.cognitiveservices&#x2F;accounts) to Log Analytics</td>
+<td>DeployIfNotExists &#x2F; AuditIfNotExists &#x2F; Disabled</td>
+<td>GA</td>
+</tr>
+</tbody></table>
+<p>Source: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/ai-services/policy-reference">Built-in policy definitions for Foundry Tools</a>, checked December 21, 2026.</p>
+<blockquote>
+<p>💡 Azure OpenAI and Foundry accounts use <code>Microsoft.CognitiveServices/accounts</code>. Policy names retain older terms such as Cognitive Services and Azure AI Services. These policies don’t uniformly cover every Foundry-related resource.</p>
+</blockquote>
+<blockquote>
+<p>⚠️ <strong>Preview policies</strong> can change names, parameters, and behavior. Check the definition ID, target resources, and parameters before assignment.</p>
+</blockquote>
+<hr>
+<h2 id="3-Start-with-Audit-assess-impact-then-use-Deny" data-numbered-heading><a href="#3-Start-with-Audit-assess-impact-then-use-Deny" class="headerlink" title="3. Start with Audit, assess impact, then use Deny"></a><span class="heading-number">3.</span> Start with Audit, assess impact, then use Deny</h2><p>Use this sequence for policies supporting Audit and Deny. AuditIfNotExists, Modify, and DeployIfNotExists require rollout procedures appropriate to their effects.</p>
+<ol>
+<li><strong>Check permissions</strong> at the selected scope, such as Owner or Resource Policy Contributor.</li>
+<li><strong>Assign Audit</strong> to observe violations and assess existing resources and developer workflows.</li>
+<li><strong>Review impact</strong> in Policy &gt; Compliance and coordinate with affected teams.</li>
+<li><strong>Switch to Deny</strong> to prevent new violations, communicating the restrictions and exception process beforehand.</li>
+</ol>
+<p>Deny doesn’t automatically repair or delete existing resources. Address existing violations separately. Policy approval also doesn’t grant data access or tool credentials.</p>
+<h3 id="Allow-for-propagation" data-numbered-heading><a href="#Allow-for-propagation" class="headerlink" title="Allow for propagation"></a><span class="heading-number">3.1</span> Allow for propagation</h3><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Guidance from Learn</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Model deployment policies</td>
+<td>Wait <strong>at least 15 minutes</strong> before testing. Compliance normally appears within <strong>24 hours</strong></td>
+</tr>
+<tr>
+<td>Approved-tools policy (preview)</td>
+<td>Enforcement changes can take <strong>up to 30 minutes</strong>; compliance updates can take <strong>up to 12 hours</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Enforcement and compliance reporting have separate timelines.</strong> If a request still isn’t blocked after propagation, inspect scope, exclusions, exemptions, effect, and whether the operation is covered.</p>
+<blockquote>
+<p>💡 Effect and assignment enforcement mode are separate. For Deny tests, use the default enforcement mode rather than <code>DoNotEnforce</code>. A permissive child assignment can’t override an inherited Deny.</p>
+</blockquote>
+<hr>
+<h2 id="4-Networking-reduce-exposure" data-numbered-heading><a href="#4-Networking-reduce-exposure" class="headerlink" title="4. Networking: reduce exposure"></a><span class="heading-number">4.</span> Networking: reduce exposure</h2><p>Broad internet reachability expands the set of destinations from which leaked credentials might be abused.</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Policy</th>
+<th>Approach</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Restrict access to allowed networks</td>
+<td>Azure AI Services resources should restrict network access</td>
+<td>Audit first, then Deny noncompliant create&#x2F;update operations</td>
+</tr>
+<tr>
+<td>Check private endpoint use</td>
+<td>Azure AI Services resources should use Azure Private Link</td>
+<td>Audit missing configuration; Deny isn’t supported</td>
+</tr>
+<tr>
+<td>Disable public access</td>
+<td>Configure Cognitive Services accounts to disable public network access</td>
+<td>Modify; consider remediation tasks for existing resources</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>⚠️ <strong>Modify &#x2F; DeployIfNotExists can change or add settings during create&#x2F;update or remediation.</strong> Disabling public access can break existing clients. Prepare private endpoints, DNS, and network routes first. Check the remediation identity and required roles, preserve before&#x2F;after settings, and prepare a rollback.</p>
+</blockquote>
+<hr>
+<h2 id="5-Models-decide-what-may-be-deployed" data-numbered-heading><a href="#5-Models-decide-what-may-be-deployed" class="headerlink" title="5. Models: decide what may be deployed"></a><span class="heading-number">5.</span> Models: decide what may be deployed</h2><p>Combine these two GA policies:</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Governance question</th>
+<th>Criteria</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Foundry model deployments should only use approved models</td>
+<td>Is it on the organization’s allow list?</td>
+<td>Model ID or publisher</td>
+</tr>
+<tr>
+<td>Foundry model deployments should meet eligibility requirements</td>
+<td>Does it meet source and maturity requirements?</td>
+<td>Direct from Azure status and preview lifecycle</td>
+</tr>
+</tbody></table>
+<p>Both evaluate <strong>at deployment time</strong>. The catalog still shows models; when policy blocks deployment, the Deploy action is disabled with an explanation.</p>
+<h3 id="5-1-Allow-only-approved-models" data-numbered-heading><a href="#5-1-Allow-only-approved-models" class="headerlink" title="5-1. Allow only approved models"></a><span class="heading-number">5.1</span> 5-1. Allow only approved models</h3><p>This <code>params.json</code> example uses Audit and approves example model IDs without approving an entire publisher. Replace the IDs with values from model cards that your organization has approved.</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;effect&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span> <span class="attr">&quot;value&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Audit&quot;</span> <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;allowedPublishers&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span> <span class="attr">&quot;value&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="punctuation">]</span> <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;allowedAssetIds&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;value&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">      <span class="string">&quot;azureml://registries/azure-openai/models/gpt-5/&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="string">&quot;azureml://registries/azure-openai/models/gpt-5.2/versions/1&quot;</span></span><br><span class="line">    <span class="punctuation">]</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>The following commands target Bash &#x2F; Azure Cloud Shell. Select the subscription, inspect the definition and its parameters, then assign it.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">az login</span><br><span class="line">az account <span class="built_in">set</span> --subscription <span class="string">&quot;&lt;subscription-id&gt;&quot;</span></span><br><span class="line"></span><br><span class="line">az policy definition list \</span><br><span class="line">  --query <span class="string">&quot;[?displayName==&#x27;Foundry model deployments should only use approved models&#x27;].&#123;name:name, id:id&#125;&quot;</span> \</span><br><span class="line">  --output table</span><br><span class="line"></span><br><span class="line">az policy definition show \</span><br><span class="line">  --name <span class="string">&quot;&lt;policy-definition-name&gt;&quot;</span> \</span><br><span class="line">  --query <span class="string">&quot;&#123;displayName:displayName,parameters:parameters&#125;&quot;</span> \</span><br><span class="line">  --output json</span><br><span class="line"></span><br><span class="line">az policy assignment create \</span><br><span class="line">  --name <span class="string">&quot;allow-only-approved-models&quot;</span> \</span><br><span class="line">  --display-name <span class="string">&quot;Allow only approved models&quot;</span> \</span><br><span class="line">  --scope <span class="string">&quot;/subscriptions/&lt;subscription-id&gt;&quot;</span> \</span><br><span class="line">  --policy <span class="string">&quot;&lt;policy-definition-id&gt;&quot;</span> \</span><br><span class="line">  --params @params.json</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>⚠️ <strong>Model IDs are prefix matches.</strong> <code>.../models/gpt-5</code> also matches names such as GPT-5.2.</p>
+<ul>
+<li>All versions of one model: add a trailing slash, such as <code>.../models/gpt-5/</code>.</li>
+<li>A particular version: include the version, such as <code>.../models/gpt-5.2/versions/1</code>, and test the actual matching scope.</li>
+</ul>
+<p>Copy model IDs and publisher names from model cards, and make JSON parameter names match the assigned definition.</p>
+</blockquote>
+<p>Approving a publisher through <code>allowedPublishers</code> also permits its new models. Publisher and asset-ID approvals are alternative matches. Don’t simultaneously approve an entire publisher if the requirement is to restrict access to specific models.</p>
+<p>This policy was previously named “Cognitive Services Deployments should only use approved Registry Models.” Its definition ID is unchanged; a name change alone doesn’t require reassignment.</p>
+<h3 id="5-2-Keep-preview-models-out-of-production" data-numbered-heading><a href="#5-2-Keep-preview-models-out-of-production" class="headerlink" title="5-2. Keep preview models out of production"></a><span class="heading-number">5.2</span> 5-2. Keep preview models out of production</h3><p>The eligibility policy can enforce source and preview requirements without an explicit model-ID list. This example denies preview models; start with <code>effect: Audit</code> to assess impact.</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;effect&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span> <span class="attr">&quot;value&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Deny&quot;</span> <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;onlyAllowDirectFromAzure&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span> <span class="attr">&quot;value&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span> <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;denyPreviewModels&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span> <span class="attr">&quot;value&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span> <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Behavior when true</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>denyPreviewModels</code></td>
+<td>false</td>
+<td>Deny models with a preview lifecycle</td>
+</tr>
+<tr>
+<td><code>onlyAllowDirectFromAzure</code></td>
+<td>false</td>
+<td>Deny models that aren’t Direct from Azure</td>
+</tr>
+</tbody></table>
+<p><strong>Both default to false; leaving them unconfigured imposes no restrictions through these conditions.</strong></p>
+<h3 id="5-3-Model-router" data-numbered-heading><a href="#5-3-Model-router" class="headerlink" title="5-3. Model router"></a><span class="heading-number">5.3</span> 5-3. Model router</h3><p>These policies also cover model router deployments. The router and every included model must satisfy approval requirements. With publisher-based approval, check <code>Microsoft</code> for the router and the publishers of all selected models.</p>
+<p>Evaluation happens at create&#x2F;update time; it <strong>doesn’t filter routes for each request</strong>. Configure an approved-model subset. With ARM &#x2F; CLI, a noncompliant model in the requested set causes the whole deployment to fail. The portal can exclude noncompliant models and deploy a compliant subset.</p>
+<hr>
+<h2 id="6-Agents-and-tools-decide-what-agents-may-do-preview" data-numbered-heading><a href="#6-Agents-and-tools-decide-what-agents-may-do-preview" class="headerlink" title="6. Agents and tools: decide what agents may do (preview)"></a><span class="heading-number">6.</span> Agents and tools: decide what agents may do (preview)</h2><p>Agents use search, code execution, and external tools to act beyond the model. Limit <strong>tools, data permissions, and networking</strong> together.</p>
+<h3 id="6-1-Distinguish-the-two-controls" data-numbered-heading><a href="#6-1-Distinguish-the-two-controls" class="headerlink" title="6-1. Distinguish the two controls"></a><span class="heading-number">6.1</span> 6-1. Distinguish the two controls</h3><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Configuration location</th>
+<th>Enforcement point</th>
+<th>Audit mode</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Azure Policy for approved tools</td>
+<td>Policy assignment</td>
+<td><strong>Saving</strong> supported agents &#x2F; toolboxes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Project <code>toolControls</code></td>
+<td>Foundry project</td>
+<td><strong>Runtime</strong></td>
+<td>No</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Policy doesn’t rewrite saved agents or universally stop their execution.</li>
+<li>Runtime controls don’t prevent saving an agent with an unapproved tool.</li>
+<li>Neither setting populates or changes the other’s allow list.</li>
+</ul>
+<p>Configure both, <strong>align the lists, and test saving and running separately</strong>.</p>
+<h3 id="6-2-Assign-the-approved-tools-policy" data-numbered-heading><a href="#6-2-Assign-the-approved-tools-policy" class="headerlink" title="6-2. Assign the approved-tools policy"></a><span class="heading-number">6.2</span> 6-2. Assign the approved-tools policy</h3><p>In Policy &gt; Definitions, find “[Preview]: Microsoft Foundry agents and toolboxes should only use approved tools.” The definition ID ends in <code>e7352ad2-6c86-4a07-9573-47f67b557ba8</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>approvedToolTypes</code></td>
+<td>Tool types such as <code>file_search</code>, <code>azure_ai_search</code>, and <code>code_interpreter</code></td>
+</tr>
+<tr>
+<td><code>approvedMcpEndpoints</code></td>
+<td>MCP server URLs or patterns</td>
+</tr>
+<tr>
+<td><code>approvedMcpConnectors</code></td>
+<td>MCP connector IDs</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>⚠️ To restrict destinations, <strong>don’t approve <code>mcp</code> by type</strong>. Type, endpoint, and connector are alternative approvals. Endpoint patterns are case-insensitive and support at most one <code>*</code>, such as <code>https://mcp.contoso.com/*</code>. For a toolbox accessed over MCP, approve the toolbox endpoint as well as its inner tools.</p>
+</blockquote>
+<p>Learn recommends <strong>Foundry account scope</strong> whenever possible. Assignments have an agent&#x2F;toolbox evaluation limit; broader scopes can leave resources unevaluated.</p>
+<h3 id="6-3-Configure-runtime-tool-controls" data-numbered-heading><a href="#6-3-Configure-runtime-tool-controls" class="headerlink" title="6-3. Configure runtime tool controls"></a><span class="heading-number">6.3</span> 6-3. Configure runtime tool controls</h3><p>This project-update JSON allows <strong>file search and one specified MCP server</strong>. It doesn’t add tools to an agent or grant data access.</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;properties&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;toolControls&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;defaultAction&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Deny&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;allowedTools&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">        <span class="punctuation">&#123;</span> <span class="attr">&quot;type&quot;</span><span class="punctuation">:</span> <span class="string">&quot;file_search&quot;</span> <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="punctuation">&#123;</span> <span class="attr">&quot;type&quot;</span><span class="punctuation">:</span> <span class="string">&quot;mcp&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;serverUrl&quot;</span><span class="punctuation">:</span> <span class="string">&quot;https://mcp.contoso.com/mcp&quot;</span> <span class="punctuation">&#125;</span></span><br><span class="line">      <span class="punctuation">]</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>Without <code>toolControls</code>, this feature doesn’t restrict runtime tool use. Each MCP entry specifies exactly one of <code>serverUrl</code> or <code>connectorId</code>; a bare <code>&#123;&quot;type&quot;:&quot;mcp&quot;&#125;</code> isn’t valid.</p>
+<blockquote>
+<p>⚠️ <strong>There is no audit mode.</strong> This replaces the list rather than appending to it. GET and preserve current settings first, then include every required tool and endpoint. When using REST PATCH, send the retrieved ETag in <code>If-Match</code> to avoid overwriting concurrent changes. GET the stored settings afterward, allow several minutes for propagation, and verify runtime behavior. Follow the <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/control-plane/govern-tools">Learn procedure</a>.</p>
+</blockquote>
+<h3 id="6-4-Current-scope-and-limitations" data-numbered-heading><a href="#6-4-Current-scope-and-limitations" class="headerlink" title="6-4. Current scope and limitations"></a><span class="heading-number">6.4</span> 6-4. Current scope and limitations</h3><ul>
+<li>The approved-tools policy evaluates toolboxes and prompt agents using the Responses API without the Microsoft Copilot harness.</li>
+<li>It doesn’t inspect hosted-agent code. Govern Foundry-processed tools through called toolboxes and project <code>toolControls</code>. A noncompliant toolbox doesn’t necessarily block hosted-agent creation.</li>
+<li>These controls <strong>aren’t a network firewall</strong>. Restrict arbitrary outbound code execution through network isolation and destination-specific authorization.</li>
+</ul>
+<h3 id="6-5-Agent-kinds-and-container-images" data-numbered-heading><a href="#6-5-Agent-kinds-and-container-images" class="headerlink" title="6-5. Agent kinds and container images"></a><span class="heading-number">6.5</span> 6-5. Agent kinds and container images</h3><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>[Preview]: Microsoft Foundry agents should only use allowed agent kinds</td>
+<td>Limit kinds through <code>allowedAgentKinds</code>; a missing kind is also noncompliant</td>
+</tr>
+<tr>
+<td>[Preview]: Microsoft Foundry hosted agents should only use allowed container images</td>
+<td>Limit container-based hosted agents to approved images</td>
+</tr>
+</tbody></table>
+<p>Learn also describes “should not use denied agent kinds,” a deny-list policy. Its semantics are opposite to an allow list; don’t confuse the names or parameters.</p>
+<p>The container-image policy applies when <code>agentKind</code> is <code>hosted</code> and <code>hostedAgent.sourceType</code> is <code>container</code>. It doesn’t cover hosted agents deployed from source with type <code>code</code>.</p>
+<blockquote>
+<p>⚠️ An empty allow list with Deny rejects every applicable container-image request. Tags can change content, so use a digest (<code>@sha256:…</code>) to approve a particular artifact. Approval doesn’t verify signatures, scan contents, or grant registry access.</p>
+</blockquote>
+<p>As checked on December 21, 2026, the regional list includes Japan West but not Japan East. Check the <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/agent-deployment-policy#regional-availability">current rollout list</a>. For existing agents, verify create, update, and invoke behavior individually; don’t assume assignment stops the agent.</p>
+<hr>
+<h2 id="7-Logging-preserve-visibility-for-investigation" data-numbered-heading><a href="#7-Logging-preserve-visibility-for-investigation" class="headerlink" title="7. Logging: preserve visibility for investigation"></a><span class="heading-number">7.</span> Logging: preserve visibility for investigation</h2><p>Enable diagnostic logs to investigate suspected abuse. Available categories and fields vary by service. Enabling logs doesn’t mean every prompt, response, or operation is recorded.</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Policy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Identify resources without diagnostic logs</td>
+<td>Diagnostic logs in Azure AI services resources should be enabled (AuditIfNotExists)</td>
+</tr>
+<tr>
+<td>Configure Log Analytics delivery</td>
+<td>Enable logging by category group for Cognitive Services (microsoft.cognitiveservices&#x2F;accounts) to Log Analytics (DeployIfNotExists)</td>
+</tr>
+</tbody></table>
+<p>Policies for Event Hub and Storage also exist. Review destinations, categories, retention, sensitive data, and cost. Configure the remediation identity and permissions for DeployIfNotExists, use remediation tasks for existing resources, and verify that delivered logs are queryable.</p>
+<hr>
+<h2 id="8-Common-problems" data-numbered-heading><a href="#8-Common-problems" class="headerlink" title="8. Common problems"></a><span class="heading-number">8.</span> Common problems</h2><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Possible cause</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A noncompliant deployment succeeds with Deny</td>
+<td>Propagation, Audit, DoNotEnforce, scope&#x2F;exemption, or unsupported operation</td>
+<td>Check timing, definition, assignment, and target</td>
+</tr>
+<tr>
+<td>An approved model is blocked</td>
+<td>Model ID or publisher mismatch</td>
+<td>Compare with model-card values</td>
+</tr>
+<tr>
+<td>An unapproved model is allowed</td>
+<td>Broad prefix matching or publisher approval</td>
+<td>Check trailing slash, version, and publisher scope</td>
+</tr>
+<tr>
+<td>Parameter-name error</td>
+<td>JSON keys don’t match the definition</td>
+<td>Inspect with <code>az policy definition show</code></td>
+</tr>
+<tr>
+<td>Agent runs despite reported noncompliance</td>
+<td>Only save-time policy was configured</td>
+<td>Add runtime <code>toolControls</code></td>
+</tr>
+<tr>
+<td>Agent saves but can’t use a tool</td>
+<td>Missing tool or MCP destination in the runtime list</td>
+<td>Align policy and project lists</td>
+</tr>
+<tr>
+<td>No compliance results</td>
+<td>Evaluation delay, scope, or evaluation limits</td>
+<td>Allow the normal cycle and check limitations; consider on-demand scans for supported resources</td>
+</tr>
+</tbody></table>
+<p>Sources: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/model-deployment-policy">Model deployment policies</a>; <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/control-plane/govern-tools">Tool governance</a>.</p>
+<hr>
+<h2 id="9-Checklist" data-numbered-heading><a href="#9-Checklist" class="headerlink" title="9. Checklist"></a><span class="heading-number">9.</span> Checklist</h2><ul>
+<li><input disabled="" type="checkbox"> Select assignment scope and administrator permissions.</li>
+<li><input disabled="" type="checkbox"> Progress key-authentication disablement using the <a href="/blog/en/2026/12/16/azure-ai-keyless-auth-guide/">previous guide</a>.</li>
+<li><input disabled="" type="checkbox"> Audit network restrictions and plan existing-resource changes.</li>
+<li><input disabled="" type="checkbox"> Check model-ID prefix matching and broad publisher approval.</li>
+<li><input disabled="" type="checkbox"> Consider <code>denyPreviewModels: true</code>.</li>
+<li><input disabled="" type="checkbox"> Align save-time tool policy and runtime <code>toolControls</code>.</li>
+<li><input disabled="" type="checkbox"> Avoid broad <code>mcp</code> type approval.</li>
+<li><input disabled="" type="checkbox"> Restrict hosted-agent communications and applicable container images.</li>
+<li><input disabled="" type="checkbox"> Check logging destinations, retention, cost, permissions, and queryability.</li>
+<li><input disabled="" type="checkbox"> After Audit impact assessment, test both approved and denied requests with Deny.</li>
+<li><input disabled="" type="checkbox"> Document exceptions, change and rollback procedures, and notify developers.</li>
+<li><input disabled="" type="checkbox"> Assign owners and a schedule for reviewing lists and assignments.</li>
+</ul>
+<hr>
+<h2 id="Summary" data-numbered-heading><a href="#Summary" class="headerlink" title="Summary"></a><span class="heading-number">10.</span> Summary</h2><ul>
+<li><strong>Prevent risky configurations and make violations visible.</strong></li>
+<li>Built-in policies support guardrails for <strong>authentication, networking, models, agents, and logging</strong>. Check each definition’s scope and effects.</li>
+<li>Where supported, use <strong>Audit → impact assessment → Deny</strong>. Enforcement and compliance reporting propagate separately.</li>
+<li>Watch <strong>model-ID prefix matching</strong> and broad publisher approvals.</li>
+<li>Control tools at <strong>save time and runtime</strong>, alongside permissions and networking. Validate preview features before production use.</li>
+</ul>
+<hr>
+<h2 id="References" data-numbered-heading><a href="#References" class="headerlink" title="References"></a><span class="heading-number">11.</span> References</h2><ul>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/ai-services/policy-reference">Built-in policy definitions for Foundry Tools</a>.</li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/model-deployment-policy">Built-in policies for model deployment</a>.</li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/model-router-policy">Govern model router with Azure Policy</a>.</li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/control-plane/govern-tools">Govern tools in Microsoft Foundry (preview)</a>.</li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/agent-deployment-policy">Govern agent kinds and hosted agent container images</a>.</li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/security/fundamentals/ai-security-best-practices">Azure AI security best practices</a>.</li>
+<li>JPCERT&#x2F;CC Eyes: <a target="_blank" rel="noopener" href="https://blogs.jpcert.or.jp/ja/2026/12/ai_using_nemesiis.html">AI-agent-assisted exploitation of CVE-2026-142748 (Japanese)</a>, December 14.</li>
+</ul>
+<p>This article reflects information available at publication. Check Microsoft Learn for current specifications and availability.</p>
+
+  	</div>
+	  
+	  <div class="article-tags tags">
+      
+        <a href="/blog/tags/Azure-OpenAI/">Azure OpenAI</a>
+      
+        <a href="/blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+      
+        <a href="/blog/tags/Security/">Security</a>
+      
+        <a href="/blog/tags/Azure-Policy/">Azure Policy</a>
+      
+	  </div>
+    
+		
+	<nav class="security-series-links" aria-label="All updates"><a href="https://jpaiblog.github.io/blog/en/security/#backnumbers">Previous issues</a><a href="https://jpaiblog.github.io/blog/en/security/#guides">Practical guides</a></nav>
+	</section>
+	
+</article>
+<script>
+	window.subData = {
+		title: 'Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy',
+		tools: true
+	}
+</script>
+
+      </div>
+      <aside class='l_side'>
+        
+  <section class='m_widget about'>
+<img class='avatar waves-image' src="https://jpaiblog.github.io/blog/favicon/mstile-150x150.png" alt="">
+
+<div class='header'>jpaiblog</div>
+
+<div class='content'>
+<div class='desc'>
+    このサイトはマイクロソフトの Azure Cognitive Services サポート チームによって運営されております。</br></br>
+    Powered by: Azure AI サポート チーム (中神、ジェシー、工藤)</br></br>
+    Web master: 望月
+</div>
+</div>
+</section>
+
+  <section class='m_widget links'>
+<div class='header'>Links</div>
+<div class='content'>
+    <ul class="entry">
+    
+        <li><a class="flat-box" target="_blank" href="https://jpaiblog.github.io/blog/">
+            <div class='name'>Japan Cognitive Service Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://jpiotblog.github.io/blog/">
+            <div class='name'>Japan IoT Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://jpmlblog.github.io/blog/">
+            <div class='name'>Japan Machine Learning Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://jpwdkblog.github.io/blog/">
+            <div class='name'>Japan WDK Support Blog</div>
+        </a></li>
+    
+    </ul>
+</div>
+</section>
+
+  <section class='m_widget categories'>
+<div class='header'>Categories</div>
+<div class='content'>
+    
+    <ul class="entry">
+    
+        <li><a class="flat-box" href="/blog/categories/Azure-OpenAI/"><div class='name'>Azure OpenAI</div><div class='badget'>12</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Cognitive-Services/Bing-Search-API/"><div class='name'>Bing Search API</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Cognitive-Services/"><div class='name'>Cognitive Services</div><div class='badget'>13</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Face-API/"><div class='name'>Face API</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Azure-OpenAI/Microsoft-Foundry/"><div class='name'>Microsoft Foundry</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/QNA-Maker/"><div class='name'>QNA Maker</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Speech-Service/"><div class='name'>Speech Service</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Speech-Services/"><div class='name'>Speech Services</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Translator-Text-API/"><div class='name'>Translator Text API</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3/"><div class='name'>セキュリティ</div><div class='badget'>1</div></a></li>
+    
+    </ul>
+    
+</div>
+</section>
+
+  
+<div class="m_widget tagcloud">
+    <div class="header">Tags</div>
+    <div class='content'>
+        <a href="/blog/tags/AADSTS650051/" style="font-size: 14px; color: #808080">AADSTS650051</a> <a href="/blog/tags/API/" style="font-size: 14px; color: #808080">API</a> <a href="/blog/tags/Azure/" style="font-size: 14px; color: #808080">Azure</a> <a href="/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/" style="font-size: 16.57px; color: #494949">Azure AI セキュリティ情報</a> <a href="/blog/tags/Azure-OpenAI/" style="font-size: 20px; color: #000">Azure OpenAI</a> <a href="/blog/tags/Azure-Policy/" style="font-size: 14.86px; color: #6e6e6e">Azure Policy</a> <a href="/blog/tags/Bing-Search-API/" style="font-size: 14px; color: #808080">Bing Search API</a> <a href="/blog/tags/Cognitive-Services/" style="font-size: 14px; color: #808080">Cognitive Services</a> <a href="/blog/tags/Custom-Translator/" style="font-size: 14.86px; color: #6e6e6e">Custom Translator</a> <a href="/blog/tags/Custom-Vision/" style="font-size: 17.43px; color: #373737">Custom Vision</a> <a href="/blog/tags/Excel-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB/" style="font-size: 14px; color: #808080">Excel ファイル</a> <a href="/blog/tags/Face-API-Recognition-Identify/" style="font-size: 14px; color: #808080">Face API Recognition Identify</a> <a href="/blog/tags/Foundry-Agent-Service/" style="font-size: 14px; color: #808080">Foundry Agent Service</a> <a href="/blog/tags/LUIS/" style="font-size: 14px; color: #808080">LUIS</a> <a href="/blog/tags/Microsoft-Entra-ID/" style="font-size: 14.86px; color: #6e6e6e">Microsoft Entra ID</a> <a href="/blog/tags/Microsoft-Foundry/" style="font-size: 19.14px; color: #121212">Microsoft Foundry</a> <a href="/blog/tags/QnA-Maker/" style="font-size: 14px; color: #808080">QnA Maker</a> <a href="/blog/tags/QnA-%E3%83%9A%E3%82%A2%E3%81%AE%E8%BF%BD%E5%8A%A0/" style="font-size: 14px; color: #808080">QnA ペアの追加</a> <a href="/blog/tags/Security/" style="font-size: 18.29px; color: #252525">Security</a> <a href="/blog/tags/Speech/" style="font-size: 14px; color: #808080">Speech</a> <a href="/blog/tags/Speech-SDK/" style="font-size: 14.86px; color: #6e6e6e">Speech SDK</a> <a href="/blog/tags/Speech-Service/" style="font-size: 14px; color: #808080">Speech Service</a> <a href="/blog/tags/Speech-Services/" style="font-size: 15.71px; color: #5b5b5b">Speech Services</a> <a href="/blog/tags/Synthesis/" style="font-size: 14px; color: #808080">Synthesis</a> <a href="/blog/tags/Text-to-Speech/" style="font-size: 14px; color: #808080">Text-to-Speech</a> <a href="/blog/tags/Translator-Text-API/" style="font-size: 14.86px; color: #6e6e6e">Translator Text API</a> <a href="/blog/tags/Virtual-Network/" style="font-size: 14px; color: #808080">Virtual Network</a> <a href="/blog/tags/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB/" style="font-size: 14.86px; color: #6e6e6e">はじめに</a> <a href="/blog/tags/%E7%AE%A1%E7%90%86%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/" style="font-size: 14px; color: #808080">管理サービス</a> <a href="/blog/tags/%E9%81%8E%E5%8E%BB%E3%83%96%E3%83%AD%E3%82%B0/" style="font-size: 14px; color: #808080">過去ブログ</a>
+    </div>
+</div>
+
+
+
+      </aside>
+      <script>setLoadingBarProgress(60);</script>
+    </div>
+  </div>
+  <footer id="footer" class="clearfix">
+
+	<div class="social-wrapper">
+  	
+      
+        <a href="https://github.com/damochiz" class="social github"
+          target="_blank" rel="external">
+          <span class="icon icon-github"></span>
+        </a>
+      
+        <a href="/blog/atom.xml" class="social rss"
+          target="_blank" rel="external">
+          <span class="icon icon-rss"></span>
+        </a>
+      
+    
+  </div>
+  
+  <div>Theme <a target="_blank" rel="noopener" href='https://github.com/stkevintan/hexo-theme-material-flow' class="codename">MaterialFlow</a>.</div>
+  
+</footer>
+
+
+  <script>setLoadingBarProgress(80);</script>
+  
+
+
+<script src="/blog/js/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.js" integrity="sha384-XbLjzrg2VXJ9e4DTElYj8v75vQtVcSO3C7P9cYnD4HSDQ65tOR6CGDNnkaLKaK44" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/3.3.2/scrollreveal.min.js" integrity="sha384-2V3lU9nRprCnbWaJj3LPxSPdOMVMx8ESFqsyr9nsgBh3WYPwGUuCLMwK3Rt0f21A" crossorigin="anonymous"></script>
+
+<script src="/blog/js/jquery.fitvids.js"></script>
+
+<script>
+	var GOOGLE_CUSTOM_SEARCH_API_KEY = "";
+	var GOOGLE_CUSTOM_SEARCH_ENGINE_ID = "";
+	var ALGOLIA_API_KEY = "";
+	var ALGOLIA_APP_ID = "";
+	var ALGOLIA_INDEX_NAME = "";
+  var AZURE_SERVICE_NAME = "";
+  var AZURE_INDEX_NAME = "";
+  var AZURE_QUERY_KEY = "";
+  var BAIDU_API_ID = "";
+  var SEARCH_SERVICE = "hexo";
+  var ROOT = "/blog/"||"/";
+  if(!ROOT.endsWith('/'))ROOT += '/';
+</script>
+
+<script src="/blog/js/search.js"></script>
+
+
+<script src="/blog/js/app.js"></script>
+
+
+
+  <script>setLoadingBarProgress(100);</script>
+</body>
+</html>

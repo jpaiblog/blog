@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  <title>Azure AI Security Updates — Issue 2 (December 14–20, 2026) | Japan Cognitive Services Support Blog</title>
+    
+  <link rel="alternate" hreflang="ja" href="https://jpaiblog.github.io/blog/2026/12/23/ai-security-weekly-002/">
+    
+  <link rel="alternate" hreflang="en" href="https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/">
+    
+  
+  <meta name="description" content="" />
+  <meta name="keywords" content="" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="https://jpaiblog.github.io/blog/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://jpaiblog.github.io/blog/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://jpaiblog.github.io/blog/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://jpaiblog.github.io/blog/favicon/favicon-16x16.png">
+  <link rel="manifest" href="https://jpaiblog.github.io/blog/favicon/site.webmanifest">
+  <link rel="mask-icon" href="https://jpaiblog.github.io/blog/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="alternate" href="/blog/atom.xml" title="Japan Cognitive Services Support Blog" type="application/atom+xml">
+  
+  <link rel="alternate" href="https://jpaiblog.github.io/blog/en/security/atom.xml" title="Azure AI Security Updates" type="application/atom+xml">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="Hello, this is Mochizuki from the Azure AI Support Team. Welcome to Issue 2 of Azure AI Security Updates. Following last week’s coverage of the ASP.NET &#x2F; IIS vulnerability known as NemesIIS, JPCE">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Azure AI Security Updates — Issue 2 (December 14–20, 2026)">
+<meta property="og:url" content="https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/index.html">
+<meta property="og:site_name" content="Japan Cognitive Services Support Blog">
+<meta property="og:description" content="Hello, this is Mochizuki from the Azure AI Support Team. Welcome to Issue 2 of Azure AI Security Updates. Following last week’s coverage of the ASP.NET &#x2F; IIS vulnerability known as NemesIIS, JPCE">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-23T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-20T15:11:07.331Z">
+<meta property="article:author" content="jpaiblog">
+<meta property="article:tag" content="Azure OpenAI">
+<meta property="article:tag" content="Microsoft Foundry">
+<meta property="article:tag" content="Security">
+<meta name="twitter:card" content="summary">
+    
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
+  
+<link rel="stylesheet" href="/blog/style.css">
+
+<link rel="stylesheet" href="/blog/security-assets/security.css">
+
+  <script>
+    function setLoadingBarProgress(num) {
+      document.getElementById('loading-bar').style.width=num+"%";
+    }
+  </script>
+  <meta name="google-site-verification" content="pWQqMJ7gh1mrMlGHKKrGh0r1IqaWrJc1dWnZowSZW-c" />
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+<body>
+  <div id="loading-bar-wrapper">
+  <div id="loading-bar"></div>
+</div>
+
+
+  <script>setLoadingBarProgress(20)</script> 
+  <header class="l_header">
+	<div class='wrapper'>
+		<div class="nav-main container container--flex">
+			<a class="logo flat-box" href='/blog/' >
+				Japan Cognitive Services Support Blog
+			</a>
+			<div class='menu'>
+				<ul class='h-list'>
+					
+						<li>
+							<a class='flat-box nav-home' href='/blog/'>
+								Home
+							</a>
+						</li>
+					
+						<li>
+							<a class='flat-box nav-archives' href='/blog/archives'>
+								Archives
+							</a>
+						</li>
+					
+						<li>
+							<a class='flat-box nav-security' href='https://jpaiblog.github.io/blog/security/'>
+								Security Updates
+							</a>
+						</li>
+					
+				</ul>
+				<div class='underline'></div>
+			</div>
+			
+				<div class="m_search">
+					<form name="searchform" class="form u-search-form">
+						<input type="text" class="input u-search-input" placeholder="Search" />
+						<span class="icon icon-search"></span>
+					</form>
+				</div>
+			
+			<ul class='switcher h-list'>
+				
+					<li class='s-search'><a href='javascript:void(0)'><span class="icon icon-search flat-box"></span></a></li>
+				
+				<li class='s-menu'><a href='javascript:void(0)'><span class="icon icon-menu flat-box"></span></a></li>
+			</ul>
+		</div>
+		
+		<div class='nav-sub container container--flex'>
+			<a class="logo" class="flat-box" href='javascript:void(0)'>
+				Word of Forks
+			</a>
+
+			<ul class='switcher h-list'>
+				<li class='s-comment'><a href='javascript:void(0)'><span class="icon icon-chat_bubble_outline flat-box"></span></a></li>
+				<li class='s-top'><a href='javascript:void(0)'><span class="icon icon-arrow_upward flat-box"></span></a></li>
+				<li class='s-toc'><a href='javascript:void(0)'><span class="icon icon-format_list_numbered flat-box"></span></a></li>
+			</ul>
+		</div>
+	</div>
+</header>
+<aside class="menu-phone">
+	<nav>
+		
+			<a href="/blog/" class="nav-home nav">
+				Home
+			</a>
+		
+			<a href="/blog/archives" class="nav-archives nav">
+				Archives
+			</a>
+		
+			<a href="https://jpaiblog.github.io/blog/security/" class="nav-security nav">
+				Security Updates
+			</a>
+		
+	</nav>
+</aside>
+<aside id="security-banner" class="security-banner" role="region" aria-label="Azure AI セキュリティ情報" hidden>
+  <div class="security-banner-inner">
+    <div class="security-banner-main">
+      <strong data-security-title></strong>
+      <p class="security-summary" data-security-summary></p>
+    </div>
+    <nav aria-label="セキュリティ情報のリンク">
+      <a data-security-read>最新号を読む →</a>
+      <a href="https://jpaiblog.github.io/blog/security/" data-security-index>一覧</a>
+      <a href="https://jpaiblog.github.io/blog/en/security/" data-security-language="en" data-security-toggle lang="en" hreflang="en">English</a>
+    </nav>
+    <button type="button" aria-label="閉じる" data-security-close>×</button>
+    <div class="security-guide" data-security-guide hidden></div>
+  </div>
+</aside>
+<script type="application/json" id="security-feed">{
+  "generated": "2026-12-20T15:52:39.574Z",
+  "indexUrl": "https://jpaiblog.github.io/blog/security/",
+  "indexUrls": {
+    "ja": "https://jpaiblog.github.io/blog/security/",
+    "en": "https://jpaiblog.github.io/blog/en/security/"
+  },
+  "labels": {
+    "ja": {
+      "title": "Azure AI セキュリティ情報",
+      "subscribe": "セキュリティ情報を RSS で購読",
+      "intro": "Azure OpenAI・Microsoft Foundry・Azure AI Search・Azure Machine Learning をお使いの方向けのセキュリティ情報です。",
+      "emergency": "臨時のお知らせ",
+      "latest": "最新号",
+      "guides": "実践ガイド（常設）",
+      "backnumbers": "バックナンバー（過去 3 か月）",
+      "read": "読む →",
+      "readLatest": "最新号を読む →",
+      "readDetails": "詳細を読む →",
+      "list": "一覧",
+      "close": "閉じる",
+      "urgent": "緊急：",
+      "newGuide": "新着ガイド：",
+      "languages": "表示言語",
+      "links": "セキュリティ情報のリンク",
+      "empty": "現在掲載中の定期号はありません。",
+      "reviewed": "最終確認日：",
+      "reviewCycle": "（6 か月ごとに見直し）",
+      "published": "公開日：",
+      "period": "対象期間：",
+      "asOf": "この号の内容は公開日時点の情報です。",
+      "expired": "この号は掲載期間を過ぎています。",
+      "expiredDetail": "内容が古くなっている可能性があります。最新の情報は一覧をご覧ください。",
+      "retention": "掲載から 3 か月（90 日）を過ぎた号は一覧から外しています。最新の情報はこちらをご確認ください：",
+      "msrc": "MSRC のセキュリティ更新プログラム ガイド",
+      "backLink": "バックナンバー一覧へ",
+      "guideLink": "実践ガイド一覧へ"
+    },
+    "en": {
+      "title": "Azure AI Security Updates",
+      "subscribe": "Subscribe to security updates via RSS",
+      "intro": "Security information for users of Azure OpenAI, Microsoft Foundry, Azure AI Search, and Azure Machine Learning.",
+      "emergency": "Urgent notices",
+      "latest": "Latest issue",
+      "guides": "Practical guides (permanent)",
+      "backnumbers": "Previous issues (past 3 months)",
+      "read": "Read →",
+      "readLatest": "Read latest issue →",
+      "readDetails": "Read details →",
+      "list": "All updates",
+      "close": "Close",
+      "urgent": "Urgent: ",
+      "newGuide": "New guide: ",
+      "languages": "Language",
+      "links": "Security update links",
+      "empty": "There are no current regular issues.",
+      "reviewed": "Last reviewed: ",
+      "reviewCycle": "(review every 6 months)",
+      "published": "Published: ",
+      "period": "Coverage: ",
+      "asOf": "This issue reflects information available at the time of publication.",
+      "expired": "This issue is no longer current.",
+      "expiredDetail": "Its contents may be out of date. Visit the updates page for current information.",
+      "retention": "Issues older than 3 months (90 days) are removed from this list. For the latest information, see:",
+      "msrc": "MSRC Security Update Guide",
+      "backLink": "Previous issues",
+      "guideLink": "Practical guides"
+    }
+  },
+  "items": [
+    {
+      "id": "ai-security-weekly-002-en",
+      "translationKey": "ai-security-weekly-002",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates — Issue 2 (December 14–20, 2026)",
+      "summary": "AI-assisted attacks confirmed in Japan / Agent tool governance and indirect prompt injection / Pre-holiday AI resource checks",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/"
+    },
+    {
+      "id": "ai-security-weekly-002",
+      "translationKey": "ai-security-weekly-002",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）",
+      "summary": "AI エージェントによる攻撃が国内でも確認／エージェントのツール制御と間接プロンプト インジェクション／年末年始前の AI リソース点検",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/2026/12/23/ai-security-weekly-002/"
+    },
+    {
+      "id": "azure-ai-policy-guardrails-guide-en",
+      "translationKey": "azure-ai-policy-guardrails-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy",
+      "summary": "Govern authentication, networking, models, agents, and logging with Azure Policy",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": null,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/"
+    },
+    {
+      "id": "azure-ai-policy-guardrails-guide",
+      "translationKey": "azure-ai-policy-guardrails-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く",
+      "summary": "Azure Policy で認証・ネットワーク・モデル・エージェント・ログの設定を守らせる",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": null,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/2026/12/23/azure-ai-policy-guardrails-guide/"
+    },
+    {
+      "id": "ai-security-weekly-001-en",
+      "translationKey": "ai-security-weekly-001",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates — Issue 1 (December 7–13, 2026)",
+      "summary": "Stolen credentials put AI services at risk / Critical ASP.NET and IIS vulnerabilities, and more",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/en/2026/12/16/ai-security-weekly-001/"
+    },
+    {
+      "id": "ai-security-weekly-001",
+      "translationKey": "ai-security-weekly-001",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）",
+      "summary": "AI サービスの認証情報が狙われている／ASP.NET・IIS の緊急の脆弱性 ほか",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/2026/12/16/ai-security-weekly-001/"
+    },
+    {
+      "id": "azure-ai-keyless-auth-guide-en",
+      "translationKey": "azure-ai-keyless-auth-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities",
+      "summary": "How to disable local authentication and migrate to Microsoft Entra ID and managed identities",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-13",
+      "url": "https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/"
+    },
+    {
+      "id": "azure-ai-keyless-auth-guide",
+      "translationKey": "azure-ai-keyless-auth-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順",
+      "summary": "disableLocalAuth とマネージド ID への移行手順",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-13",
+      "url": "https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/"
+    }
+  ]
+}</script>
+<script defer src="/blog/security-assets/rules.js"></script>
+<script defer src="/blog/security-assets/banner.js"></script>
+
+    <script>setLoadingBarProgress(40);</script>
+  <div class="l_body">
+    <div class='container clearfix'>
+      <div class='l_main'>
+        <article id="post-ai-security-weekly-002-en"
+  class="post white-box article-type-post"
+  itemscope itemprop="blogPost">
+	<section class='meta'>
+	<h2 class="title">
+  	<a href="/blog/en/2026/12/23/ai-security-weekly-002/">
+    	Azure AI Security Updates — Issue 2 (December 14–20, 2026)
+    </a>
+  </h2>
+	<time>
+	  2026-12-23
+	</time>
+	
+	</section>
+	
+
+<nav class="security-languages" aria-label="Language">
+  
+    <a href="https://jpaiblog.github.io/blog/2026/12/23/ai-security-weekly-002/" lang="ja" hreflang="ja" data-security-language="ja">日本語</a>
+  
+    <a href="https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/" lang="en" hreflang="en" data-security-language="en" aria-current="page">English</a>
+  
+</nav>
+
+
+<div class="security-meta">
+  
+  <p>Published: 2026-12-23</p>
+  
+    
+      <p>Coverage: 2026-12-14 – 2026-12-20</p>
+    
+    <p>This issue reflects information available at the time of publication.</p>
+  
+</div>
+
+		<section class="toc-wrapper"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#This-week%E2%80%99s-summary"><span class="toc-number">1.</span> <span class="toc-text">This week’s summary</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Topic-1-NemesIIS-follow-up-%E2%80%94-AI-assisted-attacks-in-Japan-and-credential-rotation-for-AI-applications"><span class="toc-number">2.</span> <span class="toc-text">Topic 1: NemesIIS follow-up — AI-assisted attacks in Japan and credential rotation for AI applications</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#What-happened"><span class="toc-number">2.1</span> <span class="toc-text">What happened</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Impact-for-Azure-AI-users"><span class="toc-number">2.2</span> <span class="toc-text">Impact for Azure AI users</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Actions-for-this-week"><span class="toc-number">2.3</span> <span class="toc-text">Actions for this week</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Topic-2-Restrict-agent-tools-through-enforceable-controls-preview"><span class="toc-number">3.</span> <span class="toc-text">Topic 2: Restrict agent tools through enforceable controls (preview)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#What-happened-1"><span class="toc-number">3.1</span> <span class="toc-text">What happened</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Impact-for-Azure-AI-users-1"><span class="toc-number">3.2</span> <span class="toc-text">Impact for Azure AI users</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Actions-for-this-week-1"><span class="toc-number">3.3</span> <span class="toc-text">Actions for this week</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Topic-3-Indirect-prompt-injection-basics"><span class="toc-number">4.</span> <span class="toc-text">Topic 3: Indirect prompt injection basics</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#What-is-the-attack"><span class="toc-number">4.1</span> <span class="toc-text">What is the attack?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Azure-AI-mitigation-Prompt-Shields"><span class="toc-number">4.2</span> <span class="toc-text">Azure AI mitigation: Prompt Shields</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Actions-for-this-week-2"><span class="toc-number">4.3</span> <span class="toc-text">Actions for this week</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Topic-4-Check-Azure-AI-resources-before-the-year-end-holidays"><span class="toc-number">5.</span> <span class="toc-text">Topic 4: Check Azure AI resources before the year-end holidays</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#What-happened-2"><span class="toc-number">5.1</span> <span class="toc-text">What happened</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Impact-for-Azure-AI-users-2"><span class="toc-number">5.2</span> <span class="toc-text">Impact for Azure AI users</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Pre-holiday-actions"><span class="toc-number">5.3</span> <span class="toc-text">Pre-holiday actions</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#This-week%E2%80%99s-checklist"><span class="toc-number">6.</span> <span class="toc-text">This week’s checklist</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Coming-next"><span class="toc-number">7.</span> <span class="toc-text">Coming next</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#References"><span class="toc-number">8.</span> <span class="toc-text">References</span></a></li></ol></section>
+	
+	<section class="article typo">
+  	<div class="article-entry" itemprop="articleBody">
+      <p>Hello, this is Mochizuki from the Azure AI Support Team.</p>
+<p>Welcome to Issue 2 of Azure AI Security Updates. Following last week’s coverage of the ASP.NET &#x2F; IIS vulnerability known as NemesIIS, JPCERT&#x2F;CC and IPA have reported <strong>AI-agent-assisted attacks affecting organizations in Japan</strong>. We also summarize checks for Azure AI resources ahead of the year-end holidays.</p>
+<span id="more"></span>
+
+<hr>
+<h2 id="This-week’s-summary" data-numbered-heading><a href="#This-week’s-summary" class="headerlink" title="This week’s summary"></a><span class="heading-number">1.</span> This week’s summary</h2><ul>
+<li><strong>NemesIIS (CVE-2026-142748) exploitation has been confirmed in Japan.</strong> One reported AI-assisted attack progressed from reconnaissance through activities including data exfiltration in about four hours. If you host an AI application on IIS &#x2F; ASP.NET (.NET Framework), <strong>patch, restart, investigate compromise, and replace potentially exposed credentials such as Azure OpenAI API keys</strong>.</li>
+<li><strong>Decide what agents may do through enforceable controls.</strong> Microsoft Learn describes Azure Policy and project tool controls for restricting Foundry agent tools (preview).</li>
+<li><strong>Indirect prompt injection</strong>, promised in the previous issue, is covered alongside Prompt Shields settings.</li>
+<li><strong>Check AI resources before the holidays.</strong> IPA and other authorities warn about faster, larger-scale AI-assisted attacks. Review unused resources, key authentication, and public exposure before leaving.</li>
+</ul>
+<hr>
+<h2 id="Topic-1-NemesIIS-follow-up-—-AI-assisted-attacks-in-Japan-and-credential-rotation-for-AI-applications" data-numbered-heading><a href="#Topic-1-NemesIIS-follow-up-—-AI-assisted-attacks-in-Japan-and-credential-rotation-for-AI-applications" class="headerlink" title="Topic 1: NemesIIS follow-up — AI-assisted attacks in Japan and credential rotation for AI applications"></a><span class="heading-number">2.</span> Topic 1: NemesIIS follow-up — AI-assisted attacks in Japan and credential rotation for AI applications</h2><h3 id="What-happened" data-numbered-heading><a href="#What-happened" class="headerlink" title="What happened"></a><span class="heading-number">2.1</span> What happened</h3><p>According to <strong>JPCERT&#x2F;CC’s December 14 blog post</strong>, attacks against organizations in Japan have used an Agentic Offensive Framework (AOF) to automate vulnerability discovery and post-compromise activities. In one intrusion, about <strong>four hours</strong> elapsed between the start of reconnaissance and the end of the attack, including credential collection, internal network discovery, database data exfiltration, and removal of traces.</p>
+<p><strong>JPCERT&#x2F;CC’s advisory, updated December 15</strong>, and <strong>IPA’s December 17 notice</strong> renew the call to respond after receiving reports of compromise from Japanese organizations. Key points:</p>
+<ul>
+<li>After applying updates, restarting IIS or recycling application pools is insufficient: <strong>restart the operating system</strong> (JPCERT&#x2F;CC).</li>
+<li>Affected versions include .NET Framework 3.5 and 4.6.2–4.8.1. .NET 5 and later and .NET Core aren’t affected by <strong>this vulnerability</strong> (JPCERT&#x2F;CC).</li>
+<li><strong>Investigate IIS servers that aren’t directly internet-facing</strong>, because attackers might exploit them after entering through another route (IPA).</li>
+</ul>
+<h3 id="Impact-for-Azure-AI-users" data-numbered-heading><a href="#Impact-for-Azure-AI-users" class="headerlink" title="Impact for Azure AI users"></a><span class="heading-number">2.2</span> Impact for Azure AI users</h3><p>An AI chat or RAG application’s frontend or API hosted on <strong>IIS &#x2F; ASP.NET (.NET Framework) on Azure VMs or on-premises servers</strong> might be directly affected. This isn’t evidence of a vulnerability in Azure OpenAI itself.</p>
+<p>Pay particular attention to <strong>credentials in application configuration files such as web.config</strong>. If an attacker steals an Azure OpenAI API key or connection string, patching the server doesn’t invalidate that credential. The attacker might continue accessing AI services or data.</p>
+<h3 id="Actions-for-this-week" data-numbered-heading><a href="#Actions-for-this-week" class="headerlink" title="Actions for this week"></a><span class="heading-number">2.3</span> Actions for this week</h3><ul>
+<li><input disabled="" type="checkbox"> Inventory IIS &#x2F; ASP.NET (.NET Framework) servers hosting AI applications, including non-internet-facing servers.</li>
+<li><input disabled="" type="checkbox"> Apply the applicable December updates and confirm an <strong>operating-system restart</strong>. Check the out-of-band Windows update too if the environment is affected by CVE-2026-105519.</li>
+<li><input disabled="" type="checkbox"> Review server access logs and EDR records. Preserve evidence and coordinate with responders if compromise is suspected.</li>
+<li><input disabled="" type="checkbox"> If API keys were stored in configuration files, review AI usage metrics such as requests and tokens, and Azure Activity Log for unfamiliar management operations.</li>
+<li><input disabled="" type="checkbox"> If compromise can’t be ruled out, <strong>regenerate and replace stored API keys and connection strings</strong>. Follow public guidance for ASP.NET machineKey rotation, web-shell removal, and other compromise-response work.</li>
+<li><input disabled="" type="checkbox"> Migrate application access to AI services from stored keys to <strong>managed identities</strong>, retaining only the permissions each identity needs.</li>
+</ul>
+<p>Azure Activity Log primarily records management operations. Investigating inference requests also requires usage metrics and diagnostic logs that were enabled beforehand.</p>
+<p>📖 See our <a href="/blog/en/2026/12/16/azure-ai-keyless-auth-guide/">keyless authentication guide</a> for migration steps.</p>
+<p>Sources: <a target="_blank" rel="noopener" href="https://blogs.jpcert.or.jp/ja/2026/12/ai_using_nemesiis.html">JPCERT&#x2F;CC Eyes: AI-agent-assisted exploitation of CVE-2026-142748 (Japanese)</a>, December 14; <a target="_blank" rel="noopener" href="https://www.jpcert.or.jp/at/2026/at260039.html">JPCERT&#x2F;CC advisory (Japanese)</a>, updated December 15; <a target="_blank" rel="noopener" href="https://www.ipa.go.jp/security/security-alert/2026/alert20261217.html">IPA notice (Japanese)</a>, December 17.</p>
+<hr>
+<h2 id="Topic-2-Restrict-agent-tools-through-enforceable-controls-preview" data-numbered-heading><a href="#Topic-2-Restrict-agent-tools-through-enforceable-controls-preview" class="headerlink" title="Topic 2: Restrict agent tools through enforceable controls (preview)"></a><span class="heading-number">3.</span> Topic 2: Restrict agent tools through enforceable controls (preview)</h2><h3 id="What-happened-1" data-numbered-heading><a href="#What-happened-1" class="headerlink" title="What happened"></a><span class="heading-number">3.1</span> What happened</h3><p>Microsoft Learn’s “Govern tools in Microsoft Foundry (preview)” describes controls for agent tools. Together with agent-kind and hosted-container-image policies, these provide:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Enforcement point</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Azure Policy: [Preview]: Microsoft Foundry agents and toolboxes should only use approved tools</td>
+<td><strong>Saving</strong> supported agents or toolboxes</td>
+<td>Approve tool types, MCP server URLs, or MCP connectors using Audit &#x2F; Deny</td>
+</tr>
+<tr>
+<td>Project tool controls (<code>toolControls</code>)</td>
+<td><strong>Runtime</strong></td>
+<td>Block tools outside an allow list; no audit mode</td>
+</tr>
+<tr>
+<td>Azure Policy for agent kinds &#x2F; container images</td>
+<td>Applicable create and update operations</td>
+<td>Restrict agent kinds or container images to approved entries</td>
+</tr>
+</tbody></table>
+<p>The approved-tools policy evaluates toolboxes and prompt agents using the Responses API without the Microsoft Copilot harness. It doesn’t inspect hosted-agent code.</p>
+<h3 id="Impact-for-Azure-AI-users-1" data-numbered-heading><a href="#Impact-for-Azure-AI-users-1" class="headerlink" title="Impact for Azure AI users"></a><span class="heading-number">3.2</span> Impact for Azure AI users</h3><p>The impact of agent compromise depends on <strong>available tools, accessible data, and assigned permissions</strong>. Disable unnecessary capabilities such as web search, code execution, or external MCP services.</p>
+<p>Policy checks saving, while project controls restrict runtime use: <strong>configure both for their respective roles</strong>. Approving <code>mcp</code> as a tool type allows MCP tools regardless of destination, so approve individual endpoints or connectors instead. These controls aren’t a network firewall; restrict arbitrary outbound calls from hosted code separately.</p>
+<h3 id="Actions-for-this-week-1" data-numbered-heading><a href="#Actions-for-this-week-1" class="headerlink" title="Actions for this week"></a><span class="heading-number">3.3</span> Actions for this week</h3><ul>
+<li><input disabled="" type="checkbox"> Inventory agent tools and MCP destinations.</li>
+<li><input disabled="" type="checkbox"> Assign the approved-tools policy with <strong>Audit</strong> at a test Foundry account scope and review noncompliance.</li>
+<li><input disabled="" type="checkbox"> Before production use, account for preview limitations and up to 30 minutes of policy propagation. Verify saving and running separately.</li>
+</ul>
+<p>📖 See <a href="/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/">Establish guardrails for AI resources with Azure Policy</a> for authentication, networking, models, agents, and logging.</p>
+<p>Sources: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/control-plane/govern-tools">Govern tools in Microsoft Foundry (preview)</a>; <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/agent-deployment-policy">Govern agent kinds and hosted agent container images</a>.</p>
+<hr>
+<h2 id="Topic-3-Indirect-prompt-injection-basics" data-numbered-heading><a href="#Topic-3-Indirect-prompt-injection-basics" class="headerlink" title="Topic 3: Indirect prompt injection basics"></a><span class="heading-number">4.</span> Topic 3: Indirect prompt injection basics</h2><p>As promised last week, we look at indirect prompt injection risks for agents and RAG applications.</p>
+<h3 id="What-is-the-attack" data-numbered-heading><a href="#What-is-the-attack" class="headerlink" title="What is the attack?"></a><span class="heading-number">4.1</span> What is the attack?</h3><p>Instead of submitting instructions directly as a user, an attacker <strong>embeds instructions in documents, emails, webpages, or tool results that the AI reads</strong>. The AI might follow those instructions instead of the application’s intended task. For example, a retrieved document might contain an instruction encouraging data transfer to an external destination.</p>
+<p>Microsoft Learn calls these <strong>document attacks</strong>, distinguishing them from <strong>user prompt attacks</strong>, often called jailbreaks.</p>
+<h3 id="Azure-AI-mitigation-Prompt-Shields" data-numbered-heading><a href="#Azure-AI-mitigation-Prompt-Shields" class="headerlink" title="Azure AI mitigation: Prompt Shields"></a><span class="heading-number">4.2</span> Azure AI mitigation: Prompt Shields</h3><p>Azure AI Content Safety <strong>Prompt Shields</strong> detect both attack types. Important points from Learn:</p>
+<ul>
+<li>In Foundry, <strong>user prompt attack detection is on by default, but document attack detection is off by default</strong>. Enable it explicitly in guardrails for model deployments or agents.</li>
+<li>Agents can also scan document attacks in <strong>responses from supported tools</strong> (preview).</li>
+<li>Don’t send your system prompt to Prompt Shields; its rules and examples can cause false positives. Separate user input into <code>userPrompt</code> and external content into <code>documents</code>.</li>
+<li><strong>Spotlighting</strong> encodes external documents to signal lower trust (preview, off by default, Chat Completions API only). Check the additional token usage, cost, and input-size impact.</li>
+<li>Models are primarily trained and evaluated on English. <strong>Test Japanese attacks and benign documents separately for Japanese applications</strong>, and evaluate other application languages too.</li>
+</ul>
+<blockquote>
+<p>💡 In Foundry, configured blocking can stop detected inputs before the model processes them. The standalone Azure AI Content Safety API returns detection results; your application must implement blocking or document exclusion. No detector catches every attack. Combine detection with tool restrictions and least privilege to <strong>limit damage even if an agent is compromised</strong>.</p>
+</blockquote>
+<h3 id="Actions-for-this-week-2" data-numbered-heading><a href="#Actions-for-this-week-2" class="headerlink" title="Actions for this week"></a><span class="heading-number">4.3</span> Actions for this week</h3><ul>
+<li><input disabled="" type="checkbox"> Confirm document attack detection and any required blocking action are enabled for the RAG deployment or agent.</li>
+<li><input disabled="" type="checkbox"> Keep system instructions, user input, and external content separate.</li>
+<li><input disabled="" type="checkbox"> Verify detection and blocking using representative Japanese attacks and benign documents in a test environment.</li>
+</ul>
+<p>Source: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection">Prompt Shields in Azure AI Content Safety</a>.</p>
+<hr>
+<h2 id="Topic-4-Check-Azure-AI-resources-before-the-year-end-holidays" data-numbered-heading><a href="#Topic-4-Check-Azure-AI-resources-before-the-year-end-holidays" class="headerlink" title="Topic 4: Check Azure AI resources before the year-end holidays"></a><span class="heading-number">5.</span> Topic 4: Check Azure AI resources before the year-end holidays</h2><h3 id="What-happened-2" data-numbered-heading><a href="#What-happened-2" class="headerlink" title="What happened"></a><span class="heading-number">5.1</span> What happened</h3><p>On December 17, IPA and Japan’s National Cybersecurity Office published a year-end holiday advisory. It highlights AI-assisted reconnaissance and intrusion, and the combination of multiple risks. Temporarily stopping unused servers is one option. Relevant IPA consultation services suspend responses from December 29 through January 3.</p>
+<p>The cited <strong>CISA alert, published November 30 and updated December 15</strong>, says AOFs don’t change the attack techniques or vulnerabilities targeted; they <strong>increase speed and scale</strong>. It recommends reducing exposure, least privilege for service principals, and response plans covering API authorization abuse and exposed secrets.</p>
+<h3 id="Impact-for-Azure-AI-users-2" data-numbered-heading><a href="#Impact-for-Azure-AI-users-2" class="headerlink" title="Impact for Azure AI users"></a><span class="heading-number">5.2</span> Impact for Azure AI users</h3><p>Holiday staffing can delay detection. <strong>Reduce exposed attack surfaces and valuable stored secrets before leaving</strong>. The following checklist adapts the public advisory to Azure AI operations.</p>
+<h3 id="Pre-holiday-actions" data-numbered-heading><a href="#Pre-holiday-actions" class="headerlink" title="Pre-holiday actions"></a><span class="heading-number">5.3</span> Pre-holiday actions</h3><ul>
+<li><input disabled="" type="checkbox"> Review unused AI resources, test model deployments, and endpoints after checking dependencies and data retention. Stop resources that support stopping, such as Azure Machine Learning compute instances.</li>
+<li><input disabled="" type="checkbox"> Review remaining <strong>key authentication</strong> and unnecessarily broad <strong>public network access</strong> in Azure OpenAI, Foundry, AI Search, and related services.</li>
+<li><input disabled="" type="checkbox"> Remove unnecessary service principals and overly broad role assignments.</li>
+<li><input disabled="" type="checkbox"> Check diagnostic log destinations, budget alerts, and usage metric alerts.</li>
+<li><input disabled="" type="checkbox"> Consider Defender for AI Services in Microsoft Defender for Cloud. Check supported models and pricing: image and audio tokens aren’t scanned, and the 30-day trial has a scanned-token cap.</li>
+<li><input disabled="" type="checkbox"> Confirm holiday contacts and procedures for evidence preservation, key regeneration, and access restriction if abuse or credential leakage is suspected.</li>
+</ul>
+<p>Not every Azure AI resource supports a stop operation. Coordinate with investigators before deleting potentially compromised resources so evidence and data aren’t lost. Budget alerts notify you; they don’t automatically stop usage.</p>
+<p>📖 See the <a href="/blog/en/2026/12/16/azure-ai-keyless-auth-guide/">keyless authentication guide</a> and <a href="/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/">Azure Policy guardrails guide</a>.</p>
+<p>Sources: <a target="_blank" rel="noopener" href="https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html">IPA holiday advisory (Japanese)</a>, December 17; <a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks">CISA: Defending Against Malicious Use of Agentic Offensive Frameworks</a>; <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection">AI threat protection in Microsoft Defender for Cloud</a>.</p>
+<hr>
+<h2 id="This-week’s-checklist" data-numbered-heading><a href="#This-week’s-checklist" class="headerlink" title="This week’s checklist"></a><span class="heading-number">6.</span> This week’s checklist</h2><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Action</th>
+<th>Who should act</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Highest</td>
+<td>Patch, restart, and investigate IIS &#x2F; ASP.NET (.NET Framework) servers, including internal servers</td>
+<td>Users hosting AI application frontends on IIS</td>
+</tr>
+<tr>
+<td>Highest</td>
+<td>Replace keys and connection strings stored on potentially compromised servers</td>
+<td>Same as above</td>
+</tr>
+<tr>
+<td>Before the holidays</td>
+<td>Review unused AI resources, key authentication, and public access</td>
+<td>All Azure AI users</td>
+</tr>
+<tr>
+<td>This week</td>
+<td>Verify document attack detection and blocking</td>
+<td>RAG and agent users</td>
+</tr>
+<tr>
+<td>When possible</td>
+<td>Plan migration from API keys to managed identities</td>
+<td>Azure OpenAI &#x2F; Foundry users</td>
+</tr>
+<tr>
+<td>When possible</td>
+<td>Inventory tools and try the approved-tools policy with Audit</td>
+<td>Foundry agent users</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="Coming-next" data-numbered-heading><a href="#Coming-next" class="headerlink" title="Coming next"></a><span class="heading-number">7.</span> Coming next</h2><p>Issue 3 is planned for <strong>Tuesday, December 29</strong>, as the final issue of the year. Alongside current developments, we plan to cover document-level access control in Azure AI Search to reduce data leakage risks in RAG solutions.</p>
+<p>This article reflects information available at publication. Check the MSRC Security Update Guide and the latest JPCERT&#x2F;CC and IPA guidance for current vulnerability information.</p>
+<hr>
+<h2 id="References" data-numbered-heading><a href="#References" class="headerlink" title="References"></a><span class="heading-number">8.</span> References</h2><ul>
+<li>JPCERT&#x2F;CC Eyes: <a target="_blank" rel="noopener" href="https://blogs.jpcert.or.jp/ja/2026/12/ai_using_nemesiis.html">AI-agent-assisted exploitation of CVE-2026-142748 (Japanese)</a>, December 14.</li>
+<li>JPCERT&#x2F;CC: <a target="_blank" rel="noopener" href="https://www.jpcert.or.jp/at/2026/at260039.html">.NET Framework advisory (Japanese)</a>, updated December 15.</li>
+<li>IPA: <a target="_blank" rel="noopener" href="https://www.ipa.go.jp/security/security-alert/2026/alert20261217.html">NemesIIS response notice (Japanese)</a>, December 17.</li>
+<li>Microsoft Security Blog: <a target="_blank" rel="noopener" href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Critical ASP.NET and IIS vulnerabilities</a>.</li>
+<li>MSRC: <a target="_blank" rel="noopener" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748">CVE-2026-142748</a>.</li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/control-plane/govern-tools">Govern tools in Microsoft Foundry (preview)</a>.</li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/agent-deployment-policy">Govern agent kinds and hosted agent container images</a>.</li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection">Prompt Shields in Azure AI Content Safety</a>.</li>
+<li>IPA: <a target="_blank" rel="noopener" href="https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html">Year-end holiday advisory (Japanese)</a>, December 17.</li>
+<li>Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection">AI threat protection in Microsoft Defender for Cloud</a>.</li>
+<li>CISA: <a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks">Defending Against Malicious Use of Agentic Offensive Frameworks</a>, published November 30, updated December 15.</li>
+</ul>
+
+  	</div>
+	  
+	  <div class="article-tags tags">
+      
+        <a href="/blog/tags/Azure-OpenAI/">Azure OpenAI</a>
+      
+        <a href="/blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+      
+        <a href="/blog/tags/Security/">Security</a>
+      
+	  </div>
+    
+		
+	<nav class="security-series-links" aria-label="All updates"><a href="https://jpaiblog.github.io/blog/en/security/#backnumbers">Previous issues</a><a href="https://jpaiblog.github.io/blog/en/security/#guides">Practical guides</a></nav>
+	</section>
+	
+</article>
+<script>
+	window.subData = {
+		title: 'Azure AI Security Updates — Issue 2 (December 14–20, 2026)',
+		tools: true
+	}
+</script>
+
+      </div>
+      <aside class='l_side'>
+        
+  <section class='m_widget about'>
+<img class='avatar waves-image' src="https://jpaiblog.github.io/blog/favicon/mstile-150x150.png" alt="">
+
+<div class='header'>jpaiblog</div>
+
+<div class='content'>
+<div class='desc'>
+    このサイトはマイクロソフトの Azure Cognitive Services サポート チームによって運営されております。</br></br>
+    Powered by: Azure AI サポート チーム (中神、ジェシー、工藤)</br></br>
+    Web master: 望月
+</div>
+</div>
+</section>
+
+  <section class='m_widget links'>
+<div class='header'>Links</div>
+<div class='content'>
+    <ul class="entry">
+    
+        <li><a class="flat-box" target="_blank" href="https://jpaiblog.github.io/blog/">
+            <div class='name'>Japan Cognitive Service Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://jpiotblog.github.io/blog/">
+            <div class='name'>Japan IoT Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://jpmlblog.github.io/blog/">
+            <div class='name'>Japan Machine Learning Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://jpwdkblog.github.io/blog/">
+            <div class='name'>Japan WDK Support Blog</div>
+        </a></li>
+    
+    </ul>
+</div>
+</section>
+
+  <section class='m_widget categories'>
+<div class='header'>Categories</div>
+<div class='content'>
+    
+    <ul class="entry">
+    
+        <li><a class="flat-box" href="/blog/categories/Azure-OpenAI/"><div class='name'>Azure OpenAI</div><div class='badget'>12</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Cognitive-Services/Bing-Search-API/"><div class='name'>Bing Search API</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Cognitive-Services/"><div class='name'>Cognitive Services</div><div class='badget'>13</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Face-API/"><div class='name'>Face API</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Azure-OpenAI/Microsoft-Foundry/"><div class='name'>Microsoft Foundry</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/QNA-Maker/"><div class='name'>QNA Maker</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Speech-Service/"><div class='name'>Speech Service</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Speech-Services/"><div class='name'>Speech Services</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Translator-Text-API/"><div class='name'>Translator Text API</div><div class='badget'>2</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3/"><div class='name'>セキュリティ</div><div class='badget'>1</div></a></li>
+    
+    </ul>
+    
+</div>
+</section>
+
+  
+<div class="m_widget tagcloud">
+    <div class="header">Tags</div>
+    <div class='content'>
+        <a href="/blog/tags/AADSTS650051/" style="font-size: 14px; color: #808080">AADSTS650051</a> <a href="/blog/tags/API/" style="font-size: 14px; color: #808080">API</a> <a href="/blog/tags/Azure/" style="font-size: 14px; color: #808080">Azure</a> <a href="/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/" style="font-size: 16.57px; color: #494949">Azure AI セキュリティ情報</a> <a href="/blog/tags/Azure-OpenAI/" style="font-size: 20px; color: #000">Azure OpenAI</a> <a href="/blog/tags/Azure-Policy/" style="font-size: 14.86px; color: #6e6e6e">Azure Policy</a> <a href="/blog/tags/Bing-Search-API/" style="font-size: 14px; color: #808080">Bing Search API</a> <a href="/blog/tags/Cognitive-Services/" style="font-size: 14px; color: #808080">Cognitive Services</a> <a href="/blog/tags/Custom-Translator/" style="font-size: 14.86px; color: #6e6e6e">Custom Translator</a> <a href="/blog/tags/Custom-Vision/" style="font-size: 17.43px; color: #373737">Custom Vision</a> <a href="/blog/tags/Excel-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB/" style="font-size: 14px; color: #808080">Excel ファイル</a> <a href="/blog/tags/Face-API-Recognition-Identify/" style="font-size: 14px; color: #808080">Face API Recognition Identify</a> <a href="/blog/tags/Foundry-Agent-Service/" style="font-size: 14px; color: #808080">Foundry Agent Service</a> <a href="/blog/tags/LUIS/" style="font-size: 14px; color: #808080">LUIS</a> <a href="/blog/tags/Microsoft-Entra-ID/" style="font-size: 14.86px; color: #6e6e6e">Microsoft Entra ID</a> <a href="/blog/tags/Microsoft-Foundry/" style="font-size: 19.14px; color: #121212">Microsoft Foundry</a> <a href="/blog/tags/QnA-Maker/" style="font-size: 14px; color: #808080">QnA Maker</a> <a href="/blog/tags/QnA-%E3%83%9A%E3%82%A2%E3%81%AE%E8%BF%BD%E5%8A%A0/" style="font-size: 14px; color: #808080">QnA ペアの追加</a> <a href="/blog/tags/Security/" style="font-size: 18.29px; color: #252525">Security</a> <a href="/blog/tags/Speech/" style="font-size: 14px; color: #808080">Speech</a> <a href="/blog/tags/Speech-SDK/" style="font-size: 14.86px; color: #6e6e6e">Speech SDK</a> <a href="/blog/tags/Speech-Service/" style="font-size: 14px; color: #808080">Speech Service</a> <a href="/blog/tags/Speech-Services/" style="font-size: 15.71px; color: #5b5b5b">Speech Services</a> <a href="/blog/tags/Synthesis/" style="font-size: 14px; color: #808080">Synthesis</a> <a href="/blog/tags/Text-to-Speech/" style="font-size: 14px; color: #808080">Text-to-Speech</a> <a href="/blog/tags/Translator-Text-API/" style="font-size: 14.86px; color: #6e6e6e">Translator Text API</a> <a href="/blog/tags/Virtual-Network/" style="font-size: 14px; color: #808080">Virtual Network</a> <a href="/blog/tags/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB/" style="font-size: 14.86px; color: #6e6e6e">はじめに</a> <a href="/blog/tags/%E7%AE%A1%E7%90%86%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/" style="font-size: 14px; color: #808080">管理サービス</a> <a href="/blog/tags/%E9%81%8E%E5%8E%BB%E3%83%96%E3%83%AD%E3%82%B0/" style="font-size: 14px; color: #808080">過去ブログ</a>
+    </div>
+</div>
+
+
+
+      </aside>
+      <script>setLoadingBarProgress(60);</script>
+    </div>
+  </div>
+  <footer id="footer" class="clearfix">
+
+	<div class="social-wrapper">
+  	
+      
+        <a href="https://github.com/damochiz" class="social github"
+          target="_blank" rel="external">
+          <span class="icon icon-github"></span>
+        </a>
+      
+        <a href="/blog/atom.xml" class="social rss"
+          target="_blank" rel="external">
+          <span class="icon icon-rss"></span>
+        </a>
+      
+    
+  </div>
+  
+  <div>Theme <a target="_blank" rel="noopener" href='https://github.com/stkevintan/hexo-theme-material-flow' class="codename">MaterialFlow</a>.</div>
+  
+</footer>
+
+
+  <script>setLoadingBarProgress(80);</script>
+  
+
+
+<script src="/blog/js/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.js" integrity="sha384-XbLjzrg2VXJ9e4DTElYj8v75vQtVcSO3C7P9cYnD4HSDQ65tOR6CGDNnkaLKaK44" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/3.3.2/scrollreveal.min.js" integrity="sha384-2V3lU9nRprCnbWaJj3LPxSPdOMVMx8ESFqsyr9nsgBh3WYPwGUuCLMwK3Rt0f21A" crossorigin="anonymous"></script>
+
+<script src="/blog/js/jquery.fitvids.js"></script>
+
+<script>
+	var GOOGLE_CUSTOM_SEARCH_API_KEY = "";
+	var GOOGLE_CUSTOM_SEARCH_ENGINE_ID = "";
+	var ALGOLIA_API_KEY = "";
+	var ALGOLIA_APP_ID = "";
+	var ALGOLIA_INDEX_NAME = "";
+  var AZURE_SERVICE_NAME = "";
+  var AZURE_INDEX_NAME = "";
+  var AZURE_QUERY_KEY = "";
+  var BAIDU_API_ID = "";
+  var SEARCH_SERVICE = "hexo";
+  var ROOT = "/blog/"||"/";
+  if(!ROOT.endsWith('/'))ROOT += '/';
+</script>
+
+<script src="/blog/js/search.js"></script>
+
+
+<script src="/blog/js/app.js"></script>
+
+
+
+  <script>setLoadingBarProgress(100);</script>
+</body>
+</html>

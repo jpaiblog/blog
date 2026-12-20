@@ -2,8 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jpaiblog.github.io/blog/2026/12/16/ai-security-weekly-001/</loc></url>
   <url><loc>https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/</loc></url>
+  <url><loc>https://jpaiblog.github.io/blog/2026/12/23/ai-security-weekly-002/</loc></url>
+  <url><loc>https://jpaiblog.github.io/blog/2026/12/23/azure-ai-policy-guardrails-guide/</loc></url>
   <url><loc>https://jpaiblog.github.io/blog/en/2026/12/16/ai-security-weekly-001/</loc></url>
   <url><loc>https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/</loc></url>
+  <url><loc>https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/</loc></url>
+  <url><loc>https://jpaiblog.github.io/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/</loc></url>
   <url><loc>https://jpaiblog.github.io/blog/en/security/</loc></url>
   <url><loc>https://jpaiblog.github.io/blog/security/</loc></url>
 </urlset>
