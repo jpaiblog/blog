@@ -141,7 +141,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-20T15:52:39.574Z",
+  "generated": "2026-12-21T13:32:37.120Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "indexUrls": {
     "ja": "https://jpaiblog.github.io/blog/security/",
@@ -328,48 +328,6 @@
   <section class="meta">
     
     <h2 class="title">
-      <a href="/blog/2026/12/23/ai-security-weekly-002/">
-        Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）
-      </a>
-    </h2>
-    
-    <time>
-      12月 23, 2026
-    </time>
-		
-  </section>
-  <section class="article typo">
-	  <p>こんにちは、Azure AI サポートチームの望月です。</p>
-<p>Azure AI セキュリティ情報の第 2 号です。今週は、先週お伝えした ASP.NET／IIS の脆弱性（NemesIIS）について、<strong>AI エージェントを使った攻撃で国内の組織にも被害が出ている</strong>ことが、JPCERT&#x2F;CC と IPA から公表されました。あわせて、年末年始の休暇を前に、Azure AI のリソースで点検しておきたいことをまとめています。</p>
-
-    
-	  <div class="readmore">
-      <a href="/blog/2026/12/23/ai-security-weekly-002/">Read More</a>
-    </div>
-    
-    
-    
-	  <div class="full-width auto-padding tags">
-      
-        <a href="/blog/tags/Azure-OpenAI/">Azure OpenAI</a>
-      
-        <a href="/blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
-      
-        <a href="/blog/tags/Security/">Security</a>
-      
-        <a href="/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/">Azure AI セキュリティ情報</a>
-      
-	  </div>
-    
-  </section>
-</article>
-    </div>
-  
-    <div class='post-wrapper'>
-      <article class="post reveal">
-  <section class="meta">
-    
-    <h2 class="title">
       <a href="/blog/en/2026/12/23/ai-security-weekly-002/">
         Azure AI Security Updates — Issue 2 (December 14–20, 2026)
       </a>
@@ -426,7 +384,7 @@
 <p>Even if existing resources are correctly configured, new resources, models, and agents might not follow the same standards. <strong>Built-in Azure Policy definitions help enforce configuration through controls rather than relying solely on individual attention.</strong></p>
 <p>Authentication is covered in the previous guide. Here we focus on networking, models, agents and tools, and logging.</p>
 <blockquote>
-<p>These procedures and examples are based on Microsoft Learn. The author hasn’t performed live-environment validation. Check current definitions, regional availability, and API specifications, then test both permitted and rejected operations before production use.</p>
+<p>These procedures and examples are based on Microsoft Learn. Azure live testing on December 21, 2026 confirmed some network restrictions, model approval conditions, and save-time&#x2F;runtime tool controls. Other results included unexpectedly accepted updates and rejection of an approved agent; validation isn’t complete. The notes below distinguish documented behavior from observations. Check current definitions, regional availability, and APIs, and test both permitted and rejected operations before production use.</p>
 </blockquote>
 
     
@@ -473,7 +431,7 @@
 <p>個々のリソースを正しく設定しても、新しく作られたリソースや、後から追加されたモデル・エージェントが同じ基準を守るとは限りません。<strong>Azure Policy の組み込みポリシーを使って、設定を「人の注意」ではなく「仕組み」で守らせる方法</strong>を整理します。</p>
 <p>認証は前回に譲り、本記事ではネットワーク、モデル、エージェントとツール、ログの 4 つの観点を扱います。</p>
 <blockquote>
-<p>本記事の手順・例は Microsoft Learn の記載に基づきます。筆者の環境での実機検証は未実施です。ポリシー定義・対応リージョン・API の最新仕様を確認し、検証環境で許可と拒否の両方を試してから本番に適用してください。</p>
+<p>本記事の手順・例は Microsoft Learn の記載に基づきます。2026 年 12 月 21 日の Azure 実動作検証では、ネットワーク制限、モデルの承認条件、ツールの保存時・実行時制御などを一部確認しました。一方、期待どおりに拒否されない更新や、許可したエージェントが拒否される結果もあり、全項目の検証完了ではありません。以下では文書上の仕様と実測を分けて記載します。ポリシー定義・対応リージョン・API の最新仕様を確認し、許可と拒否の両方を試してから本番に適用してください。</p>
 </blockquote>
 
     
@@ -506,24 +464,23 @@
   <section class="meta">
     
     <h2 class="title">
-      <a href="/blog/en/2026/12/16/ai-security-weekly-001/">
-        Azure AI Security Updates — Issue 1 (December 7–13, 2026)
+      <a href="/blog/2026/12/23/ai-security-weekly-002/">
+        Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）
       </a>
     </h2>
     
     <time>
-      12月 16, 2026
+      12月 23, 2026
     </time>
 		
   </section>
   <section class="article typo">
-	  <p>Hello, this is Mochizuki from the Azure AI Support Team.</p>
-<p>Starting with this issue, we will bring users of Azure OpenAI, Microsoft Foundry, Azure AI Search, Azure Machine Learning, and related services <strong>a weekly overview of security developments and actions to take this week</strong>. We may skip a week when there is nothing to cover, and publish special issues when important information becomes available.</p>
-<p>This week brought a series of public reports on <strong>AI accelerating attacks</strong> and <strong>attackers targeting credentials for AI services</strong>.</p>
+	  <p>こんにちは、Azure AI サポートチームの望月です。</p>
+<p>Azure AI セキュリティ情報の第 2 号です。今週は、先週お伝えした ASP.NET／IIS の脆弱性（NemesIIS）について、<strong>AI エージェントを使った攻撃で国内の組織にも被害が出ている</strong>ことが、JPCERT&#x2F;CC と IPA から公表されました。あわせて、年末年始の休暇を前に、Azure AI のリソースで点検しておきたいことをまとめています。</p>
 
     
 	  <div class="readmore">
-      <a href="/blog/en/2026/12/16/ai-security-weekly-001/">Read More</a>
+      <a href="/blog/2026/12/23/ai-security-weekly-002/">Read More</a>
     </div>
     
     
@@ -535,6 +492,8 @@
         <a href="/blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
       
         <a href="/blog/tags/Security/">Security</a>
+      
+        <a href="/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/">Azure AI セキュリティ情報</a>
       
 	  </div>
     
@@ -590,6 +549,51 @@
   <section class="meta">
     
     <h2 class="title">
+      <a href="/blog/2026/12/16/azure-ai-keyless-auth-guide/">
+        Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順
+      </a>
+    </h2>
+    
+    <time>
+      12月 16, 2026
+    </time>
+		
+  </section>
+  <section class="article typo">
+	  <p>こんにちは、Azure AI サポートチームの望月です。</p>
+<p>本記事では、Azure OpenAI（Microsoft Foundry のモデル）を含む Foundry Tools（旧 Azure AI services）のリソースで、<strong>API キーによる認証（ローカル認証）を無効化し、Microsoft Entra ID とマネージド ID による認証へ移行する手順</strong>をまとめます。</p>
+<p>「キーは Key Vault に入れているから大丈夫」と考えている方も、ぜひ最後までお読みください。キーを使い続ける限り、キーが漏れるリスクはなくなりません。</p>
+
+    
+	  <div class="readmore">
+      <a href="/blog/2026/12/16/azure-ai-keyless-auth-guide/">Read More</a>
+    </div>
+    
+    
+    
+	  <div class="full-width auto-padding tags">
+      
+        <a href="/blog/tags/Azure-OpenAI/">Azure OpenAI</a>
+      
+        <a href="/blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+      
+        <a href="/blog/tags/Security/">Security</a>
+      
+        <a href="/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/">Azure AI セキュリティ情報</a>
+      
+        <a href="/blog/tags/Microsoft-Entra-ID/">Microsoft Entra ID</a>
+      
+	  </div>
+    
+  </section>
+</article>
+    </div>
+  
+    <div class='post-wrapper'>
+      <article class="post reveal">
+  <section class="meta">
+    
+    <h2 class="title">
       <a href="/blog/en/2026/12/16/azure-ai-keyless-auth-guide/">
         Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities
       </a>
@@ -633,8 +637,8 @@
   <section class="meta">
     
     <h2 class="title">
-      <a href="/blog/2026/12/16/azure-ai-keyless-auth-guide/">
-        Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順
+      <a href="/blog/en/2026/12/16/ai-security-weekly-001/">
+        Azure AI Security Updates — Issue 1 (December 7–13, 2026)
       </a>
     </h2>
     
@@ -644,13 +648,13 @@
 		
   </section>
   <section class="article typo">
-	  <p>こんにちは、Azure AI サポートチームの望月です。</p>
-<p>本記事では、Azure OpenAI（Microsoft Foundry のモデル）を含む Foundry Tools（旧 Azure AI services）のリソースで、<strong>API キーによる認証（ローカル認証）を無効化し、Microsoft Entra ID とマネージド ID による認証へ移行する手順</strong>をまとめます。</p>
-<p>「キーは Key Vault に入れているから大丈夫」と考えている方も、ぜひ最後までお読みください。キーを使い続ける限り、キーが漏れるリスクはなくなりません。</p>
+	  <p>Hello, this is Mochizuki from the Azure AI Support Team.</p>
+<p>Starting with this issue, we will bring users of Azure OpenAI, Microsoft Foundry, Azure AI Search, Azure Machine Learning, and related services <strong>a weekly overview of security developments and actions to take this week</strong>. We may skip a week when there is nothing to cover, and publish special issues when important information becomes available.</p>
+<p>This week brought a series of public reports on <strong>AI accelerating attacks</strong> and <strong>attackers targeting credentials for AI services</strong>.</p>
 
     
 	  <div class="readmore">
-      <a href="/blog/2026/12/16/azure-ai-keyless-auth-guide/">Read More</a>
+      <a href="/blog/en/2026/12/16/ai-security-weekly-001/">Read More</a>
     </div>
     
     
@@ -662,10 +666,6 @@
         <a href="/blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
       
         <a href="/blog/tags/Security/">Security</a>
-      
-        <a href="/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/">Azure AI セキュリティ情報</a>
-      
-        <a href="/blog/tags/Microsoft-Entra-ID/">Microsoft Entra ID</a>
       
 	  </div>
     

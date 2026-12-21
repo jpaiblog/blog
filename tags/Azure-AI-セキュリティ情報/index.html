@@ -141,7 +141,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-20T15:52:39.574Z",
+  "generated": "2026-12-21T13:32:37.120Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "indexUrls": {
     "ja": "https://jpaiblog.github.io/blog/security/",
@@ -327,6 +327,55 @@
   <section class="meta">
     
     <h2 class="title">
+      <a href="/blog/2026/12/23/azure-ai-policy-guardrails-guide/">
+        Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く
+      </a>
+    </h2>
+    
+    <time>
+      12月 23, 2026
+    </time>
+		
+  </section>
+  <section class="article typo">
+	  <p>こんにちは、Azure AI サポートチームの望月です。</p>
+<p><a href="/blog/2026/12/16/azure-ai-keyless-auth-guide/">前回の記事</a>では、Azure OpenAI &#x2F; Foundry の API キー認証をやめ、Microsoft Entra ID とマネージド ID に移行する手順を紹介しました。本記事はその続編です。</p>
+<p>個々のリソースを正しく設定しても、新しく作られたリソースや、後から追加されたモデル・エージェントが同じ基準を守るとは限りません。<strong>Azure Policy の組み込みポリシーを使って、設定を「人の注意」ではなく「仕組み」で守らせる方法</strong>を整理します。</p>
+<p>認証は前回に譲り、本記事ではネットワーク、モデル、エージェントとツール、ログの 4 つの観点を扱います。</p>
+<blockquote>
+<p>本記事の手順・例は Microsoft Learn の記載に基づきます。2026 年 12 月 21 日の Azure 実動作検証では、ネットワーク制限、モデルの承認条件、ツールの保存時・実行時制御などを一部確認しました。一方、期待どおりに拒否されない更新や、許可したエージェントが拒否される結果もあり、全項目の検証完了ではありません。以下では文書上の仕様と実測を分けて記載します。ポリシー定義・対応リージョン・API の最新仕様を確認し、許可と拒否の両方を試してから本番に適用してください。</p>
+</blockquote>
+
+    
+	  <div class="readmore">
+      <a href="/blog/2026/12/23/azure-ai-policy-guardrails-guide/">Read More</a>
+    </div>
+    
+    
+    
+	  <div class="full-width auto-padding tags">
+      
+        <a href="/blog/tags/Azure-OpenAI/">Azure OpenAI</a>
+      
+        <a href="/blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+      
+        <a href="/blog/tags/Security/">Security</a>
+      
+        <a href="/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/">Azure AI セキュリティ情報</a>
+      
+        <a href="/blog/tags/Azure-Policy/">Azure Policy</a>
+      
+	  </div>
+    
+  </section>
+</article>
+    </div>
+  
+    <div class='post-wrapper'>
+      <article class="post reveal">
+  <section class="meta">
+    
+    <h2 class="title">
       <a href="/blog/2026/12/23/ai-security-weekly-002/">
         Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）
       </a>
@@ -357,55 +406,6 @@
         <a href="/blog/tags/Security/">Security</a>
       
         <a href="/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/">Azure AI セキュリティ情報</a>
-      
-	  </div>
-    
-  </section>
-</article>
-    </div>
-  
-    <div class='post-wrapper'>
-      <article class="post reveal">
-  <section class="meta">
-    
-    <h2 class="title">
-      <a href="/blog/2026/12/23/azure-ai-policy-guardrails-guide/">
-        Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く
-      </a>
-    </h2>
-    
-    <time>
-      12月 23, 2026
-    </time>
-		
-  </section>
-  <section class="article typo">
-	  <p>こんにちは、Azure AI サポートチームの望月です。</p>
-<p><a href="/blog/2026/12/16/azure-ai-keyless-auth-guide/">前回の記事</a>では、Azure OpenAI &#x2F; Foundry の API キー認証をやめ、Microsoft Entra ID とマネージド ID に移行する手順を紹介しました。本記事はその続編です。</p>
-<p>個々のリソースを正しく設定しても、新しく作られたリソースや、後から追加されたモデル・エージェントが同じ基準を守るとは限りません。<strong>Azure Policy の組み込みポリシーを使って、設定を「人の注意」ではなく「仕組み」で守らせる方法</strong>を整理します。</p>
-<p>認証は前回に譲り、本記事ではネットワーク、モデル、エージェントとツール、ログの 4 つの観点を扱います。</p>
-<blockquote>
-<p>本記事の手順・例は Microsoft Learn の記載に基づきます。筆者の環境での実機検証は未実施です。ポリシー定義・対応リージョン・API の最新仕様を確認し、検証環境で許可と拒否の両方を試してから本番に適用してください。</p>
-</blockquote>
-
-    
-	  <div class="readmore">
-      <a href="/blog/2026/12/23/azure-ai-policy-guardrails-guide/">Read More</a>
-    </div>
-    
-    
-    
-	  <div class="full-width auto-padding tags">
-      
-        <a href="/blog/tags/Azure-OpenAI/">Azure OpenAI</a>
-      
-        <a href="/blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
-      
-        <a href="/blog/tags/Security/">Security</a>
-      
-        <a href="/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/">Azure AI セキュリティ情報</a>
-      
-        <a href="/blog/tags/Azure-Policy/">Azure Policy</a>
       
 	  </div>
     
