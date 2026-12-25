@@ -42,6 +42,28 @@
   </entry>
   
   <entry>
+    <title>Azure AI Security Updates — Issue 2 (December 14–20, 2026)</title>
+    <link href="https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/"/>
+    <id>https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/</id>
+    <published>2026-12-23T00:00:00.000Z</published>
+    <updated>2026-12-21T13:32:08.909Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
+&lt;p&gt;Welcome to Issue 2 of Azure AI Security Updates. Following last week’s coverage of the ASP.NET &amp;#x2F; IIS vulnerability known as NemesIIS, JPCERT&amp;#x2F;CC and IPA have reported &lt;strong&gt;AI-agent-assisted attacks affecting organizations in Japan&lt;/strong&gt;. We also summarize checks for Azure AI resources ahead of the year-end holidays.&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
+    
+  </entry>
+  
+  <entry>
     <title>Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）</title>
     <link href="https://jpaiblog.github.io/blog/2026/12/23/ai-security-weekly-002/"/>
     <id>https://jpaiblog.github.io/blog/2026/12/23/ai-security-weekly-002/</id>
@@ -66,15 +88,20 @@
   </entry>
   
   <entry>
-    <title>Azure AI Security Updates — Issue 2 (December 14–20, 2026)</title>
-    <link href="https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/"/>
-    <id>https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/</id>
+    <title>Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy</title>
+    <link href="https://jpaiblog.github.io/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/"/>
+    <id>https://jpaiblog.github.io/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/</id>
     <published>2026-12-23T00:00:00.000Z</published>
-    <updated>2026-12-21T13:32:08.909Z</updated>
+    <updated>2026-12-21T13:32:08.897Z</updated>
     
     
     <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
-&lt;p&gt;Welcome to Issue 2 of Azure AI Security Updates. Following last week’s coverage of the ASP.NET &amp;#x2F; IIS vulnerability known as NemesIIS, JPCERT&amp;#x2F;CC and IPA have reported &lt;strong&gt;AI-agent-assisted attacks affecting organizations in Japan&lt;/strong&gt;. We also summarize checks for Azure AI resources ahead of the year-end holidays.&lt;/p&gt;</summary>
+&lt;p&gt;Our &lt;a href=&quot;/blog/en/2026/12/16/azure-ai-keyless-auth-guide/&quot;&gt;previous guide&lt;/a&gt; covered moving Azure OpenAI &amp;#x2F; Foundry from API keys to Microsoft Entra ID and managed identities. This article continues that discussion.&lt;/p&gt;
+&lt;p&gt;Even if existing resources are correctly configured, new resources, models, and agents might not follow the same standards. &lt;strong&gt;Built-in Azure Policy definitions help enforce configuration through controls rather than relying solely on individual attention.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Authentication is covered in the previous guide. Here we focus on networking, models, agents and tools, and logging.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;These procedures and examples are based on Microsoft Learn. Azure live testing on December 21, 2026 confirmed some network restrictions, model approval conditions, and save-time&amp;#x2F;runtime tool controls. Other results included unexpectedly accepted updates and rejection of an approved agent; validation isn’t complete. The notes below distinguish documented behavior from observations. Check current definitions, regional availability, and APIs, and test both permitted and rejected operations before production use.&lt;/p&gt;
+&lt;/blockquote&gt;</summary>
     
     
     
@@ -84,6 +111,8 @@
     <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
     
     <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
+    
+    <category term="Azure Policy" scheme="https://jpaiblog.github.io/blog/tags/Azure-Policy/"/>
     
   </entry>
   
@@ -113,35 +142,6 @@
     <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
     
     <category term="Azure AI セキュリティ情報" scheme="https://jpaiblog.github.io/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
-    
-    <category term="Azure Policy" scheme="https://jpaiblog.github.io/blog/tags/Azure-Policy/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy</title>
-    <link href="https://jpaiblog.github.io/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/"/>
-    <id>https://jpaiblog.github.io/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/</id>
-    <published>2026-12-23T00:00:00.000Z</published>
-    <updated>2026-12-21T13:32:08.897Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
-&lt;p&gt;Our &lt;a href=&quot;/blog/en/2026/12/16/azure-ai-keyless-auth-guide/&quot;&gt;previous guide&lt;/a&gt; covered moving Azure OpenAI &amp;#x2F; Foundry from API keys to Microsoft Entra ID and managed identities. This article continues that discussion.&lt;/p&gt;
-&lt;p&gt;Even if existing resources are correctly configured, new resources, models, and agents might not follow the same standards. &lt;strong&gt;Built-in Azure Policy definitions help enforce configuration through controls rather than relying solely on individual attention.&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Authentication is covered in the previous guide. Here we focus on networking, models, agents and tools, and logging.&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;These procedures and examples are based on Microsoft Learn. Azure live testing on December 21, 2026 confirmed some network restrictions, model approval conditions, and save-time&amp;#x2F;runtime tool controls. Other results included unexpectedly accepted updates and rejection of an approved agent; validation isn’t complete. The notes below distinguish documented behavior from observations. Check current definitions, regional availability, and APIs, and test both permitted and rejected operations before production use.&lt;/p&gt;
-&lt;/blockquote&gt;</summary>
-    
-    
-    
-    
-    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
-    
-    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
-    
-    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
     
     <category term="Azure Policy" scheme="https://jpaiblog.github.io/blog/tags/Azure-Policy/"/>
     
