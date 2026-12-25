@@ -23,19 +23,19 @@
     <summary type="text">Govern authentication, networking, models, agents, and logging with Azure Policy</summary>
   </entry>
   <entry>
-    <title>Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities</title>
-    <id>https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/</id>
-    <link href="https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/" rel="alternate"/>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-19T01:55:31.164Z</updated>
-    <summary type="text">How to disable local authentication and migrate to Microsoft Entra ID and managed identities</summary>
-  </entry>
-  <entry>
     <title>Azure AI Security Updates — Issue 1 (December 7–13, 2026)</title>
     <id>https://jpaiblog.github.io/blog/en/2026/12/16/ai-security-weekly-001/</id>
     <link href="https://jpaiblog.github.io/blog/en/2026/12/16/ai-security-weekly-001/" rel="alternate"/>
     <published>2026-12-16T00:00:00.000Z</published>
     <updated>2026-12-17T08:25:40.859Z</updated>
     <summary type="text">Stolen credentials put AI services at risk / Critical ASP.NET and IIS vulnerabilities, and more</summary>
+  </entry>
+  <entry>
+    <title>Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities</title>
+    <id>https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/</id>
+    <link href="https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/" rel="alternate"/>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-19T01:55:31.164Z</updated>
+    <summary type="text">How to disable local authentication and migrate to Microsoft Entra ID and managed identities</summary>
   </entry>
 </feed>
