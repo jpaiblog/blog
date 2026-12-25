@@ -141,7 +141,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-25T07:00:57.424Z",
+  "generated": "2026-12-25T07:08:11.108Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "indexUrls": {
     "ja": "https://jpaiblog.github.io/blog/security/",
@@ -327,6 +327,53 @@
   <section class="meta">
     
     <h2 class="title">
+      <a href="/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/">
+        Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy
+      </a>
+    </h2>
+    
+    <time>
+      12月 23, 2026
+    </time>
+		
+  </section>
+  <section class="article typo">
+	  <p>Hello, this is Mochizuki from the Azure AI Support Team.</p>
+<p>Our <a href="/blog/en/2026/12/16/azure-ai-keyless-auth-guide/">previous guide</a> covered moving Azure OpenAI &#x2F; Foundry from API keys to Microsoft Entra ID and managed identities. This article continues that discussion.</p>
+<p>Even if existing resources are correctly configured, new resources, models, and agents might not follow the same standards. <strong>Built-in Azure Policy definitions help enforce configuration through controls rather than relying solely on individual attention.</strong></p>
+<p>Authentication is covered in the previous guide. Here we focus on networking, models, agents and tools, and logging.</p>
+<blockquote>
+<p>These procedures and examples are based on Microsoft Learn. Azure live testing on December 21, 2026 confirmed some network restrictions, model approval conditions, and save-time&#x2F;runtime tool controls. Other results included unexpectedly accepted updates and rejection of an approved agent; validation isn’t complete. The notes below distinguish documented behavior from observations. Check current definitions, regional availability, and APIs, and test both permitted and rejected operations before production use.</p>
+</blockquote>
+
+    
+	  <div class="readmore">
+      <a href="/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/">Read More</a>
+    </div>
+    
+    
+    
+	  <div class="full-width auto-padding tags">
+      
+        <a href="/blog/tags/Azure-OpenAI/">Azure OpenAI</a>
+      
+        <a href="/blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+      
+        <a href="/blog/tags/Security/">Security</a>
+      
+        <a href="/blog/tags/Azure-Policy/">Azure Policy</a>
+      
+	  </div>
+    
+  </section>
+</article>
+    </div>
+  
+    <div class='post-wrapper'>
+      <article class="post reveal">
+  <section class="meta">
+    
+    <h2 class="title">
       <a href="/blog/2026/12/23/azure-ai-policy-guardrails-guide/">
         Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く
       </a>
@@ -362,53 +409,6 @@
         <a href="/blog/tags/Security/">Security</a>
       
         <a href="/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/">Azure AI セキュリティ情報</a>
-      
-        <a href="/blog/tags/Azure-Policy/">Azure Policy</a>
-      
-	  </div>
-    
-  </section>
-</article>
-    </div>
-  
-    <div class='post-wrapper'>
-      <article class="post reveal">
-  <section class="meta">
-    
-    <h2 class="title">
-      <a href="/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/">
-        Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy
-      </a>
-    </h2>
-    
-    <time>
-      12月 23, 2026
-    </time>
-		
-  </section>
-  <section class="article typo">
-	  <p>Hello, this is Mochizuki from the Azure AI Support Team.</p>
-<p>Our <a href="/blog/en/2026/12/16/azure-ai-keyless-auth-guide/">previous guide</a> covered moving Azure OpenAI &#x2F; Foundry from API keys to Microsoft Entra ID and managed identities. This article continues that discussion.</p>
-<p>Even if existing resources are correctly configured, new resources, models, and agents might not follow the same standards. <strong>Built-in Azure Policy definitions help enforce configuration through controls rather than relying solely on individual attention.</strong></p>
-<p>Authentication is covered in the previous guide. Here we focus on networking, models, agents and tools, and logging.</p>
-<blockquote>
-<p>These procedures and examples are based on Microsoft Learn. Azure live testing on December 21, 2026 confirmed some network restrictions, model approval conditions, and save-time&#x2F;runtime tool controls. Other results included unexpectedly accepted updates and rejection of an approved agent; validation isn’t complete. The notes below distinguish documented behavior from observations. Check current definitions, regional availability, and APIs, and test both permitted and rejected operations before production use.</p>
-</blockquote>
-
-    
-	  <div class="readmore">
-      <a href="/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/">Read More</a>
-    </div>
-    
-    
-    
-	  <div class="full-width auto-padding tags">
-      
-        <a href="/blog/tags/Azure-OpenAI/">Azure OpenAI</a>
-      
-        <a href="/blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
-      
-        <a href="/blog/tags/Security/">Security</a>
       
         <a href="/blog/tags/Azure-Policy/">Azure Policy</a>
       
