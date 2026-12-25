@@ -42,6 +42,28 @@
   </entry>
   
   <entry>
+    <title>Azure AI Security Updates — Issue 2 (December 14–20, 2026)</title>
+    <link href="https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/"/>
+    <id>https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/</id>
+    <published>2026-12-23T00:00:00.000Z</published>
+    <updated>2026-12-21T13:32:08.909Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
+&lt;p&gt;Welcome to Issue 2 of Azure AI Security Updates. Following last week’s coverage of the ASP.NET &amp;#x2F; IIS vulnerability known as NemesIIS, JPCERT&amp;#x2F;CC and IPA have reported &lt;strong&gt;AI-agent-assisted attacks affecting organizations in Japan&lt;/strong&gt;. We also summarize checks for Azure AI resources ahead of the year-end holidays.&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
+    
+  </entry>
+  
+  <entry>
     <title>Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）</title>
     <link href="https://jpaiblog.github.io/blog/2026/12/23/ai-security-weekly-002/"/>
     <id>https://jpaiblog.github.io/blog/2026/12/23/ai-security-weekly-002/</id>
@@ -62,28 +84,6 @@
     <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
     
     <category term="Azure AI セキュリティ情報" scheme="https://jpaiblog.github.io/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Azure AI Security Updates — Issue 2 (December 14–20, 2026)</title>
-    <link href="https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/"/>
-    <id>https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/</id>
-    <published>2026-12-23T00:00:00.000Z</published>
-    <updated>2026-12-21T13:32:08.909Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
-&lt;p&gt;Welcome to Issue 2 of Azure AI Security Updates. Following last week’s coverage of the ASP.NET &amp;#x2F; IIS vulnerability known as NemesIIS, JPCERT&amp;#x2F;CC and IPA have reported &lt;strong&gt;AI-agent-assisted attacks affecting organizations in Japan&lt;/strong&gt;. We also summarize checks for Azure AI resources ahead of the year-end holidays.&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
-    
-    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
-    
-    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
     
   </entry>
   
@@ -196,31 +196,6 @@
   </entry>
   
   <entry>
-    <title>Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities</title>
-    <link href="https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/"/>
-    <id>https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/</id>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-19T01:55:31.164Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
-&lt;p&gt;This article explains how to &lt;strong&gt;disable API key authentication (local authentication) and migrate to Microsoft Entra ID and managed identities&lt;/strong&gt; for Foundry Tools resources (formerly Azure AI services), including Azure OpenAI models in Microsoft Foundry.&lt;/p&gt;
-&lt;p&gt;Even if you store your keys in Key Vault, please read on. As long as you continue using keys, the risk of a key leaking remains.&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
-    
-    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
-    
-    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
-    
-    <category term="Microsoft Entra ID" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Entra-ID/"/>
-    
-  </entry>
-  
-  <entry>
     <title>Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順</title>
     <link href="https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/"/>
     <id>https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/</id>
@@ -242,6 +217,31 @@
     <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
     
     <category term="Azure AI セキュリティ情報" scheme="https://jpaiblog.github.io/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
+    
+    <category term="Microsoft Entra ID" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Entra-ID/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities</title>
+    <link href="https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/"/>
+    <id>https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/</id>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-19T01:55:31.164Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
+&lt;p&gt;This article explains how to &lt;strong&gt;disable API key authentication (local authentication) and migrate to Microsoft Entra ID and managed identities&lt;/strong&gt; for Foundry Tools resources (formerly Azure AI services), including Azure OpenAI models in Microsoft Foundry.&lt;/p&gt;
+&lt;p&gt;Even if you store your keys in Key Vault, please read on. As long as you continue using keys, the risk of a key leaking remains.&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
     
     <category term="Microsoft Entra ID" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Entra-ID/"/>
     
@@ -277,7 +277,7 @@
     <link href="https://jpaiblog.github.io/blog/2026/08/04/AzureOpenAIService-DataStorage/"/>
     <id>https://jpaiblog.github.io/blog/2026/08/04/AzureOpenAIService-DataStorage/</id>
     <published>2026-08-03T15:00:00.000Z</published>
-    <updated>2026-08-05T05:12:45.000Z</updated>
+    <updated>2026-12-25T07:20:54.555Z</updated>
     
     
     <summary type="html">&lt;p&gt;この記事では、Models sold by Azure in Microsoft Foundry (Azure OpenAI Service を含む) の利用時に保存 (store) されるデータについて、公開ドキュメントの内容を補足して説明します。最新の正確な情報は公開ドキュメントを参照してください。&lt;/p&gt;</summary>
