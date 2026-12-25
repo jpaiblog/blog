@@ -196,6 +196,31 @@
   </entry>
   
   <entry>
+    <title>Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities</title>
+    <link href="https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/"/>
+    <id>https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/</id>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-19T01:55:31.164Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
+&lt;p&gt;This article explains how to &lt;strong&gt;disable API key authentication (local authentication) and migrate to Microsoft Entra ID and managed identities&lt;/strong&gt; for Foundry Tools resources (formerly Azure AI services), including Azure OpenAI models in Microsoft Foundry.&lt;/p&gt;
+&lt;p&gt;Even if you store your keys in Key Vault, please read on. As long as you continue using keys, the risk of a key leaking remains.&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
+    
+    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
+    
+    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
+    
+    <category term="Microsoft Entra ID" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Entra-ID/"/>
+    
+  </entry>
+  
+  <entry>
     <title>Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順</title>
     <link href="https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/"/>
     <id>https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/</id>
@@ -217,31 +242,6 @@
     <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
     
     <category term="Azure AI セキュリティ情報" scheme="https://jpaiblog.github.io/blog/tags/Azure-AI-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1/"/>
-    
-    <category term="Microsoft Entra ID" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Entra-ID/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities</title>
-    <link href="https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/"/>
-    <id>https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/</id>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-19T01:55:31.164Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;Hello, this is Mochizuki from the Azure AI Support Team.&lt;/p&gt;
-&lt;p&gt;This article explains how to &lt;strong&gt;disable API key authentication (local authentication) and migrate to Microsoft Entra ID and managed identities&lt;/strong&gt; for Foundry Tools resources (formerly Azure AI services), including Azure OpenAI models in Microsoft Foundry.&lt;/p&gt;
-&lt;p&gt;Even if you store your keys in Key Vault, please read on. As long as you continue using keys, the risk of a key leaking remains.&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="Azure OpenAI" scheme="https://jpaiblog.github.io/blog/tags/Azure-OpenAI/"/>
-    
-    <category term="Microsoft Foundry" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Foundry/"/>
-    
-    <category term="Security" scheme="https://jpaiblog.github.io/blog/tags/Security/"/>
     
     <category term="Microsoft Entra ID" scheme="https://jpaiblog.github.io/blog/tags/Microsoft-Entra-ID/"/>
     
@@ -384,7 +384,7 @@
     <link href="https://jpaiblog.github.io/blog/2025/04/10/AzureOpenAIService-FAQ/"/>
     <id>https://jpaiblog.github.io/blog/2025/04/10/AzureOpenAIService-FAQ/</id>
     <published>2025-04-09T15:00:00.000Z</published>
-    <updated>2026-08-05T05:12:45.000Z</updated>
+    <updated>2026-12-25T07:22:24.239Z</updated>
     
     
     <summary type="html">&lt;p&gt;この記事では、Azure OpenAI Service に関して &lt;a href=&quot;https://learn.microsoft.com/ja-jp/azure/azure-portal/supportability/how-to-create-azure-support-request&quot;&gt;Azure サポート&lt;/a&gt; によくお問い合わせいただくご質問と回答 (FAQ) をまとめています。&lt;/p&gt;</summary>
