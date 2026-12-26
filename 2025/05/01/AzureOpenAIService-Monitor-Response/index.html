@@ -27,14 +27,14 @@
 <meta property="og:site_name" content="Japan Cognitive Services Support Blog">
 <meta property="og:description" content="この記事では、Azure OpenAI Service のレスポンスを Azure サービス側で確認する方法をご紹介します。">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://jpaiblog.github.io/images/AzureOpenAIService-Monitor-Response/AOAI-Metrics.png">
-<meta property="og:image" content="https://jpaiblog.github.io/images/AzureOpenAIService-Monitor-Response/AOAI-DiagLog.png">
+<meta property="og:image" content="https://jpaiblog.github.io/blog/images/AzureOpenAIService-Monitor-Response/AOAI-Metrics.png">
+<meta property="og:image" content="https://jpaiblog.github.io/blog/images/AzureOpenAIService-Monitor-Response/AOAI-DiagLog.png">
 <meta property="article:published_time" content="2025-04-30T15:00:00.000Z">
-<meta property="article:modified_time" content="2026-08-05T05:12:45.000Z">
+<meta property="article:modified_time" content="2026-12-26T13:03:01.381Z">
 <meta property="article:author" content="jpaiblog">
 <meta property="article:tag" content="Azure OpenAI">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://jpaiblog.github.io/images/AzureOpenAIService-Monitor-Response/AOAI-Metrics.png">
+<meta name="twitter:image" content="https://jpaiblog.github.io/blog/images/AzureOpenAIService-Monitor-Response/AOAI-Metrics.png">
     
   <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
   
@@ -149,7 +149,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-26T05:07:01.837Z",
+  "generated": "2026-12-26T13:03:53.446Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "indexUrls": {
     "ja": "https://jpaiblog.github.io/blog/security/",
@@ -355,7 +355,7 @@
 <h2 id="Azure-OpenAI-Service-の-API-レスポンスについて" data-numbered-heading><a href="#Azure-OpenAI-Service-の-API-レスポンスについて" class="headerlink" title="Azure OpenAI Service の API レスポンスについて"></a><span class="heading-number">1.</span> Azure OpenAI Service の API レスポンスについて</h2><p>Azure OpenAI Service では状況によって成功 (HTTP ステータスコード 2xx) 以外の応答が返る場合があります (具体的な例については<a href="https://jpaiblog.github.io/blog/2023/12/29/AzureOpenAIService-error-codes/">別のブログ記事</a>にまとまっています)。<br><br/><br>その原因を調査するには、具体的にどのような応答が返っているのかを確認する必要がありますが、これは API を呼び出すクライアント (アプリケーション) 側で記録することが一般的です。<br><br/><br>もし呼び出し元で確認することが難しい場合は、レスポンス コードや API の種類など、限られた情報であれば Azure サービス側に組み込まれた機能で確認することができます。</p>
 <h2 id="方法-1-Azure-Monitor-のメトリックを使用する" data-numbered-heading><a href="#方法-1-Azure-Monitor-のメトリックを使用する" class="headerlink" title="方法 1. Azure Monitor のメトリックを使用する"></a><span class="heading-number">2.</span> 方法 1. Azure Monitor のメトリックを使用する</h2><p>Azure OpenAI Service で利用できる <a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/azure-monitor/metrics/data-platform-metrics">Azure Monitor のメトリック</a> <code>Azure OpenAI Requests</code> には、ディメンション (Dimension) として HTTP ステータスコードを表す <code>StatusCode</code> や、デプロイ名を表す <code>ModelDeploymentName</code> などが用意されています。<br><br/><br>これらを使用して<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/azure-monitor/metrics/analyze-metrics#use-dimension-filters-and-splitting">メトリックを分割・フィルター</a>することにより、API 呼び出しの種類やデプロイ名、ステータス コードなどを確認することができます。</p>
 <p><strong>Azure ポータルでの表示例:</strong></p>
-<img src="https://jpaiblog.github.io/images/AzureOpenAIService-Monitor-Response/AOAI-Metrics.png" width=800px>
+<img src="https://jpaiblog.github.io/blog/images/AzureOpenAIService-Monitor-Response/AOAI-Metrics.png" width=800px>
 
 <br/>
 
@@ -367,7 +367,7 @@
 </ul>
 <hr>
 <h2 id="方法-2-診断ログ-Diagnostic-Log-を使用する" data-numbered-heading><a href="#方法-2-診断ログ-Diagnostic-Log-を使用する" class="headerlink" title="方法 2. 診断ログ (Diagnostic Log) を使用する"></a><span class="heading-number">3.</span> 方法 2. 診断ログ (Diagnostic Log) を使用する</h2><p>Azure OpenAI Service では、他の Azure AI services と同様に、API 呼び出し毎にステータスコードなどの記録を行う<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/ai-services/diagnostic-logging">診断ログ</a>がサポートされています。 <strong>事前に</strong> Log Analaytics などへログを出力する設定を行うことで、API 呼び出しの種類やレスポンス コードなどを確認することができます。</p>
-<p><strong>Azure ポータル (Log Analytics) での表示例:</strong><br><img src="https://jpaiblog.github.io/images/AzureOpenAIService-Monitor-Response/AOAI-DiagLog.png" width=800px></p>
+<p><strong>Azure ポータル (Log Analytics) での表示例:</strong><br><img src="https://jpaiblog.github.io/blog/images/AzureOpenAIService-Monitor-Response/AOAI-DiagLog.png" width=800px></p>
 <br/>
 
 <p>Azure OpenAI Service のデータ プレーン API 呼び出しの記録は <code>RequestResponse</code> のカテゴリー (Category) で記録されます。また  代表的なプロパティは以下の通りです。</p>

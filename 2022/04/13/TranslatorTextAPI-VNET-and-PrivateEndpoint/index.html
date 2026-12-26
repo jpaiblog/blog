@@ -27,16 +27,16 @@
 <meta property="og:site_name" content="Japan Cognitive Services Support Blog">
 <meta property="og:description" content="Translator Text API の呼び出しを特定の VNET やプライベート エンドポイント経由に限定する方法について紹介します。">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://jpaiblog.github.io/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/2-create-resource-1.png">
-<meta property="og:image" content="https://jpaiblog.github.io/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/3-add-vnet-1.png">
-<meta property="og:image" content="https://jpaiblog.github.io/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/3-custom-subdomain.png">
-<meta property="og:image" content="https://jpaiblog.github.io/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/5-add-private-endpoint.png">
+<meta property="og:image" content="https://jpaiblog.github.io/blog/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/2-create-resource-1.png">
+<meta property="og:image" content="https://jpaiblog.github.io/blog/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/3-add-vnet-1.png">
+<meta property="og:image" content="https://jpaiblog.github.io/blog/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/3-custom-subdomain.png">
+<meta property="og:image" content="https://jpaiblog.github.io/blog/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/5-add-private-endpoint.png">
 <meta property="article:published_time" content="2022-04-12T15:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-25T07:26:47.916Z">
+<meta property="article:modified_time" content="2026-12-26T13:03:01.412Z">
 <meta property="article:author" content="jpaiblog">
 <meta property="article:tag" content="Translator Text API">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://jpaiblog.github.io/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/2-create-resource-1.png">
+<meta name="twitter:image" content="https://jpaiblog.github.io/blog/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/2-create-resource-1.png">
     
   <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
   
@@ -151,7 +151,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-26T05:07:01.837Z",
+  "generated": "2026-12-26T13:03:53.446Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "indexUrls": {
     "ja": "https://jpaiblog.github.io/blog/security/",
@@ -375,11 +375,11 @@
 </ul>
 <h3 id="2-Translator-Text-API-のリソースを作成します" data-numbered-heading><a href="#2-Translator-Text-API-のリソースを作成します" class="headerlink" title="(2) Translator Text API のリソースを作成します"></a>(2) Translator Text API のリソースを作成します</h3><p>リージョンとして東日本を選択します。</p>
 <p>設定例:</p>
-<p><img src="https://jpaiblog.github.io/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/2-create-resource-1.png" alt="Create Translator Azure Resource"></p>
+<p><img src="https://jpaiblog.github.io/blog/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/2-create-resource-1.png" alt="Create Translator Azure Resource"></p>
 <h3 id="3-Translator-Text-API-のネットワークの設定で-1-の仮想ネットワークを指定します" data-numbered-heading><a href="#3-Translator-Text-API-のネットワークの設定で-1-の仮想ネットワークを指定します" class="headerlink" title="(3) Translator Text API のネットワークの設定で (1) の仮想ネットワークを指定します"></a>(3) Translator Text API のネットワークの設定で (1) の仮想ネットワークを指定します</h3><p>Translator Text API へのアクセスを指定された仮想ネットーク (VNET) からのみに限定します。</p>
-<p><img src="https://jpaiblog.github.io/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/3-add-vnet-1.png" alt="Add VNET"></p>
+<p><img src="https://jpaiblog.github.io/blog/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/3-add-vnet-1.png" alt="Add VNET"></p>
 <p>VNET を指定したタイミングでカスタム サブドメイン名が割り当てられます。</p>
-<p><img src="https://jpaiblog.github.io/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/3-custom-subdomain.png" alt="Custom subdomain"></p>
+<p><img src="https://jpaiblog.github.io/blog/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/3-custom-subdomain.png" alt="Custom subdomain"></p>
 <h3 id="4-仮想マシンから-Translator-Text-API-の呼び出しが成功することを確認します" data-numbered-heading><a href="#4-仮想マシンから-Translator-Text-API-の呼び出しが成功することを確認します" class="headerlink" title="(4) 仮想マシンから Translator Text API の呼び出しが成功することを確認します"></a>(4) 仮想マシンから Translator Text API の呼び出しが成功することを確認します</h3><ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/cognitive-services/translator/reference/v3-0-reference#virtual-network-support">仮想ネットワークのサポート – Translator Text API</a><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">カスタム エンドポイントを使用する Translator を呼び出す要求の例を次に示します。</span><br><span class="line">// Pass secret key and region using headers</span><br><span class="line">curl -X POST &quot;https://&lt;your-custom-domain&gt;.cognitiveservices.azure.com/translator/text/v3.0/translate?api-version=3.0&amp;to=es&quot; \</span><br><span class="line">     -H &quot;Ocp-Apim-Subscription-Key:&lt;your-key&gt;&quot; \</span><br><span class="line">     -H &quot;Ocp-Apim-Subscription-Region:&lt;your-region&gt;&quot; \</span><br><span class="line">     -H &quot;Content-Type: application/json&quot; \</span><br><span class="line">     -d &quot;[&#123;&#x27;Text&#x27;:&#x27;Hello, what is your name?&#x27;&#125;]&quot;</span><br></pre></td></tr></table></figure></li>
 </ul>
@@ -397,7 +397,7 @@
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/cognitive-services/cognitive-services-virtual-networks?tabs=portal#use-private-endpoints">プライベート エンドポイントを使用する</a><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">お使いの Cognitive Services リソースのプライベート エンドポイントを使用すると、仮想ネットワーク (VNet) 上のクライアントはプライベート リンクを介してデータに安全にアクセスできるようになります。 プライベート エンドポイントは、Cognitive Services リソースの VNet アドレス空間からの IP アドレスを使用します。</span><br></pre></td></tr></table></figure></li>
 </ul>
 <p>設定例:</p>
-<p><img src="https://jpaiblog.github.io/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/5-add-private-endpoint.png" alt="Add private endpoint"></p>
+<p><img src="https://jpaiblog.github.io/blog/images/TranslatorTextAPI-VNET-and-PrivateEndpoint/5-add-private-endpoint.png" alt="Add private endpoint"></p>
 <p> <a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/private-link/private-endpoint-dns">DNS の設定</a>が更新されると、名前解決した結果がプライベート IP アドレスとなります。</p>
 <p>コマンドと結果の例:</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">$ dig &lt;your-custom-domain&gt;.cognitiveservices.azure.com</span><br><span class="line"> </span><br><span class="line">...</span><br><span class="line"></span><br><span class="line">;; ANSWER SECTION:</span><br><span class="line">&lt;your-custom-domain&gt;.cognitiveservices.azure.com. 900 IN CNAME &lt;your-custom-domain&gt;.privatelink.cognitiveservices.azure.com.</span><br><span class="line">&lt;your-custom-domain&gt;.privatelink.cognitiveservices.azure.com. 9 IN A 10.0.0.5</span><br></pre></td></tr></table></figure>
